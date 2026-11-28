@@ -1,0 +1,115 @@
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[centering,top=1in,bottom=1.2in,left=1.4in,right=1.4in]{geometry}
+\usepackage{lipsum}
+\usepackage[protrusion=true]{microtype}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{lmr}
+\usepackage[scale=0.88]{tgheros}
+\usepackage{iftex}
+\usepackage{dsfont}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{physics}
+\usepackage{booktabs}
+\usepackage{algorithm,algorithmic}
+\usepackage{titling}
+\usepackage[sf,bf,compact]{titlesec}
+\usepackage[font=small,margin=12pt,labelfont={sf,bf},labelsep=space]{caption}
+\usepackage[nottoc]{tocbibind}
+\usepackage[titles]{tocloft}
+\usepackage{xcolor}
+\definecolor{sectionlink}{rgb}{0,0,0.5}
+\definecolor{referencelink}{rgb}{0.5,0.1,0.1}
+\usepackage[colorlinks=true,linkcolor=sectionlink,citecolor=referencelink,urlcolor=referencelink]{hyperref}
+
+\pretitle{\begin{center}\LARGE\bfseries}
+\posttitle{\par\end{center}}
+\setlength{\droptitle}{-1em}
+\preauthor{\begin{center}\normalsize\bfseries\begin{tabular}[t]{c}}
+\predate{}
+\postdate{}
+\renewenvironment{abstract}{\section*{\abstractname}}{}
+\setlength{\cftbeforesecskip}{4pt}
+
+\frenchspacing
+
+\NewCommandCopy{\originaloperatorname}{\operatorname}
+\RenewDocumentCommand{\operatorname}{s m}{%
+  \IfBooleanTF{#1}
+    {\originaloperatorname*{\mathsf{#2}}}
+    {\originaloperatorname{\mathsf{#2}}}%
+}
+
+\newcommand{\flatcaps}[1]{\textsc{\MakeLowercase{#1}}}
+\setlist{nosep}
+\setlist[1]{labelindent=\parindent}
+\setlist[description]{font=\normalfont\flatcaps,labelindent=0pt}
+
+\newcommand{\ind}[1]{\mathsf{1}_{#1}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\mse}{\operatorname{mse}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Geom}{\operatorname{Geom}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Normal}{\operatorname{N}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand*{\horzbar}{\rule[.5ex]{2.5ex}{0.5pt}}
+\newcommand{\Hom}{\mathcal{L}}
+\renewcommand{\P}{\mathsf{P}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\interior}{\operatorname{interior}}
+\newcommand{\exterior}{\operatorname{ext}}
+\newcommand{\closure}{\operatorname{cl}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ker}{\operatorname{ker}}
+\renewcommand{\grad}{\operatorname{grad}}
+\newcommand{\Set}[1]{\left\{#1\right\}}
+\newcommand{\Matrix}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\inner}[1]{\left\langle#1\right\rangle}
+\renewcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newenvironment{amatrix}[1]{%
+  \left(\begin{array}{@{}*{#1}{c}|c@{}}%
+}{%
+  \end{array}\right)%
+}
+\newcommand*{\vertbar}{\rule[-1ex]{0.5pt}{2.5ex}}
+
+\newtheoremstyle{reporttheorem}
+  {\topsep}{\topsep}{\itshape}{}{\sffamily\bfseries}{.}{.5em}{}
+\newtheoremstyle{reportdefinition}
+  {\topsep}{\topsep}{\normalfont}{}{\sffamily\bfseries}{.}{.5em}{}
+
+\theoremstyle{reporttheorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{reportdefinition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+
+\newcommand{\pushdiamond}{%
+  \renewcommand{\qedsymbol}{\ensuremath{\diamondsuit}}%
+  \pushQED{\qed}%
+}
+\AddToHook{env/definition/begin}{\pushdiamond}
+\AddToHook{env/definition/end}{\popQED}
+\AddToHook{env/example/begin}{\pushdiamond}
+\AddToHook{env/example/end}{\popQED}
+\AddToHook{env/remark/begin}{\pushdiamond}
+\AddToHook{env/remark/end}{\popQED}
+\AddToHook{env/proof/begin}{\renewcommand{\qedsymbol}{\openbox}}
+
+% Preserve readable text when copying or searching the pdfLaTeX output.
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
