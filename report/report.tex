@@ -283,9 +283,10 @@ own unique advantages and disadvantages, as well with different operational aspe
 
 In neural posterior estimation (NPE), we hope to estimate the posterior density
 $\pi_{\theta\mid X}(\theta \mid x)$ by using i.i.d. samples
-\[
-(\theta^i, x^i) \sim \Pi_{\theta, X}
-\]
+\begin{equation}
+  \label{eqn:jointsamples}
+(\theta^i, x^i) \sim \Pi_{\theta, X},\quad i = 1,\dots, N
+\end{equation}
 from the joint. Supposing that we have a flexible family of ``tractable'' probability distributions
 $\mathcal{Q} = \Set{q_\phi}$ which are, lets say, parametrized by a neural network with weights 
 $\phi$. A sensible way to train this neural network would be to minimize the divergence between
@@ -299,26 +300,66 @@ we obtain
 &\quad= \E_{(\theta, x) \sim \Pi_{\theta, X}} \left[- \log q_\phi(\theta\mid x)\right] + \mathrm{const}
 \end{align*}
 Note that if the family $\mathcal{Q}$ is flexible enough to include all probability densities,
-then the solution to this optimization problem has to be the true posterior.
+then the solution to this optimization problem has to be the true posterior \cite{papamakarios2016npe}.
 \[
 q_\phi(\theta\mid x) = \frac{\pi_{\theta,X}(\theta, X)}{\pi_X(x)} = \pi_{\theta\mid X}(\theta\mid x)
 \]
 For this reason, we can hope that as long as our family $\mathcal{Q}$ is sufficiently expressive
 then we would have no trouble estimating the true posterior by minimizing the \textit{NPE loss}
-\[
+\begin{equation}
+\label{eqn:npeloss}
 \mathcal{L}_\mathsf{NPE}
 = \E_{(\theta, x) \sim \Pi_{\theta, X}} \left[- \log q_\phi(\theta\mid x)\right]
-\]
-which can also be viewed from a maximum likelihood lens.
+\end{equation}
+which can also be viewed from a maximum likelihood lens. In training, we use a Monte Carlo
+estimate of this loss using the samples \ref{eqn:jointsamples}.
 
+\placeholder{Insert NPE training algorithm}
 
+\begin{example}[Mixture Density Networks]
+  The simplest example of a network that we can use is
+  \[
+  q_\phi(\theta \mid x) = \Normal(\theta \mid \mu(x; \phi), \Sigma(x;\phi))
+  \]
+  where $\mu$ and $\Sigma$ are neural networks. This family
+  is obviously quite limited. The simplest improvement we can make is to
+  learn $K$ Gaussians
+  \[
+  \mu_i(x;\phi), \Sigma_i(x;\phi), \quad i = 1,\dots, K
+  \]
+  as well as mixture probabilities
+  \[
+  \alpha_i(x;\phi),\quad i = 1, \dots, K,\quad\text{s.t.}\quad \sum_i \alpha_i(x;\phi) = 1
+  \]
+  and then using the Gaussian mixture
+  \[
+  q_\phi(\theta \mid x) = \sum_i \alpha_i(x;\phi)\Normal(\theta \mid \mu_i(x; \phi), \Sigma_i(x;\phi))
+  \]
+  which we call a \textit{Mixture Density Network} (MDN).
+  The expressivity of the MDN can be controlled by changing the number of components $K$. These
+  were the first neural network architecture to be used for NPE \cite{papamakarios2016npe}.
+\end{example}
+
+\placeholder{Insert example of simple SBI task with MDN and NPE}
 
 \subsection{Likelihood Estimation}
 
-\placeholder{NPE and NLE and their respective losses. operational use of both.}
+Similarly to NPE, in \textit{Neural Likelihood Estimation} (NLE) we hope to estimate
+the likelihood $\pi_{X\mid \theta}$ using joint samples \ref{eqn:jointsamples}. We employ
+the same ideas that we used for NPE, that is, we train a neural network surrogate
+$q_\phi(x\mid \theta)$ for the likelihood by minimzing the \textit{NLE loss}
+\begin{equation}
+ \mathcal{L}_\mathsf{NLE}
+= \E_{(\theta, x) \sim \Pi_{\theta, X}} \left[- \log q_\phi(x\mid \theta)\right] 
+\end{equation}
+which can be derived by using the same argument as what we used for \ref{eqn:npeloss}.
 
-Papamakarios and Murray \cite{papamakarios2016npe} estimate the posterior
-directly using conditional density estimation on simulated parameter--data pairs.
+Operationally, once we have learned a surrogate likelihood, we can use Markov-Chain Monte-Carlo
+methods to obtain posterior samples.
+
+\placeholder{Reference frequentist uses of NLE}
+
+\placeholder{Show example of using NLE, prob to same task as we used for NPE}
 
 \subsection{Ratio Estimation}
 
