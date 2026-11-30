@@ -325,7 +325,7 @@ estimate of this loss using the samples \ref{eqn:jointsamples}.
   is obviously quite limited. The simplest improvement we can make is to
   learn $K$ Gaussians
   \[
-  \mu_i(x;\phi), \Sigma_i(x;\phi), \quad i = 1,\dots, K
+  \Normal(\mu_i(x;\phi), \Sigma_i(x;\phi)), \quad i = 1,\dots, K
   \]
   as well as mixture probabilities
   \[
@@ -339,6 +339,9 @@ estimate of this loss using the samples \ref{eqn:jointsamples}.
   The expressivity of the MDN can be controlled by changing the number of components $K$. These
   were the first neural network architecture to be used for NPE \cite{papamakarios2016npe}.
 \end{example}
+
+Once a surrogate posterior is trained, evaluating it on the real world observations
+$X_* \sim \P_*$ produces our approximate posterior $q_\phi(\theta \mid X_*)$.
 
 \placeholder{Insert example of simple SBI task with MDN and NPE}
 
@@ -393,7 +396,44 @@ summary statistics separately from the posterior.
 
 \section{Model Misspecification}
 
-\placeholder{general discussion of model misspecification in bayesian statistics.}
+You may recall from an earlier section that Bayesian inference enjoys a number
+of very desirable asymptotic properties if the data generating process $\P_*$
+is contained in the model $M$. Namely, posterior contraction and the Bernstein-von Mises
+theorem. However, it may sometimes happen that our chosen model does not capture
+the data generating process, in which case we say that the model is \textit{misspecified}.
+This can occur, for example, when we make overly simplistic assumptions about how the data 
+is generated.
+
+To be more precise, we also have to take into account those processes $\P$ which our
+model can approximate arbitrarily well, i.e., that for any $\varepsilon > 0$ we
+can find $\P_\theta\in M$ such that $\D[\P : \P_\theta] < \varepsilon$. For
+if the $\P_*$ is one such process, then we should have
+nothing to worry about as we can always approximate it with a distribution
+in our model upto any degree of accuracy required. This motivates the following
+definition
+
+\begin{definition}[Model Misspecification]
+  We say that a model $M = \Set{\P_\theta}$ is misspecificed with respect to
+  the data generating process $\P_*$ if
+  \[
+  \varepsilon_* = \inf_{\P_\theta \in M} \D[\P_* : \P_\theta] > 0.
+  \]
+  In other words,
+  that $\P_*$ is not contained in the closure of $M$ under the topology induced by $\D$.
+\end{definition}
+
+Model misspecification is already a big problem is Bayesian statistics as a whole.
+This problem is particularly acute for neural simulation-based inference. Our
+surrogates, which have been trained on data coming from the assumed model, are evaluated
+on data from the true data generating process, which will be wildly different under 
+model misspecification. Since deep learning methods are known to behave unpredictably 
+on out-of-distribution data, this raises the conern that our estimated
+posterior may be unreliable \cite{chen2025diffusions}.
+
+\begin{example}[Cellular SEIR]
+  The cellular SIR model introduced earlier is incomplete, and does not take into account
+  the \placeholder{smt for exposed period} of a disease. \placeholder{finish this}
+\end{example}
 
 \subsection{The Effects of Model Misspecification}
 
