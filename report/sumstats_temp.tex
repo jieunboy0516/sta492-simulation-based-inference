@@ -1,0 +1,252 @@
+% Included by report.tex under The Role of Summary Statistics.
+\label{sec:summary-statistics}
+
+A summary statistic is a function \(S\colon\mathcal X\to\mathcal S\) that maps the observed data \(X\) to a representation \(S(X)\). If \(X\) is in \(\R^D\), we often choose a summary in \(\R^d\) with \(d<D\). The goal of using summary statistics is to reduce the dimension of the data while keeping as much information as possible about the parameters of interest. In simulation-based inference, this can make it easier to compare the observed and simulated data. It can also help with interpreting the results.
+
+A statistic is sufficient if it captures all the information about \(\theta\) in the data \(X\). Formally, this means the conditional distribution of \(X\) given \(S(X)\) is the same for every \(\theta\). For discrete data, this means that for any event \(A\) and any \(\theta_1,\theta_2\) that can both produce \(s\),
+\[
+\P_{\theta_1}(X\in A\mid S(X)=s)
+=
+\P_{\theta_2}(X\in A\mid S(X)=s).
+\]
+Once we know the summary, we already have all the information in the full data about \(\theta\).
+
+Now take \(A=\{x\}\) and set \(s=S(x)\). Whenever \(X=x\), its summary must be \(s\). When \(s\) has positive probability under \(\theta\), we can write
+\begin{equation}
+\label{eq:sumstats-factorization}
+\begin{aligned}
+p_\theta(x)
+&=\P_\theta(X=x,\ S(X)=s)\\
+&=\underbrace{\P_\theta(S(X)=s)}_{g_\theta(s)}
+  \underbrace{\P_\theta(X=x\mid S(X)=s)}_{a(x)}\\
+&=g_\theta(S(x))\,a(x).
+\end{aligned}
+\end{equation}
+So \(g_\theta(s)\) is the chance of getting that summary, and \(a(x)\) is the chance of getting those exact maps once we know the summary. Since \(S\) is sufficient, the second chance is the same for every \(\theta\) that can produce \(s\). If \(s\) is impossible under \(\theta\), then \(g_\theta(s)\) and \(p_\theta(x)\) are both zero.
+
+We can also go the other way. If the likelihood factors like this, then whenever \(S(x)=s\) and \(\P_\theta(S(X)=s)>0\),
+\[
+\begin{aligned}
+\P_\theta(X=x\mid S(X)=s)
+&=\frac{p_\theta(x)}{\sum_{y:S(y)=s}p_\theta(y)}\\[3pt]
+&=\frac{g_\theta(s)\,a(x)}{g_\theta(s)\displaystyle\sum_{y:S(y)=s}a(y)}\\[3pt]
+&=\frac{a(x)}{\displaystyle\sum_{y:S(y)=s}a(y)}.
+\end{aligned}
+\]
+The \(g_\theta(s)\) cancels, so the conditional probability is the same for every \(\theta\) that can produce \(s\).
+
+We can now show why \(\pi(\theta\mid x)=\pi(\theta\mid S(x))\) when the summary is sufficient. Write \(S=s\) for \(S(X)=s\). The multiplication rule gives, for \(\pi(\theta\mid S=s)>0\),
+\[
+\P(X=x\mid \theta,S=s)
+=\frac{p(\theta,X=x\mid S=s)}{\pi(\theta\mid S=s)}
+=\P_\theta(X=x\mid S=s).
+\]
+We can also write the numerator by putting \(X=x\) first,
+\[
+p(\theta,X=x\mid S=s)
+=\P(X=x\mid S=s)\,\pi(\theta\mid X=x,S=s).
+\]
+Since \(X=x\) already tells us that \(S(X)=s\), we can write \(\pi(\theta\mid X=x,S=s)=\pi(\theta\mid X=x)\). Putting these two equations together gives
+\[
+\pi(\theta\mid X=x)
+=\frac{\P_\theta(X=x\mid S=s)\,\pi(\theta\mid S=s)}
+       {\P(X=x\mid S=s)}.
+\]
+
+Since the summary is sufficient, we can write \(\P_\theta(X\in A\mid S=s)=Q_s(A)\), where \(Q_s\) is the same for every \(\theta\) that can produce \(s\). Now use the law of total probability to get the denominator. We average over the possible values of the parameter after seeing the summary,
+\[
+\begin{aligned}
+\P(X=x\mid S=s)
+&=\int_\Theta \P_\vartheta(X=x\mid S=s)\,
+       \pi(\vartheta\mid S=s)\,\mathrm{d}\vartheta\\
+&=Q_s(\{x\})\underbrace{\int_\Theta \pi(\vartheta\mid S=s)\,\mathrm{d}\vartheta}_{1}\\
+&=Q_s(\{x\}).
+\end{aligned}
+\]
+So the likelihood factor in the numerator and the denominator are the same. For an observed \(x\) with positive probability, we get
+\[
+\pi(\theta\mid X=x)
+=\frac{Q_s(\{x\})}{Q_s(\{x\})}\,\pi(\theta\mid S=s)
+=\pi(\theta\mid S=s).
+\]
+
+The benefit is that we can keep just the summary and still get the same posterior. For example, for any integrable function \(h(\theta)\),
+\[
+\E[h(\theta)\mid X=x]
+=
+\E[h(\theta)\mid S(X)=S(x)].
+\]
+We can also get the same credible sets and make the same decisions from the summary.
+
+
+\subsection{Sufficient summary statistics in exact-match ABC}
+
+Fix the observed data \(x\) and let \(s=S(x)\). Let \(F_s\) be the set of all datasets that give the same summary,
+\[
+F_s=S^{-1}(\{s\})=\{y\in\mathcal X:S(y)=s\}.
+\]
+Since \(x\) is one of the datasets in \(F_s\), for discrete data and any fixed \(\theta\),
+\[
+\begin{aligned}
+\P_\theta(S(X^{\mathrm{sim}})=s)
+&=\sum_{y\in F_s}\P_\theta(X^{\mathrm{sim}}=y)\\
+&=\P_\theta(X^{\mathrm{sim}}=x)
+  +\underbrace{\sum_{y\in F_s\setminus\{x\}}\P_\theta(X^{\mathrm{sim}}=y)}_{\geq\,0}\\
+&\geq \P_\theta(X^{\mathrm{sim}}=x).
+\end{aligned}
+\]
+
+Now suppose we want \(m\) accepted draws. In rejection ABC we draw a new \(\theta\) from the prior each time, so we average these match probabilities over the prior. Let \(\alpha_S\) be the resulting probability of matching the summary and \(\alpha_X\) the probability of matching the full data. The inequality above gives \(\alpha_S\geq\alpha_X\). If \(\alpha_X>0\), then the expected numbers of simulations are
+\[
+\E[T_S]=\frac{m}{\alpha_S}\leq\frac{m}{\alpha_X}=\E[T_X].
+\]
+So matching the summary can save simulations. If \(S\) is sufficient, both methods give draws from the same posterior.
+
+\begin{example}[Coin tosses]
+Suppose we toss a coin 10 times and want to infer its unknown probability of
+heads \(p\). Say we observe the sequence \(x=\text{HTHTHTHTHT}\). Let \(K\)
+be the number of heads, so here \(K=5\). The likelihood of the exact sequence
+is \(L(p)=p^5(1-p)^5\). There are \(\binom{10}{5}=252\) ways to get five
+heads, and each has that same likelihood. So the probability of matching the
+count, given \(p\), is \(252L(p)\). By Bayes' rule,
+\[
+\begin{aligned}
+\pi(p\mid \text{count match})
+&=\frac{252\,\pi(p)L(p)}
+        {252\displaystyle\int_0^1\pi(u)L(u)\,\mathrm{d}u}\\
+&=\frac{\pi(p)L(p)}
+        {\displaystyle\int_0^1\pi(u)L(u)\,\mathrm{d}u}\\
+&=\pi(p\mid \text{exact order match}).
+\end{aligned}
+\]
+Matching the exact order accepts just one sequence, while matching the count
+accepts all 252 sequences with five heads. With the same simulation budget,
+we therefore get 252 times as many accepted draws on average from the same
+posterior.
+
+Let \(\sigma\) be the standard deviation of one accepted value of \(p\). The
+standard error of the average of \(m\) accepted draws is
+\(\sigma/\sqrt{m}\). More accepted draws make our estimate of the posterior
+mean more precise. We can also reach the same precision with fewer
+simulations by matching the count.
+\end{example}
+
+\subsection{Non-sufficient summaries}
+
+The Pitman--Koopman--Darmois theorem tells us when a sufficient statistic can
+keep the same dimension as the sample size grows. In its classical form,
+the theorem assumes independent, identically distributed continuous data
+and regularity conditions, including a support that is the same for every
+parameter value. Under these conditions, a sufficient statistic of fixed
+dimension for all sample sizes implies that the model is an exponential
+family.\footnote{See Pitman,
+  \href{https://doi.org/10.1017/S0305004100019307}{\emph{Sufficient statistics
+  and intrinsic accuracy}} (1936).}
+
+We can see why an exponential family gives a sufficient statistic. For one
+observation, the density or probability mass function has the form
+\[
+p_\theta(x)=h(x)\exp\!\bigl(\eta(\theta)^\top T(x)-A(\theta)\bigr),
+\]
+where \(T(x)\) is the feature we compute from one observation \(x\). For
+\(n\) independent observations from this model, multiplying their densities
+or masses gives
+\[
+p_\theta(x_1,\ldots,x_n)
+=\underbrace{\prod_{i=1}^n h(x_i)}_{a(x)}
+ \underbrace{\exp\!\left(\eta(\theta)^\top\sum_{i=1}^n T(x_i)
+                         -nA(\theta)\right)}_{g_\theta(S(x))}.
+\]
+The first factor depends only on the data. The second uses the data through
+\(S(x)=\sum_{i=1}^n T(x_i)\), so this sum is sufficient. In our coin example,
+if \(K\) is the number of heads in \(n\) tosses, the likelihood of an ordered
+sequence is
+\[
+p^K(1-p)^{n-K}
+=\exp\!\left(K\log\frac{p}{1-p}+n\log(1-p)\right),
+\qquad 0<p<1.
+\]
+The sequence only enters through \(K\), which is why the count is sufficient.
+
+In practice, a summary may leave out information about \(\theta\). To see how
+this affects the posterior, fix a discrete observation \(x\) of positive
+prior predictive probability and let \(s=S(x)\). Then
+\[
+\pi(\theta\mid x)
+=\underbrace{\frac{\P_\theta(X=x\mid S(X)=s)}
+                  {\P(X=x\mid S(X)=s)}}_{r(\theta)}
+ \pi(\theta\mid S(X)=s).
+\]
+When \(S\) is sufficient, \(r(\theta)=1\) for parameter values supported by
+the summary posterior. Otherwise, seeing the exact data can change the
+weight we give to different values of \(\theta\). The goal is to find a
+summary for which \(r(\theta)\) is close to 1 where the posterior puts most
+of its mass, so that \(\pi(\theta\mid S(x))\) is a good approximation to
+\(\pi(\theta\mid x)\).
+
+\subsection{Bias and variance}
+
+The choice of summary affects both the bias and the Monte Carlo variance
+of our ABC estimate.
+
+\paragraph{Bias.}
+Fix the observed data. Write \(m_X\) for the full-data posterior mean,
+\(m_S\) for the posterior mean given the exact summary, and
+\(m_{\varepsilon,S}\) for the ABC posterior mean at tolerance
+\(\varepsilon\). The bias relative to the full-data posterior mean is
+\[
+\underbrace{m_{\varepsilon,S}-m_X}_{\text{ABC bias}}
+=\underbrace{m_S-m_X}_{\text{compression error}}
+ +\underbrace{m_{\varepsilon,S}-m_S}_{\text{tolerance error}}.
+\]
+The compression error comes from using the summary in place of the full
+data. The tolerance error comes from accepting simulations whose summaries
+are close to the observed summary. When a richer summary includes the
+original one, the average squared compression error can only go down or
+stay the same, where we average over datasets from the prior predictive
+distribution. With a positive tolerance, the total bias also depends on
+the tolerance error.
+
+\paragraph{Monte Carlo variance.}
+Let \(S_1\) and \(S_2\) be two summary statistics, with observed values
+\(s_1=S_1(x_{\mathrm{obs}})\) and \(s_2=S_2(x_{\mathrm{obs}})\). In
+exact-match ABC, every simulation that matches both summaries also matches
+\(S_1\), so the acceptance probabilities satisfy
+\[
+\begin{aligned}
+\alpha_1
+&=\P\bigl(S_1(X^{\mathrm{sim}})=s_1\bigr),\\
+\alpha_{1,2}
+&=\P\bigl(S_1(X^{\mathrm{sim}})=s_1,\ S_2(X^{\mathrm{sim}})=s_2\bigr)
+\leq \alpha_1.
+\end{aligned}
+\]
+With the same budget of \(N\) simulations, the expected number of accepted
+draws drops from \(N\alpha_1\) to \(N\alpha_{1,2}\), or stays the same if the
+acceptance probabilities are equal. Figure~\ref{fig:sumstats-coin-bias-variance}
+shows this trade-off for the coin example.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.93\linewidth]{figures/summarystats-variance.png}
+  \caption[Bias and variance in the coin-toss example]{%
+    \textbf{Bias and variance in the coin-toss example.}
+    We use a uniform prior for the probability of heads \(p\) and observe
+    10 tosses. At each \(k\), the summary \(S_k(x)=(x_1,\ldots,x_k)\) keeps the
+    first \(k\) outcomes in order. Each ABC run uses 5,000 simulations and
+    accepts a draw when those first \(k\) outcomes match exactly. The solid
+    line shows the squared difference between the summary and full-data
+    posterior means. The dashed line shows the variance of the ABC estimate
+    across runs with at least one accepted draw. Both curves are averaged
+    over possible observed sequences under the model and prior.}
+  \label{fig:sumstats-coin-bias-variance}
+\end{figure}
+
+Given \(m>0\) accepted draws, the variance of their average is
+\(\sigma^2/m\), where \(\sigma^2\) is the variance of one accepted draw. For
+example, if we go from 400 accepted draws to 100 while keeping \(\sigma^2\)
+fixed, the variance of the average goes from \(\sigma^2/400\) to
+\(\sigma^2/100\), which is four times as large.
+In the plot, keeping more toss outcomes brings the summary posterior mean
+closer to the full-data mean on average. Matching a longer sequence leaves
+fewer accepted draws, and at this budget the Monte Carlo variance rises.
