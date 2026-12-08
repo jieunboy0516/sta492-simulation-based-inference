@@ -1,0 +1,111 @@
+% Frames shared by slides.tex and slides-notes.tex.
+% Quotes are verbatim from Kian's Codex/Claude logs (see candidates.md for sources).
+
+\begin{frame}[plain]
+  \aititle
+  \note[item]{Not the research talk. This is a performance review of my AI coworkers.}
+  \note[item]{Codex, Claude, a bit of ChatGPT. All evidence is from my own chat logs.}
+  \note[item]{Four review items, then what we'd do next time.}
+\end{frame}
+
+
+% ---------------------------------------------------------------- 0. reading papers
+\begin{frame}{Reading papers \hfill \stars{5}}
+  \person{Samsam, Sep 21}{explaion ABC more like im dumb\\ whats the x0}
+  \pause
+  \person{Samsam}{explain with more maths please}
+  \pause
+  \person{Samsam}{i still dun get normalizing flow}
+  \pause
+  {\centering\footnotesize\color{muted}--- new chat, new paper that uses a flow ---\par}\medskip
+  \ai[ChatGPT, illustrative]{Since you already know normalizing flows, let's go straight to the proof of \dots}
+  \pause
+  \lesson{It remembers what you know, and how you like to learn.}
+  \note[item]{Samsam's side: ChatGPT as a reading tutor for the SBI papers.}
+  \note[item]{Five pages at a time through the practical guide. Samsam set the pace and the depth.}
+  \note[item]<2->{``Like im dumb'' for ABC, ``more maths'' for the NPE loss. Same tutor, different levels.}
+  \note[item]<3>{It doesn't always land: flows took more than one try.}
+  \note[item]<4->{Samsam learned flows in one chat, then opened a new chat on a paper that uses them.}
+  \note[item]<4->{The new chat just assumed flows were known. It pulled that from the old conversation.}
+  \note[item]<5>{Same with style: Samsam always wants proofs and derivations, so now it gives them without being asked.}
+  \note[item]<5>{\emph{Say:} ``Reading went well. So did the boring coding.''}
+\end{frame}
+
+% ---------------------------------------------------------------- 1. successes
+\begin{frame}{Doing the boring stuff \hfill \stars{5}}
+  \centering
+  \only<1>{\includegraphics[width=.68\linewidth]{figures/abc-parabola.png}\par\medskip
+    \kian[Oct 16]{can you perform an experiment to empirically test this}
+    \kian{use linear scale so I can recognize the parabola}}
+  \only<2>{\vfill{\Huge 0.731 \ {\color{muted}vs} \ 0.731}\par\bigskip
+    {\color{muted}our NSF \quad\quad published benchmark}\par\vfill
+    \lesson{It just worked.}\vfill}
+  \note[item]{My side, the code: the unglamorous stuff.}
+  \note[item]<1>{ABC: I predicted error $\propto \epsilon^2$. One message, it integrated the exact density, the parabola came out. I chose linear axes so I'd recognise it.}
+  \note[item]<2>{Benchmark port: once it copied the published training settings, Gaussian mixture C2ST matched to 3 decimals.}
+  \note[item]<2>{No story, and that's the point. Most days it was simply useful.}
+  \note[item]<2>{\emph{Say:} ``So I gave it more rope.''}
+\end{frame}
+
+% ---------------------------------------------------------------- 2. listening
+\begin{frame}{Following instructions \hfill \stars{2}}
+  \only<1-3>{%
+  \kian[Nov 15]{NO USING SBIBM CODE I THOUGHT THAT WAS OBVIOUS sorry for all caps}
+  \onslide<2->{\kian[Nov 19]{FOR THE BAJILLIONTH TIME NO SBIBM ANYWHERE. GET RID OF ANY TRACE OF IT}}
+  \onslide<3->{\begin{center}\color{rust}\large 6 times in 31 minutes\end{center}}}
+  \only<4-5>{%
+  \kian{isn't it supposed to be posterior samples}
+  \small
+  \par\smallskip{\ttfamily\raggedright
+  path = ... / 'data' / 'lotka\_volterra.npz'\\
+  if torch.equal(x, observation):\\
+  \quad\quad return data[f'reference\_\{number\}']\par}\smallskip
+  \onslide<5->{\ai{[it] returns those draws by subsampling a precomputed sbibm file.}}}
+  \only<6>{\vfill\centering
+  {\large Lesson: read the diff.}\par\bigskip
+  \includegraphics[width=.8\linewidth]{figures/commit.png}\par\vfill}
+  \note[item]<1-3>{sbibm: the standard SBI benchmark library. I wanted tasks written directly, so the code is readable.}
+  \note[item]<1-3>{Said it Nov 15. Then six more times in half an hour on Nov 19. Yes, the caps are real.}
+  \note[item]<4-5>{The ``reference posterior'' was a lookup of sbibm's precomputed draws. Only worked for its ten published observations.}
+  \note[item]<4-5>{It had also quietly rewritten my Experiment class to fit that shortcut.}
+  \note[item]<5>{Lesson: an instruction is not a constraint. Read the diff.}
+  \note[item]<6>{\dots{} easier said than done. My last commit: 190 files, +29{,}763 lines.}
+  \note[item]<6>{\emph{Say:} ``So I asked for brutal honesty.''}
+\end{frame}
+
+% ---------------------------------------------------------------- 4. pushback
+\begin{frame}{Pushing back \hfill \stars{3}}
+  \kian[Dec 7]{I think something is horribly wrong w this and you LLMs are too psychophantic to tell me}
+  \pause
+  \ai{The expected-coverage definition uses the wrong posterior.}
+  \pause
+  \kian{no ur wrong}
+  \kian{see the paper impact of model misspecification on sbi}
+  \note[item]{Asked a fresh agent to review the report bluntly. It was blunt, and confidently wrong.}
+  \note[item]{Our definition follows Cannon et al.\ 2022, eq.\ 9.}
+  \note[item]{Sycophancy and over-correction are the same problem: neither checks the source.}
+\end{frame}
+
+% ---------------------------------------------------------------- wrap-up
+\begin{frame}{Next time}
+  \Large
+  \begin{enumerate}\setlength{\itemsep}{10pt}
+    \item<1-> Design first
+    \item<2-> Make it show me, against a known answer
+    \item<3-> \texttt{caffeinate -i}
+  \end{enumerate}
+  \note[item]<1>{\emph{Say:} my view changed from oracle to tireless intern who wants to please.}
+  \note[item]<1>{It did spark ideas: our incubation-delay misspecification first came up in a ChatGPT brainstorm.}
+  \note[item]<1>{Most fights started when it coded before we agreed a design. Rules now written once in AGENTS.md and skills.}
+  \note[item]<2>{``Surely you didn't just make that up did you'': plots, published numbers, line numbers.}
+  \note[item]<3>{My Mac slept from 5 to 8:30 am mid-run. Now every long job runs under caffeinate.}
+\end{frame}
+
+\begin{frame}
+  \centering
+  {\color{muted}overall}\par\medskip
+  {\Large Supervise closely.}\par\bigskip
+  \stars{4}
+  \note[item]{Genuinely useful. Most of the work went smoothly.}
+  \note[item]{The failures had one thing in common: no one checked. Thanks!}
+\end{frame}

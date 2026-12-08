@@ -1,0 +1,94 @@
+% Shared preamble for slides.tex and slides-notes.tex
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+\usepackage[T1]{fontenc}
+\usepackage[p,osf]{cochineal}
+\usepackage[cochineal]{newtxmath}
+\usepackage{graphicx,tikz,varwidth,fontawesome5,booktabs}
+\usetikzlibrary{positioning,shadings,fadings,calc}
+
+\definecolor{ink}{HTML}{F5F4EE}
+\definecolor{teal}{HTML}{D97757}% Claude-ish coral (name kept for brevity)
+\definecolor{muted}{HTML}{A3A199}
+\definecolor{rust}{HTML}{E08A6B}
+\definecolor{kbub}{HTML}{141413}
+\definecolor{abub}{HTML}{3A3936}\definecolor{cream}{HTML}{262624}% dark Claude background
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=cream}
+\setbeamercolor{background canvas}{bg=cream}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=muted}
+\setbeamerfont{frametitle}{size=\small}
+\setbeamertemplate{frametitle}{\vspace{6pt}\insertframetitle}
+\setbeamertemplate{itemize item}{\color{teal}\scriptsize$\blacktriangleright$}
+\setbeamertemplate{enumerate item}{\color{teal}\insertenumlabel.}
+\setbeamerfont{title}{size=\LARGE}
+\setbeamertemplate{title page}{%
+  \centering\vfill
+  {\usebeamerfont{title}\inserttitle\par}\vspace{14pt}
+  {\color{muted}\insertsubtitle\par}\vspace{22pt}
+  \insertauthor\par\vspace{10pt}
+  {\small\insertdate\par}\vfill}
+
+% Ratings
+\newcommand{\stars}[1]{%
+  {\color{teal}\foreach \i in {1,...,5}{\ifnum\i>#1\relax\faStar[regular]\else\faStar\fi}}}
+% Chat bubbles: \kian[date]{text} on the right, \ai[who]{text} on the left
+\newcommand{\kian}[2][]{\par\hfill
+  \begin{tikzpicture}[baseline]
+    \node[fill=kbub,rounded corners=7pt,inner sep=7pt,font=\small] (b)
+      {\begin{varwidth}{.74\linewidth}\raggedright #2\end{varwidth}};
+    \node[below right=-1pt and 0pt of b.south east,anchor=north east,font=\tiny,text=muted]{Kian\if\relax\detokenize{#1}\relax\else, #1\fi};
+  \end{tikzpicture}\par\medskip}
+% \person{name, date}{text}: a human bubble on the right with any name
+\newcommand{\person}[2]{\par\hfill
+  \begin{tikzpicture}[baseline]
+    \node[fill=kbub,rounded corners=7pt,inner sep=7pt,font=\small] (b)
+      {\begin{varwidth}{.74\linewidth}\raggedright #2\end{varwidth}};
+    \node[below right=-1pt and 0pt of b.south east,anchor=north east,font=\tiny,text=muted]{#1};
+  \end{tikzpicture}\par\medskip}
+\newcommand{\ai}[2][AI]{\par
+  \begin{tikzpicture}[baseline]
+    \node[fill=abub,rounded corners=7pt,inner sep=7pt,font=\small] (b)
+      {\begin{varwidth}{.74\linewidth}\raggedright #2\end{varwidth}};
+    \node[below left=-1pt and 0pt of b.south west,anchor=north west,font=\tiny,text=muted]{\faRobot\ #1};
+  \end{tikzpicture}\par\medskip}
+\newcommand{\lesson}[1]{\par\vspace{6pt}{\color{teal}\large #1}\par}
+
+\title{Performance Review}
+\subtitle{one semester of working with AI on simulation-based inference}
+\author{Kian Dianati \quad Samsam Lee}
+\date{STA492 \textperiodcentered\ December 2026}
+
+% Over-the-top "AI" title page
+\newcommand{\sparkle}[2]{% position, size
+  \begin{scope}[shift={#1}]
+    \fill[teal] (0,#2) .. controls (0,0) .. (#2,0) .. controls (0,0) .. (0,-#2)
+      .. controls (0,0) .. (-#2,0) .. controls (0,0) .. cycle;
+  \end{scope}}
+\newcommand{\aititle}{%
+\begin{tikzpicture}[remember picture,overlay]
+  \pgfmathsetseed{492}
+  % glow
+  \shade[inner color=teal!55!cream,outer color=cream] (current page.center) ellipse (6.2cm and 3.6cm);
+  % neural net
+  \foreach \l/\n in {0/5,1/7,2/7,3/5}{\foreach \i in {1,...,\n}{
+    \coordinate (n\l-\i) at ($(current page.south west)+(1.2+3.2*\l,{1.2+7.2*\i/(\n+1)})$);}}
+  \foreach \a/\na/\b/\nb in {0/5/1/7,1/7/2/7,2/7/3/5}{\foreach \i in {1,...,\na}{\foreach \j in {1,...,\nb}{
+    \pgfmathsetmacro\op{0.05+0.12*rnd}
+    \draw[teal,opacity=\op,line width=.3pt] (n\a-\i)--(n\b-\j);}}}
+  \foreach \l/\n in {0/5,1/7,2/7,3/5}{\foreach \i in {1,...,\n}{
+    \fill[teal,opacity=.35] (n\l-\i) circle (2.2pt);}}
+  % sparkles
+  \foreach \x/\y/\z in {2.3/6.6/.32, 2.8/6.0/.16, 8.2/6.8/.26, 9.0/6.2/.14, 1.6/2.4/.18, 8.7/2.1/.3, 9.4/2.9/.13, 9.6/7.4/.12}{
+    \sparkle{($(current page.south west)+(\x,\y)$)}{\z cm}}
+\end{tikzpicture}%
+\vfill\centering
+{\setlength{\fboxsep}{3pt}\tikz\node[draw=teal,rounded corners=8pt,text=teal,font=\scriptsize\ttfamily,inner xsep=8pt]{\faMagic\ \ AI-POWERED \textperiodcentered\ NEXT-GEN \textperiodcentered\ AGENTIC};}\par\vspace{14pt}
+{\fontsize{30}{34}\selectfont\color{ink}\inserttitle\par}\vspace{8pt}
+{\color{teal}\ttfamily\small > one semester of working with AI on SBI\textbar\par}\vspace{20pt}
+\insertauthor\par\vspace{6pt}
+{\small\color{muted}\insertdate\par}\vspace{10pt}
+{\tiny\color{muted}\faRobot\ 100\% human-reviewed* \quad {\color{muted!70}*mostly}\par}
+\vfill}

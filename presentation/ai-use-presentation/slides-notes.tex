@@ -1,0 +1,9 @@
+% Presenter view: slide on the left, speaker notes on the right
+% (open with pdfpc, or just page through it on a second screen).
+\documentclass[aspectratio=43,11pt]{beamer}
+\input{preamble}
+\setbeameroption{show notes on second screen=right}
+\setbeamertemplate{note page}{\vspace{1.5em}\large\insertnote}
+\begin{document}
+\input{content}
+\end{document}
