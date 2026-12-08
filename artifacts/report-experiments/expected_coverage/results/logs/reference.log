@@ -1,0 +1,38 @@
+tau=1 dataset=0: zero likelihood under SIR
+tau=1 dataset=1: zero likelihood under SIR
+tau=1 dataset=4: zero likelihood under SIR
+tau=1 dataset=6: zero likelihood under SIR
+tau=1 dataset=7: zero likelihood under SIR
+tau=1 dataset=8: zero likelihood under SIR
+tau=1 dataset=10: zero likelihood under SIR
+tau=1 dataset=12: zero likelihood under SIR
+tau=2 dataset=1: zero likelihood under SIR
+tau=2 dataset=3: zero likelihood under SIR
+tau=2 dataset=5: zero likelihood under SIR
+tau=2 dataset=6: zero likelihood under SIR
+tau=2 dataset=8: zero likelihood under SIR
+tau=2 dataset=9: zero likelihood under SIR
+tau=2 dataset=12: zero likelihood under SIR
+tau=3 dataset=2: zero likelihood under SIR
+tau=3 dataset=3: zero likelihood under SIR
+tau=3 dataset=4: zero likelihood under SIR
+tau=3 dataset=8: zero likelihood under SIR
+tau=3 dataset=12: zero likelihood under SIR
+tau=4 dataset=0: zero likelihood under SIR
+tau=4 dataset=1: zero likelihood under SIR
+tau=4 dataset=3: zero likelihood under SIR
+tau=4 dataset=4: zero likelihood under SIR
+tau=4 dataset=6: zero likelihood under SIR
+tau=4 dataset=7: zero likelihood under SIR
+tau=4 dataset=8: zero likelihood under SIR
+tau=4 dataset=9: zero likelihood under SIR
+tau=4 dataset=11: zero likelihood under SIR
+tau=4 dataset=12: zero likelihood under SIR
+tau=4 dataset=13: zero likelihood under SIR
+tau=4 dataset=14: zero likelihood under SIR
+tau=0: 15/15 outbreaks have positive SIR likelihood, max split R-hat [1.005  1.0023]
+tau=1: 7/15 outbreaks have positive SIR likelihood, max split R-hat [1.0033 1.0014]
+tau=2: 8/15 outbreaks have positive SIR likelihood, max split R-hat [1.005  1.0034]
+tau=3: 10/15 outbreaks have positive SIR likelihood, max split R-hat [1.0019 1.0014]
+tau=4: 3/15 outbreaks have positive SIR likelihood, max split R-hat [1.0012 1.001 ]
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/results/reference.npz

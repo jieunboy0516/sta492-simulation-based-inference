@@ -1,0 +1,17 @@
+torch.linalg.solve_triangular has its arguments reversed and does not return a copy of one of the inputs.
+X = torch.triangular_solve(B, A).solution
+should be replaced with
+X = torch.linalg.solve_triangular(A, B). (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/BatchLinearAlgebra.cpp:2196.)
+  outputs, _ = torch.triangular_solve(
+npe tau=0 {np.float64(0.2): np.float64(0.114), np.float64(0.4): np.float64(0.251), np.float64(0.6): np.float64(0.414), np.float64(0.8): np.float64(0.63)}
+npe tau=1 {np.float64(0.2): np.float64(0.057), np.float64(0.4): np.float64(0.144), np.float64(0.6): np.float64(0.272), np.float64(0.8): np.float64(0.485)}
+npe tau=2 {np.float64(0.2): np.float64(0.025), np.float64(0.4): np.float64(0.068), np.float64(0.6): np.float64(0.139), np.float64(0.8): np.float64(0.275)}
+npe tau=3 {np.float64(0.2): np.float64(0.045), np.float64(0.4): np.float64(0.104), np.float64(0.6): np.float64(0.186), np.float64(0.8): np.float64(0.335)}
+npe tau=4 {np.float64(0.2): np.float64(0.005), np.float64(0.4): np.float64(0.016), np.float64(0.6): np.float64(0.036), np.float64(0.8): np.float64(0.095)}
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/results/epc-npe.npz
+fmpe tau=0 {np.float64(0.2): np.float64(0.155), np.float64(0.4): np.float64(0.32), np.float64(0.6): np.float64(0.502), np.float64(0.8): np.float64(0.705)}
+fmpe tau=1 {np.float64(0.2): np.float64(0.101), np.float64(0.4): np.float64(0.223), np.float64(0.6): np.float64(0.379), np.float64(0.8): np.float64(0.588)}
+fmpe tau=2 {np.float64(0.2): np.float64(0.06), np.float64(0.4): np.float64(0.136), np.float64(0.6): np.float64(0.241), np.float64(0.8): np.float64(0.409)}
+fmpe tau=3 {np.float64(0.2): np.float64(0.086), np.float64(0.4): np.float64(0.181), np.float64(0.6): np.float64(0.308), np.float64(0.8): np.float64(0.488)}
+fmpe tau=4 {np.float64(0.2): np.float64(0.03), np.float64(0.4): np.float64(0.067), np.float64(0.6): np.float64(0.128), np.float64(0.8): np.float64(0.239)}
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/results/epc-fmpe.npz

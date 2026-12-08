@@ -1,0 +1,49 @@
+% One-cell update diagrams. State colours match the simulated grids.
+\definecolor{cellSusceptible}{HTML}{FCFCFA}
+\definecolor{cellPresymptomatic}{HTML}{DCAA40}
+\definecolor{cellInfectious}{HTML}{6055B7}
+\definecolor{cellRecovered}{HTML}{C1C6CA}
+
+\newenvironment{celltransitions}{%
+  \begin{tikzpicture}[
+    cell/.style={circle, draw=black!70, line width=.65pt, minimum size=8.5mm,
+                 inner sep=0pt},
+    transition/.style={-{Stealth[length=2.2mm,width=1.6mm]}, draw=black!80,
+                       line width=.7pt},
+    stay/.style={transition, loop below, min distance=7mm},
+    every node/.style={font=\small}]
+}{\end{tikzpicture}}
+
+% Both models have the same recovery step and the same three self-loops.
+\newcommand{\cellrecoveryandloops}{%
+  \draw[transition] (I) -- node[above] {$\theta_2$} (R);
+  \path (S) edge[stay] node[below] {$(1-\theta_1)^{k_c}$} (S)
+        (I) edge[stay] node[below] {$1-\theta_2$} (I)
+        (R) edge[stay] node[below] {$1$} (R);
+}
+
+\newcommand{\sirtransitions}{%
+  \begin{celltransitions}
+    \node[cell,fill=cellSusceptible] (S) at (0,0) {$\mathsf{S}$};
+    \node[cell,fill=cellInfectious,text=white] (I) at (3,0) {$\mathsf{I}$};
+    \node[cell,fill=cellRecovered] (R) at (5.1,0) {$\mathsf{R}$};
+    \draw[transition] (S) -- node[above] {$1-(1-\theta_1)^{k_c}$} (I);
+    \cellrecoveryandloops
+  \end{celltransitions}%
+}
+
+\newcommand{\spirtransitions}{%
+  \begin{celltransitions}
+    \node[cell,fill=cellSusceptible] (S) at (0,0) {$\mathsf{S}$};
+    \node[cell,fill=cellPresymptomatic] (P1) at (3,0) {$\mathsf{P}_1$};
+    \node[inner sep=1.5pt] (more) at (4.2,0) {$\cdots$};
+    \node[cell,fill=cellPresymptomatic] (Ptau) at (5.4,0) {$\mathsf{P}_\tau$};
+    \node[cell,fill=cellInfectious,text=white] (I) at (7.05,0) {$\mathsf{I}$};
+    \node[cell,fill=cellRecovered] (R) at (9.15,0) {$\mathsf{R}$};
+    \draw[transition] (S) -- node[above] {$1-(1-\theta_1)^{k_c}$} (P1);
+    \draw[transition] (P1) -- node[above] {$1$} (more);
+    \draw[transition] (more) -- node[above] {$1$} (Ptau);
+    \draw[transition] (Ptau) -- node[above] {$1$} (I);
+    \cellrecoveryandloops
+  \end{celltransitions}%
+}

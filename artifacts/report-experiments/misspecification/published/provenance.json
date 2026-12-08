@@ -1,0 +1,75 @@
+{
+  "python": "3.11.12",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "numba": "0.65.1",
+    "llvmlite": "0.47.0",
+    "arviz": "0.23.4",
+    "matplotlib": "3.11.2",
+    "sbi": "0.25.0",
+    "torch": "2.5.1",
+    "zuko": "1.6.0",
+    "nflows": "0.14",
+    "pyknos": "0.16.0",
+    "tensorboard": "2.21.0"
+  },
+  "neural_fit": "retrained",
+  "neural_checkpoints": {
+    "training": {
+      "simulator": "cellular SIR with four edge-sharing neighbors and synchronous updates",
+      "prior": "independent uniform transmission and recovery probabilities on [0,1]",
+      "grid_side": 24,
+      "initial_cluster_side": 2,
+      "visits": [
+        9,
+        10
+      ],
+      "fit": {
+        "training_simulations": 8192,
+        "validation_simulations": 250,
+        "prior_draws": 34024,
+        "bank_seed": 40170,
+        "model_seed": 2400,
+        "training_seed": 2401,
+        "batch_size": 128,
+        "learning_rate": 0.0005,
+        "epoch_limit": 250,
+        "patience": 25,
+        "fm_validation_times": 4
+      },
+      "architectures": {
+        "npe": {
+          "model": "nsf",
+          "embedding": "flattened raw maps",
+          "num_transforms": 4,
+          "num_bins": 8,
+          "num_blocks": 1,
+          "hidden_features": 48
+        },
+        "fmpe": {
+          "embedding": "visits as channels; conv(12,5,3,2), SiLU, conv(16,3,2,1), SiLU, adaptive average pool 2x2, linear 64 to 24",
+          "hidden_features": 128,
+          "num_layers": 3,
+          "t_embedding_dim": 16
+        }
+      }
+    },
+    "sha256": {
+      "npe.pt": "81b8a59b4805ac3cb2782975f4ec990212c750d0b599078c76f88754e040ef5b",
+      "fmpe.pt": "9f1c0846e0b3d6a8a42bb9ad03a16b6ee381daf83a9616675fc98d39c6c8ddf4"
+    }
+  },
+  "code_sha256": {
+    "manuscript.py": "86864386cee98152bd737846b5bde394588e531d8f8a4491349197252bd557c5",
+    "neural.py": "e3da515bb29a7e6597765f5a3cb2807ddcea6a4f29a4a143436f19bbfd082c2c",
+    "posterior_figure.py": "3dadc52e79215d540fe8d19ccab036ae2cf2f67e6eda316b4069f4b01e323c52",
+    "posteriors.py": "ebff09adad8c39fadd8b5949a10c61f5c611600fc0a0fb4bbd3fd93feb1b242d",
+    "reference.py": "543f62068ec535b3de51f87456e1f2a5119400e45c1a1940c27b1d3fb4395a88",
+    "run.py": "da0d9da3b8e5f8f7d3199a7efc9ca0ed62364dabf14abc32cf73114836aafcd1",
+    "trajectories.py": "bd2286781e77d9df0d1819cc35287ce739242bb54e7920d0f71d9aca9ad31b6e",
+    "verify.py": "fa9c122c1cc234190c5ca6f81f2dc6a0205f22671c6d4f6011af5926af59eaca"
+  },
+  "compiled_manuscript": true
+}

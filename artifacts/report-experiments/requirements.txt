@@ -1,0 +1,16 @@
+# Python 3.11; versions used for the published CPU run.
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+numba==0.65.1
+llvmlite==0.47.0
+arviz==0.23.4
+sbi==0.25.0
+torch==2.5.1
+zuko==1.6.0
+pyknos==0.16.0
+nflows==0.14
+pyro-ppl==1.9.2
+tensorboard==2.21.0
+pymc==5.28.5
+pytensor==2.38.3

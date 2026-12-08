@@ -33,6 +33,7 @@
 \renewenvironment{abstract}{\section*{\abstractname}}{}
 \setlength{\cftbeforesecskip}{4pt}
 
+\raggedbottom
 \frenchspacing
 
 \NewCommandCopy{\originaloperatorname}{\operatorname}
@@ -87,7 +88,11 @@
   {\topsep}{\topsep}{\itshape}{}{\sffamily\bfseries}{.}{.5em}{}
 \newtheoremstyle{reportdefinition}
   {\topsep}{\topsep}{\normalfont}{}{\sffamily\bfseries}{.}{.5em}{}
+\newtheoremstyle{reportprompt}
+  {\topsep}{\topsep}{\normalfont\ttfamily}{}{\fontfamily{lmtt}\bfseries}{.}{.5em}{}
 
+\theoremstyle{reportprompt}
+\newtheorem{prompt}{Prompt}
 \theoremstyle{reporttheorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
@@ -113,3 +118,16 @@
   \input{glyphtounicode}
   \pdfgentounicode=1
 \fi
+
+% Float placement: let figures float instead of forcing them with [H].
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@fpsep}{\floatsep}
+\makeatother

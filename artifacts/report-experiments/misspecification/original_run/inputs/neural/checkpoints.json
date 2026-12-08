@@ -1,0 +1,45 @@
+{
+  "training": {
+    "simulator": "cellular SIR with four edge-sharing neighbors and synchronous updates",
+    "prior": "independent uniform transmission and recovery probabilities on [0,1]",
+    "grid_side": 24,
+    "initial_cluster_side": 2,
+    "visits": [
+      9,
+      10
+    ],
+    "fit": {
+      "training_simulations": 8192,
+      "validation_simulations": 250,
+      "prior_draws": 34024,
+      "bank_seed": 40170,
+      "model_seed": 2400,
+      "training_seed": 2401,
+      "batch_size": 128,
+      "learning_rate": 0.0005,
+      "epoch_limit": 250,
+      "patience": 25,
+      "fm_validation_times": 4
+    },
+    "architectures": {
+      "npe": {
+        "model": "nsf",
+        "embedding": "flattened raw maps",
+        "num_transforms": 4,
+        "num_bins": 8,
+        "num_blocks": 1,
+        "hidden_features": 48
+      },
+      "fmpe": {
+        "embedding": "visits as channels; conv(12,5,3,2), SiLU, conv(16,3,2,1), SiLU, adaptive average pool 2x2, linear 64 to 24",
+        "hidden_features": 128,
+        "num_layers": 3,
+        "t_embedding_dim": 16
+      }
+    }
+  },
+  "sha256": {
+    "npe.pt": "d8cd1bb0a6d11eb2bc1c9ab75430cbfac2c8719be25085c39a70472151df4a51",
+    "fmpe.pt": "1a40bed79163b1de03ce9c42b5c56fb446b4798714c67756421b39c316758f83"
+  }
+}

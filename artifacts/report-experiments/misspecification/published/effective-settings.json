@@ -1,0 +1,93 @@
+{
+  "theta": [
+    0.4989631228474053,
+    0.26451491183267895
+  ],
+  "grid_side": 24,
+  "initial_cluster_side": 2,
+  "evolution": {
+    "seed": 1852637402,
+    "horizon": 32,
+    "snapshot_times": [
+      0,
+      8,
+      16,
+      24,
+      32
+    ],
+    "spir_delay": 8,
+    "initially_symptomatic": true
+  },
+  "posterior": {
+    "seed": 3077963830,
+    "visits": [
+      9,
+      10
+    ],
+    "spir_delay": 2,
+    "initially_symptomatic": false,
+    "grid_size": 176
+  },
+  "reference": {
+    "sweeps": 12000,
+    "warmup": 4000,
+    "starts": [
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.35,
+        0.7
+      ],
+      [
+        0.65,
+        0.35
+      ],
+      [
+        0.75,
+        0.75
+      ]
+    ],
+    "base_seed": {
+      "sir": 7104,
+      "spir": 75019
+    },
+    "attempts": {
+      "sir": 4,
+      "spir": 1
+    },
+    "workers": 2
+  },
+  "neural": {
+    "training_simulations": 8192,
+    "validation_simulations": 250,
+    "prior_draws": 34024,
+    "bank_seed": 40170,
+    "model_seed": 2400,
+    "training_seed": 2401,
+    "batch_size": 128,
+    "learning_rate": 0.0005,
+    "epoch_limit": 250,
+    "patience": 25,
+    "fm_validation_times": 4,
+    "density_batch_size": 256,
+    "ode_atol": 1e-05,
+    "ode_rtol": 0.0001
+  },
+  "figure": {
+    "credible_masses": [
+      0.5,
+      0.9
+    ],
+    "transmission_limits": [
+      0.2,
+      0.7
+    ],
+    "recovery_limits": [
+      0.0,
+      0.4
+    ],
+    "log_density_floor": -4
+  }
+}

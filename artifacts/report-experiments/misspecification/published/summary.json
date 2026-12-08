@@ -1,0 +1,286 @@
+{
+  "evolution": {
+    "state_codes": {
+      "S": 0,
+      "I": 1,
+      "R": 2,
+      "P": 3
+    },
+    "snapshot_counts": {
+      "sir": [
+        {
+          "time": 0,
+          "S": 572,
+          "I": 4,
+          "R": 0,
+          "P": 0
+        },
+        {
+          "time": 8,
+          "S": 467,
+          "I": 62,
+          "R": 47,
+          "P": 0
+        },
+        {
+          "time": 16,
+          "S": 236,
+          "I": 118,
+          "R": 222,
+          "P": 0
+        },
+        {
+          "time": 24,
+          "S": 27,
+          "I": 91,
+          "R": 458,
+          "P": 0
+        },
+        {
+          "time": 32,
+          "S": 4,
+          "I": 10,
+          "R": 562,
+          "P": 0
+        }
+      ],
+      "spir": [
+        {
+          "time": 0,
+          "S": 572,
+          "I": 4,
+          "R": 0,
+          "P": 0
+        },
+        {
+          "time": 8,
+          "S": 465,
+          "I": 0,
+          "R": 4,
+          "P": 107
+        },
+        {
+          "time": 16,
+          "S": 203,
+          "I": 66,
+          "R": 45,
+          "P": 262
+        },
+        {
+          "time": 24,
+          "S": 10,
+          "I": 132,
+          "R": 241,
+          "P": 193
+        },
+        {
+          "time": 32,
+          "S": 0,
+          "I": 63,
+          "R": 503,
+          "P": 10
+        }
+      ]
+    }
+  },
+  "posterior": {
+    "visible_counts": {
+      "sir": [
+        55,
+        62
+      ],
+      "spir": [
+        45,
+        53
+      ]
+    },
+    "truth_cell": {
+      "row": 46,
+      "column": 87
+    },
+    "panels": {
+      "sir_reference": {
+        "mean": [
+          0.48991202323197014,
+          0.2808604400153872
+        ],
+        "regions": [
+          {
+            "level": 0.5,
+            "density_threshold": 66.92873283773937,
+            "cells": 161,
+            "total_cells": 30976,
+            "area": 0.005197572314049587,
+            "achieved_mass": 0.500341446395946,
+            "contains_truth": true
+          },
+          {
+            "level": 0.9,
+            "density_threshold": 13.500703030019832,
+            "cells": 534,
+            "total_cells": 30976,
+            "area": 0.017239152892561983,
+            "achieved_mass": 0.9003339278520361,
+            "contains_truth": true
+          }
+        ]
+      },
+      "sir_npe": {
+        "mean": [
+          0.5018829430465688,
+          0.29220754532351473
+        ],
+        "regions": [
+          {
+            "level": 0.5,
+            "density_threshold": 57.080425646602706,
+            "cells": 180,
+            "total_cells": 30976,
+            "area": 0.00581095041322314,
+            "achieved_mass": 0.5006549134013791,
+            "contains_truth": true
+          },
+          {
+            "level": 0.9,
+            "density_threshold": 9.027159454200763,
+            "cells": 672,
+            "total_cells": 30976,
+            "area": 0.02169421487603306,
+            "achieved_mass": 0.9001718685762337,
+            "contains_truth": true
+          }
+        ]
+      },
+      "sir_fmpe": {
+        "mean": [
+          0.46938132995481463,
+          0.27249362816390077
+        ],
+        "regions": [
+          {
+            "level": 0.5,
+            "density_threshold": 48.00468017451016,
+            "cells": 226,
+            "total_cells": 30976,
+            "area": 0.007295971074380165,
+            "achieved_mass": 0.5012103737306542,
+            "contains_truth": true
+          },
+          {
+            "level": 0.9,
+            "density_threshold": 8.31196072112205,
+            "cells": 781,
+            "total_cells": 30976,
+            "area": 0.02521306818181818,
+            "achieved_mass": 0.9002203293957987,
+            "contains_truth": true
+          }
+        ]
+      },
+      "spir_reference": {
+        "mean": [
+          0.48284033667758774,
+          0.2807674432301719
+        ],
+        "regions": [
+          {
+            "level": 0.5,
+            "density_threshold": 53.20317695081645,
+            "cells": 202,
+            "total_cells": 30976,
+            "area": 0.006521177685950413,
+            "achieved_mass": 0.5006342874369383,
+            "contains_truth": true
+          },
+          {
+            "level": 0.9,
+            "density_threshold": 10.714832243156927,
+            "cells": 667,
+            "total_cells": 30976,
+            "area": 0.021532799586776858,
+            "achieved_mass": 0.900183856183304,
+            "contains_truth": true
+          }
+        ]
+      },
+      "spir_npe": {
+        "mean": [
+          0.35277096391897456,
+          0.19082961415829378
+        ],
+        "regions": [
+          {
+            "level": 0.5,
+            "density_threshold": 97.03388130527287,
+            "cells": 104,
+            "total_cells": 30976,
+            "area": 0.0033574380165289257,
+            "achieved_mass": 0.5018622703851365,
+            "contains_truth": false
+          },
+          {
+            "level": 0.9,
+            "density_threshold": 13.4229012093282,
+            "cells": 409,
+            "total_cells": 30976,
+            "area": 0.013203770661157025,
+            "achieved_mass": 0.9004196518275231,
+            "contains_truth": false
+          }
+        ]
+      },
+      "spir_fmpe": {
+        "mean": [
+          0.3773628424412208,
+          0.19637778593780011
+        ],
+        "regions": [
+          {
+            "level": 0.5,
+            "density_threshold": 52.53122916045077,
+            "cells": 203,
+            "total_cells": 30976,
+            "area": 0.006553460743801653,
+            "achieved_mass": 0.501093070598983,
+            "contains_truth": false
+          },
+          {
+            "level": 0.9,
+            "density_threshold": 8.761072238750126,
+            "cells": 720,
+            "total_cells": 30976,
+            "area": 0.02324380165289256,
+            "achieved_mass": 0.900210380402513,
+            "contains_truth": false
+          }
+        ]
+      }
+    },
+    "area_comparisons": {
+      "sir_npe": {
+        "level": 0.9,
+        "cells": 672,
+        "reference_cells": 534,
+        "percent_area_change": 25.84269662921348
+      },
+      "sir_fmpe": {
+        "level": 0.9,
+        "cells": 781,
+        "reference_cells": 534,
+        "percent_area_change": 46.254681647940075
+      },
+      "spir_npe": {
+        "level": 0.9,
+        "cells": 409,
+        "reference_cells": 667,
+        "percent_area_change": -38.680659670164914
+      },
+      "spir_fmpe": {
+        "level": 0.9,
+        "cells": 720,
+        "reference_cells": 667,
+        "percent_area_change": 7.946026986506746
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 \documentclass[11pt,letterpaper,twoside]{article}
 
 \input{preamble}
+\input{figures/experiment-values}
+\input{../artifacts/report-experiments/sir/diagrams/cellular-transitions}
 
 % Replace each visible TODO prompt with your own writing.
 % The section structure is a starting point; adapt it to your research question.
@@ -106,6 +108,7 @@ The following will be a work-horse example in the sequel. It is a modification o
 classic SIR model from epidemiology.
 
 \begin{example}[Cellular SIR]
+  \label{ex:cellular-sir}
   Suppose we visit a population at fixed integer times $1\le t_1<\cdots<t_n\le T$
   and record which people are infectious at each visit. From these snapshots we would like to infer the transmission
   probability $\theta_1$ and the recovery probability $\theta_2$. In one step,
@@ -119,7 +122,7 @@ classic SIR model from epidemiology.
   if all $k$ transmission attempts fail, which has probability $(1-\theta_1)^k$.
   All cells update simultaneously, with independent draws given the current grid.
 
-  \begin{algorithm}[H]
+  \begin{algorithm}[tbp]
   \caption{Simulator for the cellular SIR model}
   \begin{algorithmic}[1]
     \renewcommand{\algorithmicrequire}{\textbf{Input:}}
@@ -145,11 +148,11 @@ classic SIR model from epidemiology.
   \end{algorithmic}
   \end{algorithm}
 
-  \begin{figure}[H]
+  \begin{figure}[tbp]
     \centering
     \resizebox{0.98\linewidth}{!}{\input{figures/cellular-sir-evolution.tikz}}
     \caption{One run of the cellular SIR simulator with
-      $(\theta_1,\theta_2)\approx(0.499,0.265)$. Four infectious cells at the
+      $(\theta_1,\theta_2)\approx\ExpTheta$. \ExpInitialCases{} infectious cells at the
       centre seed the outbreak. Each panel shows the full grid $z_t$.
       At a visit, only the violet cells are recorded as ones in $x_t$.}
     \label{fig:cellular-sir-evolution}
@@ -171,16 +174,16 @@ classic SIR model from epidemiology.
     = \prod_c K_\theta\bigl(z_t(c),z_{t-1}(c);k_c\bigr),
   \]
   where $k_c=k_c(z_{t-1})$ is the number of infectious neighbours of $c$ in
-  $z_{t-1}$. The entries of $K_\theta$ are given below, with the previous
-  state in the rows and the new state in the columns.
-  \[
-    \begin{array}{c|ccc}
-      z_{t-1}(c)\backslash z_t(c) & \mathsf{S} & \mathsf{I} & \mathsf{R} \\ \hline
-      \mathsf{S} & (1-\theta_1)^{k_c} & 1-(1-\theta_1)^{k_c} & 0 \\
-      \mathsf{I} & 0 & 1-\theta_2 & \theta_2 \\
-      \mathsf{R} & 0 & 0 & 1
-    \end{array}
-  \]
+  $z_{t-1}$. For a given $k_c$, the state transition diagram in
+  Figure~\ref{fig:cellular-sir-transitions} shows how
+  one cell updates.
+  \begin{figure}[tbp]
+    \centering
+    \sirtransitions
+    \caption{The nodes are the possible states of the cell, and the label on
+      $a\to b$ is the one-step transition probability $K_\theta(b,a;k_c)$.}
+    \label{fig:cellular-sir-transitions}
+  \end{figure}
 
   At each visit we record the binary map $x_{t_i}=m(z_{t_i})$, where
   $m(z_{t_i})(c)=\ind{\{z_{t_i}(c)=\mathsf{I}\}}$. Thus, given
@@ -205,19 +208,21 @@ classic SIR model from epidemiology.
   simulated-based methods on this problem.
 
   The astute reader will have noticed that this simulator can be described by using
-  the undirected graphical model in Figure~\ref{fig:cellular-sir}. The clique potentials will be given
+  the undirected graphical model in the upper panel of Figure~\ref{fig:cellular-sir}. The clique potentials will be given
   by $K_\theta$. This further implies that this implicit model forms an exponential
   family. 
 \end{example}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \resizebox{0.90\linewidth}{!}{\input{figures/cellular-sir.tikz}}
+  \resizebox{0.90\linewidth}{!}{\input{../artifacts/report-experiments/sir/diagrams/cellular-sir.tikz}}
   \caption{One update of the cellular SIR simulator. Above, the next state of a
     cell depends on its previous state and those of its four neighbours. Two
-    edges of the transition clique are omitted for clarity. Below, the grids
-    form a Markov chain. The shaded node $x_{t_i}$ is the infectious-cell map
-    recorded at visit $i$.}
+    edges of the transition clique are omitted for clarity.
+    Unlike Figure~\ref{fig:cellular-sir-transitions}, which gives the one-step
+    transition probabilities for a single cell, the directed graphical model in
+    the lower panel specifies the conditional dependencies among successive
+    grids and the observed infectious-cell map $x_{t_i}$ (shaded).}
   \label{fig:cellular-sir}
 \end{figure}
 
@@ -255,8 +260,28 @@ that it combines
 (2) whether it is likely that $\P_\theta$ could have generated the observed data
   as described by the likelihood $\ell(\theta; X) = p_\theta(X)$.
 
-\placeholder{Discuss things one would like to do with a posterior, e.g., HPD intervals,
-point estimates for $\theta_*$. How these things can be done using Monte Carlo methods.}
+There are various ways to summarize our beliefs regarding the parameters after having
+observed the data. For example, one may estimate $\theta$ by using the posterior mean
+$\hat{\theta} = \E[\theta \mid X]$ or perform uncertainty quantification using credible
+regions.
+
+\begin{definition}[Credible and HPD regions]
+  A set $C_\gamma^\pi(X)$ is said to be a level $\gamma$ \textit{credible region}
+  for $\theta$ under the prior $\pi$ if for all $\gamma$
+  \[
+  \Pi(\theta\in C_\gamma^\pi(X) \mid X) \geq \gamma.
+  \]
+  Such a set is called a \textit{highest posterior density} (HPD) region
+  if in addition to the previous requirement it also satisfies 
+  $\pi(\theta\mid X) > \pi(\theta' \mid X)$ for any $\theta \in C_\gamma^\pi(X)$
+  and $\theta' \in \Theta - C_\gamma^\pi(X)$. That is to say, an HPD region
+  is the smallest credible region of its level.
+\end{definition}
+
+Given draws $\theta^1,\ldots,\theta^K$ from $\pi(\cdot\mid x)$, their sample
+mean estimates the posterior mean. Let $\hat c_\gamma$ be the empirical
+$(1-\gamma)$-quantile of the density values $\pi(\theta^k\mid x)$. We estimate
+the HPD region by $\widehat C_\gamma^\pi(x)=\{\theta:\pi(\theta\mid x)\geq\hat c_\gamma\}$.
 
 \placeholder{Use that to lead into asymptotic properties of Bayesian methods, posterior
 contraction and BvM.}
@@ -430,19 +455,155 @@ model misspecification. Since deep learning methods are known to behave unpredic
 on out-of-distribution data, this raises the conern that our estimated
 posterior may be unreliable \cite{chen2025diffusions}.
 
-\begin{example}[Cellular SEIR]
-  The cellular SIR model introduced earlier is incomplete, and does not take into account
-  the \placeholder{smt for exposed period} of a disease. \placeholder{finish this}
+\begin{example}[Cellular SPIR]
+  You can imagine the cellular SIR model of Example~\ref{ex:cellular-sir}
+  is a simplistic view of the world, and that in reality diseases spread in more
+  complicated ways. One possible such complication is a \textit{pre-symptomatic}
+  or \textit{incubation} period for the virus during which the patient is infected
+  and can spread the disease but does not show any symptoms. That is to say, that
+  there is a state $\mathsf{P}$ in additional to the existing $\mathsf{SIR}$
+  lasting for $\tau$ steps, during which a person is infected but pre-symptomatic.
+  We call this new model the $\mathsf{SPIR}$ model. If our scientists perform
+  their analyses using the $\mathsf{SIR}$ simulator where the disease being analyzed
+  has an incubation period $\tau > 0$ then they are dealing with model misspecification.
+
+  Here $k_c$ counts neighbours in either $\mathsf{P}$ or $\mathsf{I}$ at the
+  previous step. A newly infected cell spends one step in each of
+  $\mathsf{P}_1,\ldots,\mathsf{P}_\tau$ before entering $\mathsf{I}$.
+  \[ \spirtransitions \]
+
+  \begin{figure}[tbp]
+    \centering
+    \resizebox{0.98\linewidth}{!}{\input{figures/cellular-spir-evolution.tikz}}
+    \caption{One run of the cellular SPIR simulator with $\tau=\ExpEvolutionDelay$, using
+      the same $\theta$, initial grid and random draws as the SIR run in
+      Figure~\ref{fig:cellular-sir-evolution}. At $t=\ExpEvolutionVisit$, all \ExpTransmitting{} cells that can
+      transmit are pre-symptomatic. A visit records only symptomatic cells, so $x_{\ExpEvolutionVisit}$ is all zeros.}
+    \label{fig:cellular-spir-evolution}
+  \end{figure}
+
+  This model is still simple enough, and we run it as small enough scales such that
+  the sort of analysis we did for the $\mathsf{SIR}$ model to find its exact likelihood
+  is still possible, though still tremendously slow. We will use the exact likelihood
+  and the exact posterior we obtain in this way as a benchmark for simulation-based methods.
 \end{example}
 
 \subsection{The Effects of Model Misspecification}
 
-\placeholder{Overconfident posteriors, use cellular SIR example and some others maybe}
+We can empirically investigate the impact of model misspecification on
+our posterior distributions by using $\P_* = \mathsf{SPIR}(\theta_*)$
+to generate synthetic data and the model $M = \Set{\mathsf{SIR}(\theta)}$
+to perform our analysis. In the limited settings that we employ here
+it is possible to integrate out the internal states of the simulators
+to obtain exact posteriors. To make meaningful comparisons, we construct
+an exact reference posterior using a model that captures the true
+data-generating process. That is to say, we use the model
+$M'=\Set{\mathsf{SPIR}(\theta)}$ with $\tau$ fixed at its generating value
+to compute the reference posterior, while the simulation-based methods use $M$. In this
+way, the differences between the well-specified and misspecified settings
+become clearer.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.94\linewidth]{figures/cellular-posterior-comparison-visits5-10.pdf}
+  \caption{Posterior inference for two outbreaks simulated with the same
+    $\theta_*$ and random seed. \ExpInitialCases{} central cells are infected at step zero.
+    In (a), the SIR maps show \ExpSirFirstCount{} and \ExpSirSecondCount{} infectious cells at steps \ExpFirstVisit{} and \ExpSecondVisit.
+    In (b), the \ExpInitialCasesLower{} initial infections are pre-symptomatic at step zero,
+    and the SPIR maps show \ExpSpirFirstCount{} and \ExpSpirSecondCount{} symptomatic cells at the same visits.
+    Each plotted reference density averages over $\ExpReferenceDraws$ hidden histories
+    sampled by Markov chain Monte Carlo.}
+  \label{fig:posterior-comparison}
+\end{figure}
+
+First, let's look at the well-specified case $\tau=0$. We obtain both the
+exact posterior by integrating out the
+internal states of the simulator and the approximated posteriors
+using the methods discussed previously. Figure~\ref{fig:posterior-comparison}(a) shows the three posteriors.
+As we would hope, these methods perform rather well. The posterior means
+are close to the true parameters for both methods. All three $\ExpSmallRegion$ highest
+posterior density regions contain the true parameter pair $\theta_*$.
+Now, if we introduce misspecification by
+increasing $\tau$ to $\ExpComparisonDelay$, we obtain Figure~\ref{fig:posterior-comparison}(b),
+where we observe that our simulation-based methods do not
+construct good approximations to the exact posterior at all.
+In fact, even though both methods put little mass near the true parameters,
+the NPE posterior is more concentrated than the reference posterior.
+Both $\ExpLargeRegion$ regions exclude $\theta_*$, with NPE's region about $\ExpNpeAreaDifference$
+smaller in area than the reference region and FMPE's about $\ExpFmpeAreaDifference$ larger.
+For this outbreak, NPE is simultaneously over-confident and wrong.
+
+The results of the previous experiment can be clarified through the notion
+of \textit{expected coverage} of the posterior approximation
+which helps with understanding whether the approximation is conservative or
+overconfidents \cite{cannon2022misspecification}.
+
+\begin{definition}[Expected coverage]
+  The \textit{expected coverage} of a posterior surrogate $q(\theta \mid X)$ is
+   the mean size of its level $\gamma$ HPD regions
+  \[
+  \mathsf{EPC}(q; \gamma)
+  = \E_{X\sim \P_*}\left[\Pi\left(\theta \in C_\gamma^q(X) \mid X\right)\right].
+  \]
+  where $\Pi$ is the parameter-data distribution under the assumed model and $\P_*$
+  is the data generating process. If we have access to samples from the
+  exact posterior, this quantity can be approximated using Monte Carlo
+  methods (Algorithm~\ref{alg:expected-coverage}).
+\end{definition}
+
+\begin{algorithm}[tbp]
+\caption{Monte Carlo estimate of expected coverage}\label{alg:expected-coverage}
+\begin{algorithmic}[1]
+  \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+  \renewcommand{\algorithmicensure}{\textbf{Output:}}
+  \REQUIRE Access to draws from $\P_*$ and $\Pi(\cdot\mid x)$, nominal level $\gamma$, and surrogate $q$
+  \ENSURE Estimated expected coverage $\widehat{\mathsf{EPC}}(q;\gamma)$
+  \STATE Draw $x_1,\ldots,x_n$ independently from $\P_*$.
+  \FOR{$i=1,\ldots,n$}
+    \STATE Using draws from $q(\cdot\mid x_i)$, estimate the HPD region
+      $\widehat C_\gamma^q(x_i)$ as in Section~\ref{sec:background}.
+    \STATE Draw $v_1,\ldots,v_M$ from the assumed-model posterior $\Pi(\cdot\mid x_i)$.
+    \STATE Set $m_i\gets M^{-1}\sum_{j=1}^M\ind{\{v_j\in\widehat C_\gamma^q(x_i)\}}$.
+  \ENDFOR
+  \RETURN $n^{-1}\sum_{i=1}^n m_i$
+\end{algorithmic}
+\end{algorithm}
+
+Notice that if $q(\cdot \mid X)$ is a good approximation to the true
+posterior $\pi(\cdot \mid X)$ then one would expect that their HPD regions
+would be quite similar to each other. That is, one hopes that for any
+$\gamma$---which is called the nominal coverage---the HPD region $C_\gamma^q(X)$
+constructed using $q$ would actually have expected coverage $\gamma$.
+If this is not the case, and the HPD region's actual expected coverage is less
+than $\gamma$, we say that $q$ is \textit{overconfident} because on average
+it assigns larger probabilities than the exact posterior. Likewise, if the
+actual expected coverage is greater than $\gamma$, then we say that $q$ is
+\textit{conservative} since it assigns smaller probabilites on average than the
+exact posterior. Therefore, if one plots the actual coverage against the nominal,
+the deviations above the diagonal line indicate that $q$ is conservative at that
+level, whereas deviations below the diagonal line indciate that $q$ is overconfident.
+
+Figure~\ref{fig:expected-coverage} plots the expected coverage of the NPE and FMPE
+posteriors of Figure~\ref{fig:posterior-comparison}, both trained on $\mathsf{SIR}$,
+when the data come from $\mathsf{SPIR}(\theta_*)$ with increasing incubation periods $\tau$.
+In the well-specified case $\tau=0$, NPE is already overconfident while FMPE is slightly
+conservative. Both become steadily more overconfident as $\tau$ grows.
+At nominal coverage $0.8$, the expected coverage of NPE falls from $0.54$ at $\tau=0$
+to $0.05$ at $\tau=4$, and that of FMPE from $0.85$ to $0.25$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.94\linewidth]{figures/expected-coverage-visits5-10.pdf}
+  \caption{Expected coverage against nominal coverage for NPE and FMPE, with 15 outbreaks
+    simulated from $\mathsf{SPIR}(\theta_*)$ for each $\tau=0,\ldots,4$, observed at
+    $t=5$ and $t=10$, and the exact $\mathsf{SIR}$ posterior as $\Pi$. Each curve averages over
+    the outbreaks with positive $\mathsf{SIR}$ likelihood; the legend gives their number.
+    Each reference posterior uses
+    $4\times 8{,}000$ Gibbs draws.}
+  \label{fig:expected-coverage}
+\end{figure}
 
 \placeholder{Potentially investigate convergence behavior of SBI under misspecification}
-
-Cannon et al.\ \cite{cannon2022misspecification} investigate how simulator
-misspecification affects neural simulation-based inference.
 
 \subsection{The Detection of Model Misspecification}
 
