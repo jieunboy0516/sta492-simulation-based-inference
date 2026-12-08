@@ -5,7 +5,7 @@
   \aititle
   \note[item]{Not the research talk. This is a performance review of my AI coworkers.}
   \note[item]{Codex, Claude, a bit of ChatGPT. All evidence is from my own chat logs.}
-  \note[item]{Four review items, then what we'd do next time.}
+  \note[item]{Five review items, then what we'd do next time.}
 \end{frame}
 
 
@@ -28,7 +28,26 @@
   \note[item]<4->{Samsam learned flows in one chat, then opened a new chat on a paper that uses them.}
   \note[item]<4->{The new chat just assumed flows were known. It pulled that from the old conversation.}
   \note[item]<5>{Same with style: Samsam always wants proofs and derivations, so now it gives them without being asked.}
-  \note[item]<5>{\emph{Say:} ``Reading went well. So did the boring coding.''}
+  \note[item]<5>{\emph{Say:} ``Samsam used it to read papers. I used it to find them.''}
+\end{frame}
+
+% ---------------------------------------------------------------- 0b. finding papers
+\begin{frame}{Finding papers \hfill \stars{4}}
+  \kian[Nov 12]{{\color{muted}[Diffusion Models in SBI: A Tutorial Review]}\\ how much of this do you think I should acc read}
+  \pause
+  \ai[ChatGPT]{roughly \textbf{30--40\%} of the paper, selectively.\\
+    \S2 Problem Formulation: \textbf{Skip}. You already know SBI fundamentals.\\
+    \S3 Diffusion Models for SBI: \textbf{Read carefully}.}
+  \pause
+  \kian[Nov 12]{which one of these should I read: 1. arxiv/2305.15871 \ 2. arxiv/2209.01845}
+  \pause
+  \ai[ChatGPT]{I'd read \textbf{paper 2 first}, then selectively read paper 1.}
+  \pause
+  \lesson{A reading list that comes with a reading plan.}
+  \note[item]{ChatGPT for the literature: reading lists, ``fundamental papers on misspecification'', what's changed since 2020.}
+  \note[item]<2->{It didn't just summarise. It told me which sections to skip, given what I already knew.}
+  \note[item]<4->{Good triage. Paper 2 is Cannon et al.\ 2022, which became the backbone of our misspecification section.}
+  \note[item]<5>{\emph{Say:} ``Reading and finding went well. So did the boring coding.''}
 \end{frame}
 
 % ---------------------------------------------------------------- 1. successes
@@ -107,5 +126,17 @@
   {\Large Supervise closely.}\par\bigskip
   \stars{4}
   \note[item]{Genuinely useful. Most of the work went smoothly.}
-  \note[item]{The failures had one thing in common: no one checked. Thanks!}
+  \note[item]{The failures had one thing in common: no one checked.}
+\end{frame}
+
+% ---------------------------------------------------------------- acknowledgements
+\begin{frame}{Acknowledgements}
+  \centering\vfill
+  {\Large Yichen Ji \qquad Ricardo Baptista}\par\bigskip\bigskip
+  \pause
+  {\Large Claude \qquad ChatGPT}\par\smallskip
+  {\color{muted}\small (for most of the work, and all of the stories)}
+  \vfill
+  \note[item]{Thank Yichen and Ricardo.}
+  \note[item]<2>{\emph{Say:} and Claude and ChatGPT. Thanks!}
 \end{frame}

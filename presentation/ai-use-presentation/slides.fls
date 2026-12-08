@@ -524,6 +524,11 @@ INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/vf/public/c
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/cochineal/Cochineal-Roman-osf-t1--base.tfm
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/vf/public/cochineal/Cochineal-Roman-osf-t1.vf
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/cochineal/Cochineal-Roman-osf-t1--base.tfm
+INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/cochineal/Cochineal-Bold-osf-t1.tfm
+INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/fontawesome5/fa5free3regular.tfm
+INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/vf/public/cochineal/Cochineal-Bold-osf-t1.vf
+INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/cochineal/Cochineal-Bold-osf-t1--base.tfm
+INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cochineal/coch_ibp3xz.enc
 INPUT ./figures/abc-parabola.png
 INPUT ./figures/abc-parabola.png
 INPUT ./figures/abc-parabola.png
@@ -532,7 +537,6 @@ INPUT ./figures/abc-parabola.png
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/cochineal/Cochineal-Roman-osf-t1.tfm
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/vf/public/cochineal/Cochineal-Roman-osf-t1.vf
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/cochineal/Cochineal-Roman-osf-t1--base.tfm
-INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/tfm/public/fontawesome5/fa5free3regular.tfm
 INPUT ./figures/commit.png
 INPUT ./figures/commit.png
 INPUT ./figures/commit.png
@@ -550,6 +554,7 @@ OUTPUT slides.snm
 INPUT slides.aux
 INPUT ./slides.out
 INPUT ./slides.out
+INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cochineal/Cochineal-Bold.pfb
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cochineal/Cochineal-Roman.pfb
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/fontawesome5/FontAwesome5Free-Regular.pfb
 INPUT /opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/fontawesome5/FontAwesome5Free-Solid.pfb
