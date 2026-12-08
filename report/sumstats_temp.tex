@@ -250,3 +250,239 @@ fixed, the variance of the average goes from \(\sigma^2/400\) to
 In the plot, keeping more toss outcomes brings the summary posterior mean
 closer to the full-data mean on average. Matching a longer sequence leaves
 fewer accepted draws, and at this budget the Monte Carlo variance rises.
+
+
+\subsection{Hand Picking Summary Statistics}
+
+In the coin toss example, the likelihood has an exponential-family form, so
+we can show that the number of heads is sufficient. In the cellular SIR
+model, the likelihood is hard to evaluate, which makes it harder to check
+sufficiency directly. One way to choose summary statistics is to hand pick
+them based on what we know about the model and how its parameters affect the
+data.
+
+In our SIR example, we observe maps at steps 4, 8, and 12. Let \(x_t(c)=1\)
+if cell \(c\) is infectious at step \(t\), and let \(x_t(c)=0\) otherwise.
+The first summary we use is the number of infectious cells at each visit,
+\[
+C_t = \sum_c x_t(c).
+\]
+
+The same counts can come from different situations. Suppose we count 33
+infectious cells at step 4 and 60 at step 8.
+\begin{itemize}
+  \item Of the original 33 infectious cells, 16 recover. Another 43 cells
+    become infectious and are still infectious at step 8. This gives
+    \(33-16+43=60\).
+  \item Of the original 33 infectious cells, only 5 recover. Another 32 cells
+    become infectious and are still infectious at step 8. This also gives
+    \(33-5+32=60\).
+\end{itemize}
+
+We can tell these two situations apart by counting how many of the same
+cells are infectious at both visits. We call this count the overlap,
+\[
+O_{t,u} = \sum_c x_t(c)x_u(c), \qquad t<u.
+\]
+A cell contributes 1 to the overlap if it is infectious at both steps. In
+the first situation the overlap is 17, and in the second it is 28.
+
+Figure~\ref{fig:sumstats-sir-overlaps} shows an example with 33, 60, and 86
+infectious cells at steps 4, 8, and 12. The overlap is 17 between steps 4
+and 8 and 25 between steps 8 and 12. The counts alone give the summary
+\((33,60,86)\). Adding the two overlaps gives \((33,60,86,17,25)\).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/summarystats-cell1.png}
+  \caption[Infectious counts and overlaps in the SIR model]{%
+    \textbf{Infectious counts and overlaps in the SIR model.}
+    The first two columns show the infectious cells at each visit. In the
+    overlay, purple marks cells that are infectious at both visits.
+    Counting the purple cells gives 17 for steps 4 and 8 and 25 for
+    steps 8 and 12.}
+  \label{fig:sumstats-sir-overlaps}
+\end{figure}
+
+We chose the overlap because it gives us more direct information about
+the recovery probability \(q\). A cell that is infectious at step \(t\)
+is still infectious at step \(u\) if it goes \(u-t\) steps without
+recovering. This has probability \((1-q)^{u-t}\). Here \(p\) is the
+transmission probability. Since recovery draws are independent across
+cells, we have
+\[
+O_{t,u}\mid C_t,p,q
+\sim \operatorname{Binomial}\bigl(C_t,(1-q)^{u-t}\bigr).
+\]
+For the same starting count \(C_t\), a larger overlap gives evidence for a
+lower recovery probability.
+
+We trained two neural posterior estimators on the same outbreaks, one
+using counts alone and one using counts and overlaps. In
+Figure~\ref{fig:sumstats-sir-hand-picked-posterior}, the posterior means
+for \((p,q)\) were about \((0.87,0.49)\) with counts alone and
+\((0.42,0.18)\) with overlaps. The pair that generated the maps was
+\((0.41,0.18)\).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/summarystats-cell2.png}
+  \caption[Posterior draws using hand-picked summaries]{%
+    \textbf{Posterior draws using hand-picked summaries.}
+    Each point is a draw of \((p,q)\) from the estimated posterior.
+    The cross marks the pair \((0.41,0.18)\) used to generate the maps.
+    The left panel uses the three counts, and the right panel adds the
+    two overlaps.}
+  \label{fig:sumstats-sir-hand-picked-posterior}
+\end{figure}
+
+Adding overlaps tells us how many of the same cells stayed infectious
+between visits. There is still some information left out, such as where
+the infectious cells are on the grid.
+
+\subsection{End-to-End Learning of Summary Statistics}
+
+In the previous subsection, we hand picked summaries based on what we knew
+about the model. When it is hard to tell which parts of the data are useful
+for estimating the parameters, we can use a neural network to learn a
+summary from simulated data.
+
+In the SIR example, we use a convolutional neural network (CNN) to learn
+features from the infectious-cell maps. The input for each outbreak is
+three \(24\times24\) maps, one for each visit at steps 4, 8, and 12. We stack
+the maps into a \(3\times24\times24\) array so the CNN can look at small
+patches of neighbouring cells across the three visits. The CNN outputs 16
+numbers, which we call \(S_\psi(x)\). Here \(x\) is the stack of maps and
+\(\psi\) is the set of CNN weights. We give these 16 numbers to a
+normalizing flow, which estimates the posterior for \(p\) and \(q\).
+
+To train the model, we draw parameter pairs from the prior and simulate
+an outbreak from each pair. Let \(\theta^{(i)}=(p^{(i)},q^{(i)})\) be
+the pair used to simulate the maps \(x^{(i)}\). For \(N\) simulated
+outbreaks, we minimize the average loss
+\[
+-\frac{1}{N}\sum_{i=1}^N
+\log q_\phi\!\left(\theta^{(i)}\mid S_\psi(x^{(i)})\right),
+\]
+where \(\phi\) denotes the flow weights. The loss is smaller when the flow
+assigns higher density to the pair that generated the maps.
+
+We call this end-to-end training because the same loss updates both the CNN
+and the flow, as shown in Figure~\ref{fig:sumstats-sir-cnn-architecture}.
+For example, if a feature about how infectious cells cluster helps the
+flow estimate \(p\), learning that feature can lower the loss. Once
+training is finished, we pass the observed maps through the CNN and use
+the flow to get a posterior for \(p\) and \(q\).
+
+\begin{figure}[!htbp]
+  \centering
+  \makebox[\linewidth][c]{%
+    \includegraphics[width=1.10\linewidth]{figures/summarystats-cell3.png}}
+  \caption[End-to-end model for the SIR maps]{%
+    \textbf{End-to-end model for the SIR maps.}
+    The CNN turns the three maps into 16 features, and the flow uses
+    them to estimate the posterior. The dashed arrows show how the same
+    training loss updates the CNN and the flow. The posterior contours
+    illustrate the output of the flow.}
+  \label{fig:sumstats-sir-cnn-architecture}
+\end{figure}
+
+We compared the CNN summary with the hand-picked summary of three counts
+and two overlaps. We trained each model with \(2{,}000\), \(10{,}000\),
+and \(36{,}000\) simulated outbreaks, then used the same \(4{,}000\)
+separate outbreaks to evaluate all the models.
+
+For each test outbreak, we looked up the estimated posterior density at
+the \((p,q)\) pair that was used to simulate it. We took the log of that
+density and averaged it over the \(4{,}000\) outbreaks. A higher score
+means the model put more posterior density at the generating pairs on
+average. Figure~\ref{fig:sumstats-sir-log-density} shows that the CNN
+summary scored higher at all three training sizes. For example, with
+\(10{,}000\) training outbreaks, the CNN scored \(3.22\) and counts with
+overlaps scored \(2.85\).
+
+We also used a classifier two-sample test (C2ST). For each test outbreak,
+we made two examples with the same outbreak information. One used the
+\((p,q)\) pair that generated the outbreak, and the other used a pair drawn
+from the estimated posterior. We used \(2{,}000\) of the test outbreaks to
+train a classifier to tell the two types apart and the other \(2{,}000\)
+to measure its accuracy. If the classifier can only guess, its accuracy
+will be around \(50\%\). The CNN summary was closer to \(50\%\) at all
+three training sizes, as shown in Figure~\ref{fig:sumstats-sir-c2st}.
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{margin=4pt}
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/summarystats-cell5.png}
+    \caption[Average log posterior density]{%
+      \textbf{Average log posterior density at the generating parameters.}
+      The groups show models trained on \(2{,}000\), \(10{,}000\), and
+      \(36{,}000\) outbreaks, from left to right. Blue bars use counts and
+      overlaps, and orange bars use the CNN summary. Each bar is an average
+      over the same \(4{,}000\) test outbreaks.}
+    \label{fig:sumstats-sir-log-density}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/summarystats-cell4.png}
+    \caption[Classifier two-sample test accuracy]{%
+      \textbf{Classifier two-sample test (C2ST) accuracy.}
+      The dashed line marks chance accuracy at \(50\%\). The error bars
+      show one standard error. With \(36{,}000\) training outbreaks, the
+      accuracy was \(50.7\%\) for the CNN summary and \(55.9\%\) for
+      counts and overlaps.}
+    \label{fig:sumstats-sir-c2st}
+  \end{minipage}
+\end{figure}
+
+
+
+Learning Summary Statistics Separately
+
+So far we have tried hand-picking summaries and end-to-end training. 
+Another approach is to train them in two stages. First, we learn a summary \(S_\psi(x)\) using a loss that rewards it for keeping information about the parameters.
+Then we use the learned summary to do inference. Chen, Gutmann, and Weller (2023) use this approach in Is Learning Summary Statistics Necessary for Likelihood-free Inference? Chen et al. (2023)
+
+Mutual Information
+
+uppose we draw \(\theta\) from the prior and simulate \(X\) using that parameter. The mutual information between \(\theta\) and a quantity \(U\) measures how much observing \(U\) changes what we know about \(\theta\), on average. We can write it as
+\[
+I(\theta;U)
+=
+\mathbb E_{\theta,U}
+\left[
+\log \frac{\pi(\theta\mid U)}{\pi(\theta)}
+\right].
+\]
+
+
+U can be full observation of X or just a summary statistic \(S(X)\).
+and if a summary always return the same number, the posterior-to-prior ratio is always 1, so the mutual information is 0.
+
+
+We can also write how much information a summary loses:
+\[
+I(\theta;X)-I(\theta;S_\psi(X))
+=
+\mathbb E_X\!\left[
+D_{\mathrm{KL}}\!\left(
+\pi(\cdot\mid X)
+\,\Vert\,
+\pi(\cdot\mid S_\psi(X))
+\right)
+\right].
+\]
+
+
+The right-hand side compares the full-data posterior and the summary posterior, then averages that difference over possible data sets. 
+It is zero when the two posteriors agree.
+
+One way to learn a summary is to choose the CNN weights \(\psi\) to make \(I(\theta;S_\psi(X))\) as large as possible. 
+such that
+I(\theta;X) approx I(\theta;S_\psi(X))
+
+This is called information maximization, or InfoMax. Chen et al. (2021), Section 3.1
+
+
