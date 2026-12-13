@@ -11,29 +11,29 @@ A statistic is sufficient if it captures all the information about \(\theta\) in
 \]
 Once we know the summary, we already have all the information in the full data about \(\theta\).
 
-Now take \(A=\{x\}\) and set \(s=S(x)\). Whenever \(X=x\), its summary must be \(s\). When \(s\) has positive probability under \(\theta\), we can write
-\begin{equation}
-\label{eq:sumstats-factorization}
-\begin{aligned}
-p_\theta(x)
-&=\P_\theta(X=x,\ S(X)=s)\\
-&=\underbrace{\P_\theta(S(X)=s)}_{g_\theta(s)}
-  \underbrace{\P_\theta(X=x\mid S(X)=s)}_{a(x)}\\
-&=g_\theta(S(x))\,a(x).
-\end{aligned}
-\end{equation}
-So \(g_\theta(s)\) is the chance of getting that summary, and \(a(x)\) is the chance of getting those exact maps once we know the summary. Since \(S\) is sufficient, the second chance is the same for every \(\theta\) that can produce \(s\). If \(s\) is impossible under \(\theta\), then \(g_\theta(s)\) and \(p_\theta(x)\) are both zero.
+% Now take \(A=\{x\}\) and set \(s=S(x)\). Whenever \(X=x\), its summary must be \(s\). When \(s\) has positive probability under \(\theta\), we can write
+% \begin{equation}
+% \label{eq:sumstats-factorization}
+% \begin{aligned}
+% p_\theta(x)
+% &=\P_\theta(X=x,\ S(X)=s)\\
+% &=\underbrace{\P_\theta(S(X)=s)}_{g_\theta(s)}
+%   \underbrace{\P_\theta(X=x\mid S(X)=s)}_{a(x)}\\
+% &=g_\theta(S(x))\,a(x).
+% \end{aligned}
+% \end{equation}
+% So \(g_\theta(s)\) is the chance of getting that summary, and \(a(x)\) is the chance of getting those exact maps once we know the summary. Since \(S\) is sufficient, the second chance is the same for every \(\theta\) that can produce \(s\). If \(s\) is impossible under \(\theta\), then \(g_\theta(s)\) and \(p_\theta(x)\) are both zero.
 
-We can also go the other way. If the likelihood factors like this, then whenever \(S(x)=s\) and \(\P_\theta(S(X)=s)>0\),
-\[
-\begin{aligned}
-\P_\theta(X=x\mid S(X)=s)
-&=\frac{p_\theta(x)}{\sum_{y:S(y)=s}p_\theta(y)}\\[3pt]
-&=\frac{g_\theta(s)\,a(x)}{g_\theta(s)\displaystyle\sum_{y:S(y)=s}a(y)}\\[3pt]
-&=\frac{a(x)}{\displaystyle\sum_{y:S(y)=s}a(y)}.
-\end{aligned}
-\]
-The \(g_\theta(s)\) cancels, so the conditional probability is the same for every \(\theta\) that can produce \(s\).
+% We can also go the other way. If the likelihood factors like this, then whenever \(S(x)=s\) and \(\P_\theta(S(X)=s)>0\),
+% \[
+% \begin{aligned}
+% \P_\theta(X=x\mid S(X)=s)
+% &=\frac{p_\theta(x)}{\sum_{y:S(y)=s}p_\theta(y)}\\[3pt]
+% &=\frac{g_\theta(s)\,a(x)}{g_\theta(s)\displaystyle\sum_{y:S(y)=s}a(y)}\\[3pt]
+% &=\frac{a(x)}{\displaystyle\sum_{y:S(y)=s}a(y)}.
+% \end{aligned}
+% \]
+% The \(g_\theta(s)\) cancels, so the conditional probability is the same for every \(\theta\) that can produce \(s\).
 
 We can now show why \(\pi(\theta\mid x)=\pi(\theta\mid S(x))\) when the summary is sufficient. Write \(S=s\) for \(S(X)=s\). The multiplication rule gives, for \(\pi(\theta\mid S=s)>0\),
 \[
@@ -143,30 +143,30 @@ family.\footnote{See Pitman,
   \href{https://doi.org/10.1017/S0305004100019307}{\emph{Sufficient statistics
   and intrinsic accuracy}} (1936).}
 
-We can see why an exponential family gives a sufficient statistic. For one
-observation, the density or probability mass function has the form
-\[
-p_\theta(x)=h(x)\exp\!\bigl(\eta(\theta)^\top T(x)-A(\theta)\bigr),
-\]
-where \(T(x)\) is the feature we compute from one observation \(x\). For
-\(n\) independent observations from this model, multiplying their densities
-or masses gives
-\[
-p_\theta(x_1,\ldots,x_n)
-=\underbrace{\prod_{i=1}^n h(x_i)}_{a(x)}
- \underbrace{\exp\!\left(\eta(\theta)^\top\sum_{i=1}^n T(x_i)
-                         -nA(\theta)\right)}_{g_\theta(S(x))}.
-\]
-The first factor depends only on the data. The second uses the data through
-\(S(x)=\sum_{i=1}^n T(x_i)\), so this sum is sufficient. In our coin example,
-if \(K\) is the number of heads in \(n\) tosses, the likelihood of an ordered
-sequence is
-\[
-p^K(1-p)^{n-K}
-=\exp\!\left(K\log\frac{p}{1-p}+n\log(1-p)\right),
-\qquad 0<p<1.
-\]
-The sequence only enters through \(K\), which is why the count is sufficient.
+% We can see why an exponential family gives a sufficient statistic. For one
+% observation, the density or probability mass function has the form
+% \[
+% p_\theta(x)=h(x)\exp\!\bigl(\eta(\theta)^\top T(x)-A(\theta)\bigr),
+% \]
+% where \(T(x)\) is the feature we compute from one observation \(x\). For
+% \(n\) independent observations from this model, multiplying their densities
+% or masses gives
+% \[
+% p_\theta(x_1,\ldots,x_n)
+% =\underbrace{\prod_{i=1}^n h(x_i)}_{a(x)}
+%  \underbrace{\exp\!\left(\eta(\theta)^\top\sum_{i=1}^n T(x_i)
+%                          -nA(\theta)\right)}_{g_\theta(S(x))}.
+% \]
+% The first factor depends only on the data. The second uses the data through
+% \(S(x)=\sum_{i=1}^n T(x_i)\), so this sum is sufficient. In our coin example,
+% if \(K\) is the number of heads in \(n\) tosses, the likelihood of an ordered
+% sequence is
+% \[
+% p^K(1-p)^{n-K}
+% =\exp\!\left(K\log\frac{p}{1-p}+n\log(1-p)\right),
+% \qquad 0<p<1.
+% \]
+% The sequence only enters through \(K\), which is why the count is sufficient.
 
 In practice, a summary may leave out information about \(\theta\). To see how
 this affects the posterior, fix a discrete observation \(x\) of positive
@@ -479,9 +479,10 @@ D_{\mathrm{KL}}\!\left(
 The right-hand side compares the full-data posterior and the summary posterior, then averages that difference over possible data sets. 
 It is zero when the two posteriors agree.
 
-One way to learn a summary is to choose the CNN weights \(\psi\) to make \(I(\theta;S_\psi(X))\) as large as possible. 
-such that
-I(\theta;X) approx I(\theta;S_\psi(X))
+One way to learn a summary is to choose the CNN weights \(\psi\) to make \(I(\theta;S_\psi(X))\) as large as possible so that
+\[
+I(\theta;X) \approx I(\theta;S_\psi(X)).
+\]
 
 This is called information maximization, or InfoMax. Chen et al. (2021), Section 3.1
 
