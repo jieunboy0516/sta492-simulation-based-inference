@@ -33,26 +33,17 @@ when we can simulate data but the likelihood is hard to evaluate.
 Drawing on Cranmer et al.'s \emph{The Frontier of Simulation-Based
 Inference} and Deistler et al.'s \emph{Simulation-Based Inference:
 A Practical Guide}, we review approximate Bayesian computation and
-neural methods for estimating posteriors, likelihoods, and likelihood
-ratios. We compare the neural methods on a cellular epidemic model
-where we infer transmission and recovery probabilities from outbreak maps.
+neural approaches to SBI.
 
-Our experiments examine how the generative model, the summary
-statistics, and the simulator affect the estimated posterior.
-On a sum-of-cosines example, flow matching and score matching recover
-more of the reference posterior's ridges than a spline normalizing flow.
-On simulated outbreaks, posteriors based on learned summaries give
-higher average log density at the generating parameters than posteriors
-based on hand-picked counts and overlaps. When we train on outbreaks
-with immediate symptom onset and test on outbreaks with a pre-symptomatic
-stage, credible-region coverage falls as that stage gets longer.
+The three research directions we focus on are generative modeling for
+posterior estimation, summary statistics, and model misspecification.
+We use simulated examples, including a cellular epidemic model, to compare
+posterior estimates and assess their uncertainty.
 
 We carried out this project with guidance from Professor Ricardo
-Baptista and our PhD mentor, Yichen Ji. Because of time constraints,
-we left two of the five directions for future work. Scalable and flexible
-SBI could help us reuse a trained model across inference tasks, and
-simulator transparency could help us learn from fewer runs by using
-information from the simulator's internal steps.
+Baptista and our PhD mentor, Yichen Ji. Our other two research
+directions, which we will pursue in future work, are scalable and
+flexible SBI and simulator transparency.
 \end{abstract}
 
 \tableofcontents
@@ -806,14 +797,7 @@ score estimation} or NPSE.
 
 \section{The Role of Summary Statistics}
 
-\placeholder{Review of sufficiency. Hand picked vs. End-to-end learning vs. infomax\slash analogues}
-
-Chen et al.\ \cite{chen2023summaries} examine when it is useful to learn
-summary statistics separately from the posterior.
-
 \input{sumstats_temp}
-
-
 
 \section{Model Misspecification}
 
