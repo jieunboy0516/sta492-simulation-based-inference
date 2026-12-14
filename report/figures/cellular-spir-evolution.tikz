@@ -1,0 +1,250 @@
+% Same initial grid, parameters, and PCG64 stream as cellular-sir-evolution.tikz.
+% Source of draws: presentation/sir-talk/sir-replay.html, seed 1852637402.
+% Both P and I transmit. Each new infection spends eight steps in P, then enters I.
+\begin{tikzpicture}[x=2.9bp,y=-2.9bp]
+  \definecolor{spirSusceptible}{HTML}{FCFCFA}
+  \definecolor{spirPresymptomatic}{HTML}{DCAA40}
+  \definecolor{spirSymptomatic}{HTML}{6055B7}
+  \definecolor{spirRecovered}{HTML}{C1C6CA}
+  \definecolor{spirBorder}{HTML}{9EA3A6}
+  \newcommand{\spirLattice}{
+    \foreach \i in {1,...,23}{
+      \draw[gray,opacity=.20,line width=.12pt] (\i,0)--(\i,24) (0,\i)--(24,\i);
+    }
+    \draw[spirBorder,line width=.32pt] (0,0) rectangle (24,24);
+  }
+  % Hidden grid at step 0.
+  \begin{scope}[shift={(0.0,0)}]
+    \node[above,inner sep=2pt] at (12,-1) {$t=0$};
+    \fill[spirSusceptible] (0,0) rectangle (24,24);
+    \fill[spirSymptomatic]
+      (11,11) rectangle (13,12)
+      (11,12) rectangle (13,13);
+    \spirLattice
+  \end{scope}
+  % Hidden grid at step 8.
+  \begin{scope}[shift={(27.4,0)}]
+    \node[above,inner sep=2pt] at (12,-1) {$t=8$};
+    \fill[spirSusceptible] (0,0) rectangle (24,24);
+    \fill[spirPresymptomatic]
+      (10,6) rectangle (11,7) (14,6) rectangle (15,7)
+      (8,7) rectangle (12,8) (14,7) rectangle (15,8)
+      (7,8) rectangle (12,9) (14,8) rectangle (17,9)
+      (6,9) rectangle (17,10)
+      (6,10) rectangle (18,11)
+      (6,11) rectangle (11,12) (13,11) rectangle (18,12)
+      (6,12) rectangle (11,13) (13,12) rectangle (19,13)
+      (8,13) rectangle (19,14)
+      (8,14) rectangle (16,15)
+      (8,15) rectangle (16,16)
+      (8,16) rectangle (16,17)
+      (9,17) rectangle (16,18)
+      (9,18) rectangle (15,19);
+    \fill[spirRecovered]
+      (11,11) rectangle (13,12)
+      (11,12) rectangle (13,13);
+    \spirLattice
+  \end{scope}
+  % Hidden grid at step 16.
+  \begin{scope}[shift={(54.8,0)}]
+    \node[above,inner sep=2pt] at (12,-1) {$t=16$};
+    \fill[spirSusceptible] (0,0) rectangle (24,24);
+    \fill[spirPresymptomatic]
+      (10,0) rectangle (11,1)
+      (10,1) rectangle (11,2) (12,1) rectangle (15,2)
+      (9,2) rectangle (16,3)
+      (7,3) rectangle (8,4) (9,3) rectangle (19,4)
+      (6,4) rectangle (19,5)
+      (5,5) rectangle (21,6)
+      (6,6) rectangle (10,7) (11,6) rectangle (14,7) (15,6) rectangle (21,7)
+      (2,7) rectangle (3,8) (4,7) rectangle (8,8) (12,7) rectangle (14,8) (15,7) rectangle (21,8)
+      (0,8) rectangle (7,9) (12,8) rectangle (14,9) (17,8) rectangle (24,9)
+      (1,9) rectangle (6,10) (17,9) rectangle (23,10)
+      (1,10) rectangle (6,11) (18,10) rectangle (23,11)
+      (2,11) rectangle (6,12) (18,11) rectangle (24,12)
+      (1,12) rectangle (6,13) (19,12) rectangle (23,13)
+      (2,13) rectangle (8,14) (19,13) rectangle (23,14)
+      (2,14) rectangle (3,15) (4,14) rectangle (8,15) (16,14) rectangle (24,15)
+      (2,15) rectangle (8,16) (16,15) rectangle (23,16)
+      (3,16) rectangle (8,17) (16,16) rectangle (22,17)
+      (3,17) rectangle (9,18) (16,17) rectangle (20,18)
+      (3,18) rectangle (9,19) (15,18) rectangle (19,19)
+      (4,19) rectangle (20,20)
+      (4,20) rectangle (21,21)
+      (6,21) rectangle (17,22) (18,21) rectangle (20,22)
+      (8,22) rectangle (17,23) (18,22) rectangle (19,23)
+      (10,23) rectangle (14,24) (15,23) rectangle (16,24);
+    \fill[spirSymptomatic]
+      (10,6) rectangle (11,7) (14,6) rectangle (15,7)
+      (8,7) rectangle (12,8) (14,7) rectangle (15,8)
+      (7,8) rectangle (8,9) (10,8) rectangle (12,9) (15,8) rectangle (17,9)
+      (6,9) rectangle (10,10) (11,9) rectangle (12,10) (14,9) rectangle (17,10)
+      (6,10) rectangle (9,11) (11,10) rectangle (12,11) (15,10) rectangle (18,11)
+      (6,11) rectangle (8,12) (13,11) rectangle (14,12) (15,11) rectangle (18,12)
+      (6,12) rectangle (9,13) (13,12) rectangle (14,13) (16,12) rectangle (17,13) (18,12) rectangle (19,13)
+      (9,13) rectangle (11,14) (16,13) rectangle (19,14)
+      (8,14) rectangle (9,15) (10,14) rectangle (11,15) (15,14) rectangle (16,15)
+      (8,15) rectangle (10,16) (13,15) rectangle (14,16) (15,15) rectangle (16,16)
+      (9,16) rectangle (12,17) (15,16) rectangle (16,17)
+      (9,17) rectangle (16,18)
+      (9,18) rectangle (10,19) (11,18) rectangle (13,19) (14,18) rectangle (15,19);
+    \fill[spirRecovered]
+      (8,8) rectangle (10,9) (14,8) rectangle (15,9)
+      (10,9) rectangle (11,10) (12,9) rectangle (14,10)
+      (9,10) rectangle (11,11) (12,10) rectangle (15,11)
+      (8,11) rectangle (13,12) (14,11) rectangle (15,12)
+      (9,12) rectangle (13,13) (14,12) rectangle (16,13) (17,12) rectangle (18,13)
+      (8,13) rectangle (9,14) (11,13) rectangle (16,14)
+      (9,14) rectangle (10,15) (11,14) rectangle (15,15)
+      (10,15) rectangle (13,16) (14,15) rectangle (15,16)
+      (8,16) rectangle (9,17) (12,16) rectangle (15,17)
+      (10,18) rectangle (11,19) (13,18) rectangle (14,19);
+    \spirLattice
+  \end{scope}
+  % Hidden grid at step 24.
+  \begin{scope}[shift={(82.2,0)}]
+    \node[above,inner sep=2pt] at (12,-1) {$t=24$};
+    \fill[spirSusceptible] (0,0) rectangle (24,24);
+    \fill[spirPresymptomatic]
+      (3,0) rectangle (10,1) (11,0) rectangle (23,1)
+      (3,1) rectangle (10,2) (11,1) rectangle (12,2) (15,1) rectangle (24,2)
+      (2,2) rectangle (9,3) (16,2) rectangle (24,3)
+      (0,3) rectangle (7,4) (8,3) rectangle (9,4) (19,3) rectangle (24,4)
+      (0,4) rectangle (6,5) (19,4) rectangle (24,5)
+      (0,5) rectangle (5,6) (21,5) rectangle (24,6)
+      (0,6) rectangle (6,7) (21,6) rectangle (24,7)
+      (0,7) rectangle (2,8) (3,7) rectangle (4,8) (21,7) rectangle (24,8)
+      (0,9) rectangle (1,10) (23,9) rectangle (24,10)
+      (0,10) rectangle (1,11) (23,10) rectangle (24,11)
+      (0,11) rectangle (2,12)
+      (0,12) rectangle (1,13) (23,12) rectangle (24,13)
+      (0,13) rectangle (2,14) (23,13) rectangle (24,14)
+      (0,14) rectangle (2,15) (3,14) rectangle (4,15)
+      (0,15) rectangle (2,16) (23,15) rectangle (24,16)
+      (0,16) rectangle (3,17) (22,16) rectangle (24,17)
+      (0,17) rectangle (3,18) (20,17) rectangle (24,18)
+      (0,18) rectangle (3,19) (19,18) rectangle (24,19)
+      (0,19) rectangle (4,20) (20,19) rectangle (24,20)
+      (0,20) rectangle (4,21) (21,20) rectangle (24,21)
+      (0,21) rectangle (6,22) (17,21) rectangle (18,22) (20,21) rectangle (24,22)
+      (0,22) rectangle (8,23) (17,22) rectangle (18,23) (19,22) rectangle (24,23)
+      (1,23) rectangle (10,24) (14,23) rectangle (15,24) (16,23) rectangle (24,24);
+    \fill[spirSymptomatic]
+      (10,0) rectangle (11,1)
+      (10,1) rectangle (11,2) (12,1) rectangle (13,2) (14,1) rectangle (15,2)
+      (9,2) rectangle (10,3) (11,2) rectangle (13,3) (14,2) rectangle (16,3)
+      (7,3) rectangle (8,4) (9,3) rectangle (10,4) (12,3) rectangle (14,4) (15,3) rectangle (16,4) (17,3) rectangle (19,4)
+      (6,4) rectangle (9,5) (10,4) rectangle (12,5)
+      (5,5) rectangle (7,6) (14,5) rectangle (15,6) (19,5) rectangle (21,6)
+      (6,6) rectangle (7,7) (8,6) rectangle (9,7) (18,6) rectangle (21,7)
+      (2,7) rectangle (3,8) (4,7) rectangle (5,8) (15,7) rectangle (16,8) (17,7) rectangle (18,8) (19,7) rectangle (21,8)
+      (0,8) rectangle (3,9) (11,8) rectangle (12,9) (13,8) rectangle (14,9) (20,8) rectangle (24,9)
+      (1,9) rectangle (3,10) (5,9) rectangle (6,10) (21,9) rectangle (22,10)
+      (1,10) rectangle (2,11) (8,10) rectangle (9,11) (20,10) rectangle (23,11)
+      (2,11) rectangle (3,12) (15,11) rectangle (16,12) (21,11) rectangle (22,12) (23,11) rectangle (24,12)
+      (1,12) rectangle (3,13) (4,12) rectangle (6,13) (13,12) rectangle (14,13) (20,12) rectangle (23,13)
+      (2,13) rectangle (4,14) (21,13) rectangle (22,14)
+      (2,14) rectangle (3,15) (6,14) rectangle (7,15) (8,14) rectangle (9,15) (20,14) rectangle (21,15) (23,14) rectangle (24,15)
+      (2,15) rectangle (4,16) (6,15) rectangle (7,16) (16,15) rectangle (18,16) (19,15) rectangle (20,16) (21,15) rectangle (23,16)
+      (10,16) rectangle (11,17) (16,16) rectangle (17,17) (18,16) rectangle (19,17) (20,16) rectangle (22,17)
+      (3,17) rectangle (5,18) (14,17) rectangle (15,18) (18,17) rectangle (20,18)
+      (3,18) rectangle (5,19) (6,18) rectangle (8,19) (17,18) rectangle (19,19)
+      (4,19) rectangle (5,20) (15,19) rectangle (16,20) (17,19) rectangle (18,20)
+      (4,20) rectangle (9,21) (16,20) rectangle (21,21)
+      (6,21) rectangle (8,22) (13,21) rectangle (15,22) (16,21) rectangle (17,22) (18,21) rectangle (20,22)
+      (8,22) rectangle (12,23) (14,22) rectangle (17,23) (18,22) rectangle (19,23)
+      (10,23) rectangle (14,24) (15,23) rectangle (16,24);
+    \fill[spirRecovered]
+      (13,1) rectangle (14,2)
+      (10,2) rectangle (11,3) (13,2) rectangle (14,3)
+      (10,3) rectangle (12,4) (14,3) rectangle (15,4) (16,3) rectangle (17,4)
+      (9,4) rectangle (10,5) (12,4) rectangle (19,5)
+      (7,5) rectangle (14,6) (15,5) rectangle (19,6)
+      (7,6) rectangle (8,7) (9,6) rectangle (18,7)
+      (5,7) rectangle (15,8) (16,7) rectangle (17,8) (18,7) rectangle (19,8)
+      (3,8) rectangle (11,9) (12,8) rectangle (13,9) (14,8) rectangle (20,9)
+      (3,9) rectangle (5,10) (6,9) rectangle (21,10) (22,9) rectangle (23,10)
+      (2,10) rectangle (8,11) (9,10) rectangle (20,11)
+      (3,11) rectangle (15,12) (16,11) rectangle (21,12) (22,11) rectangle (23,12)
+      (3,12) rectangle (4,13) (6,12) rectangle (13,13) (14,12) rectangle (20,13)
+      (4,13) rectangle (21,14) (22,13) rectangle (23,14)
+      (4,14) rectangle (6,15) (7,14) rectangle (8,15) (9,14) rectangle (20,15) (21,14) rectangle (23,15)
+      (4,15) rectangle (6,16) (7,15) rectangle (16,16) (18,15) rectangle (19,16) (20,15) rectangle (21,16)
+      (3,16) rectangle (10,17) (11,16) rectangle (16,17) (17,16) rectangle (18,17) (19,16) rectangle (20,17)
+      (5,17) rectangle (14,18) (15,17) rectangle (18,18)
+      (5,18) rectangle (6,19) (8,18) rectangle (17,19)
+      (5,19) rectangle (15,20) (16,19) rectangle (17,20) (18,19) rectangle (20,20)
+      (9,20) rectangle (16,21)
+      (8,21) rectangle (13,22) (15,21) rectangle (16,22)
+      (12,22) rectangle (14,23);
+    \spirLattice
+  \end{scope}
+  % Hidden grid at step 32.
+  \begin{scope}[shift={(109.6,0)}]
+    \node[above,inner sep=2pt] at (12,-1) {$t=32$};
+    \fill[spirSusceptible] (0,0) rectangle (24,24);
+    \fill[spirPresymptomatic]
+      (0,0) rectangle (3,1) (23,0) rectangle (24,1)
+      (0,1) rectangle (3,2)
+      (0,2) rectangle (2,3)
+      (0,23) rectangle (1,24);
+    \fill[spirSymptomatic]
+      (3,0) rectangle (5,1) (6,0) rectangle (9,1) (12,0) rectangle (13,1) (20,0) rectangle (21,1) (22,0) rectangle (23,1)
+      (3,1) rectangle (4,2) (5,1) rectangle (6,2) (7,1) rectangle (8,2) (20,1) rectangle (21,2) (22,1) rectangle (24,2)
+      (2,2) rectangle (4,3) (17,2) rectangle (18,3) (21,2) rectangle (22,3)
+      (0,3) rectangle (3,4) (20,3) rectangle (21,4) (22,3) rectangle (23,4)
+      (1,4) rectangle (3,5)
+      (4,5) rectangle (5,6)
+      (21,6) rectangle (22,7)
+      (0,7) rectangle (1,8)
+      (2,9) rectangle (3,10) (23,9) rectangle (24,10)
+      (23,10) rectangle (24,11)
+      (15,11) rectangle (16,12)
+      (0,13) rectangle (1,14)
+      (22,15) rectangle (23,16)
+      (21,16) rectangle (22,17)
+      (23,17) rectangle (24,18)
+      (7,18) rectangle (8,19) (21,18) rectangle (22,19) (23,18) rectangle (24,19)
+      (1,19) rectangle (3,20) (22,19) rectangle (24,20)
+      (0,20) rectangle (1,21) (7,20) rectangle (8,21) (23,20) rectangle (24,21)
+      (2,21) rectangle (4,22) (6,21) rectangle (7,22) (16,21) rectangle (17,22) (22,21) rectangle (23,22)
+      (0,22) rectangle (1,23) (2,22) rectangle (3,23) (17,22) rectangle (19,23) (21,22) rectangle (22,23)
+      (1,23) rectangle (2,24) (3,23) rectangle (4,24) (5,23) rectangle (6,24) (20,23) rectangle (24,24);
+    \fill[spirRecovered]
+      (5,0) rectangle (6,1) (9,0) rectangle (12,1) (13,0) rectangle (20,1) (21,0) rectangle (22,1)
+      (4,1) rectangle (5,2) (6,1) rectangle (7,2) (8,1) rectangle (20,2) (21,1) rectangle (22,2)
+      (4,2) rectangle (17,3) (18,2) rectangle (21,3) (22,2) rectangle (24,3)
+      (3,3) rectangle (20,4) (21,3) rectangle (22,4) (23,3) rectangle (24,4)
+      (0,4) rectangle (1,5) (3,4) rectangle (24,5)
+      (0,5) rectangle (4,6) (5,5) rectangle (24,6)
+      (0,6) rectangle (21,7) (22,6) rectangle (24,7)
+      (1,7) rectangle (24,8)
+      (0,8) rectangle (24,9)
+      (0,9) rectangle (2,10) (3,9) rectangle (23,10)
+      (0,10) rectangle (23,11)
+      (0,11) rectangle (15,12) (16,11) rectangle (24,12)
+      (0,12) rectangle (24,13)
+      (1,13) rectangle (24,14)
+      (0,14) rectangle (24,15)
+      (0,15) rectangle (22,16) (23,15) rectangle (24,16)
+      (0,16) rectangle (21,17) (22,16) rectangle (24,17)
+      (0,17) rectangle (23,18)
+      (0,18) rectangle (7,19) (8,18) rectangle (21,19) (22,18) rectangle (23,19)
+      (0,19) rectangle (1,20) (3,19) rectangle (22,20)
+      (1,20) rectangle (7,21) (8,20) rectangle (23,21)
+      (0,21) rectangle (2,22) (4,21) rectangle (6,22) (7,21) rectangle (16,22) (17,21) rectangle (22,22) (23,21) rectangle (24,22)
+      (1,22) rectangle (2,23) (3,22) rectangle (17,23) (19,22) rectangle (21,23) (22,22) rectangle (24,23)
+      (2,23) rectangle (3,24) (4,23) rectangle (5,24) (6,23) rectangle (20,24);
+    \spirLattice
+  \end{scope}
+  \newcommand{\spirKey}[2]{%
+    \tikz[baseline=-.2ex]\filldraw[fill=#1,draw=spirBorder,line width=.3pt]
+      (0,0) rectangle (7bp,7bp);\enspace #2%
+  }
+  \node[inner sep=0pt,font=\small] at (66.8,29.2) {%
+    \spirKey{spirSusceptible}{Susceptible}\quad
+    \spirKey{spirPresymptomatic}{Pre-symptomatic}\quad
+    \spirKey{spirSymptomatic}{Symptomatic}\quad
+    \spirKey{spirRecovered}{Recovered}%
+  };
+\end{tikzpicture}

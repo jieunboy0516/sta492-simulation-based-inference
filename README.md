@@ -37,6 +37,8 @@ Related publication list: [Google Scholar profile](https://scholar.google.com/ci
 
 ## Report workflow
 
+The [report experiments](artifacts/report-experiments/README.md) are grouped into the SIR and SPIR simulators, NPE, FMPE, and the misspecification comparison. Each script lists its own settings.
+
 The report outline follows the STA492 report guidelines:
 
 1. Read and critically synthesize the assigned papers and their statistical ideas.

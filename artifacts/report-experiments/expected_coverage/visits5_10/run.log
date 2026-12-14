@@ -1,0 +1,43 @@
+step 1
+tau=0: mean symptomatic counts at visits [5, 10]: [25.86666667 63.46666667]
+tau=1: mean symptomatic counts at visits [5, 10]: [24.2        63.33333333]
+tau=2: mean symptomatic counts at visits [5, 10]: [18.2        56.53333333]
+tau=3: mean symptomatic counts at visits [5, 10]: [11.46666667 44.53333333]
+tau=4: mean symptomatic counts at visits [5, 10]: [ 6.06666667 35.73333333]
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/visits5_10/results/observations.npz
+step 2
+sir_support: infeasible
+tau=1 dataset=6: zero likelihood under SIR
+sir_support: infeasible
+tau=3 dataset=7: zero likelihood under SIR
+sir_support: infeasible
+tau=4 dataset=3: zero likelihood under SIR
+sir_support: infeasible
+tau=4 dataset=11: zero likelihood under SIR
+tau=0: 15/15 outbreaks have positive SIR likelihood, max split R-hat [1.0009 1.0005]
+tau=1: 14/15 outbreaks have positive SIR likelihood, max split R-hat [1.0008 1.0003]
+tau=2: 15/15 outbreaks have positive SIR likelihood, max split R-hat [1.001  1.0004]
+tau=3: 14/15 outbreaks have positive SIR likelihood, max split R-hat [1.0008 1.0003]
+tau=4: 13/15 outbreaks have positive SIR likelihood, max split R-hat [1.0007 1.0003]
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/visits5_10/results/reference.npz
+step 3
+/Users/kiand/fun/sbi/.venv/lib/python3.11/site-packages/nflows/transforms/lu.py:80: UserWarning: torch.triangular_solve is deprecated in favor of torch.linalg.solve_triangularand will be removed in a future PyTorch release.
+torch.linalg.solve_triangular has its arguments reversed and does not return a copy of one of the inputs.
+X = torch.triangular_solve(B, A).solution
+should be replaced with
+X = torch.linalg.solve_triangular(A, B). (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/BatchLinearAlgebra.cpp:2196.)
+  outputs, _ = torch.triangular_solve(
+npe tau=0 {np.float64(0.2): np.float64(0.091), np.float64(0.4): np.float64(0.202), np.float64(0.6): np.float64(0.345), np.float64(0.8): np.float64(0.545)}
+npe tau=1 {np.float64(0.2): np.float64(0.039), np.float64(0.4): np.float64(0.1), np.float64(0.6): np.float64(0.193), np.float64(0.8): np.float64(0.358)}
+npe tau=2 {np.float64(0.2): np.float64(0.012), np.float64(0.4): np.float64(0.041), np.float64(0.6): np.float64(0.091), np.float64(0.8): np.float64(0.2)}
+npe tau=3 {np.float64(0.2): np.float64(0.007), np.float64(0.4): np.float64(0.024), np.float64(0.6): np.float64(0.058), np.float64(0.8): np.float64(0.139)}
+npe tau=4 {np.float64(0.2): np.float64(0.001), np.float64(0.4): np.float64(0.004), np.float64(0.6): np.float64(0.015), np.float64(0.8): np.float64(0.053)}
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/visits5_10/results/epc-npe.npz
+fmpe tau=0 {np.float64(0.2): np.float64(0.235), np.float64(0.4): np.float64(0.456), np.float64(0.6): np.float64(0.665), np.float64(0.8): np.float64(0.851)}
+fmpe tau=1 {np.float64(0.2): np.float64(0.113), np.float64(0.4): np.float64(0.247), np.float64(0.6): np.float64(0.41), np.float64(0.8): np.float64(0.621)}
+fmpe tau=2 {np.float64(0.2): np.float64(0.069), np.float64(0.4): np.float64(0.164), np.float64(0.6): np.float64(0.3), np.float64(0.8): np.float64(0.509)}
+fmpe tau=3 {np.float64(0.2): np.float64(0.061), np.float64(0.4): np.float64(0.15), np.float64(0.6): np.float64(0.277), np.float64(0.8): np.float64(0.476)}
+fmpe tau=4 {np.float64(0.2): np.float64(0.017), np.float64(0.4): np.float64(0.052), np.float64(0.6): np.float64(0.114), np.float64(0.8): np.float64(0.247)}
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/visits5_10/results/epc-fmpe.npz
+step 4
+/Users/kiand/fun/sbi/sta492-simulation-based-inference/artifacts/report-experiments/expected_coverage/visits5_10/results/expected-coverage.pdf

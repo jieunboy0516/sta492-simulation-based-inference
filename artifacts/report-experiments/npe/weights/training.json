@@ -1,0 +1,19 @@
+{
+  "visits": [
+    9,
+    10
+  ],
+  "map_shape": [
+    2,
+    24,
+    24
+  ],
+  "bank": "../../misspecification/published/training/training-bank.npz",
+  "model_seed": 2400,
+  "training_seed": 2401,
+  "validation": 250,
+  "batch": 128,
+  "learning_rate": 0.0005,
+  "patience": 25,
+  "epochs": 250
+}
