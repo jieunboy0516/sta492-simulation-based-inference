@@ -439,6 +439,34 @@ three training sizes, as shown in Figure~\ref{fig:sumstats-sir-c2st}.
 
 
 
+\subsection{Amortized Inference Across Sample Sizes}
+
+A summary can help us use the same trained posterior estimator for data
+sets of different sizes. The summary network takes the whole data set
+and returns a vector of the same length each time. Once the model is
+trained, we can give it a new data set and get a posterior without
+training it again. This is called \emph{amortized inference} because
+we pay the cost of training once and reuse the estimator.
+
+Chen et al.\ \cite[Section~2 and Appendix~C.2]{chen2025diffusions}
+train their summary network and diffusion model together. For each
+training example, they draw a parameter and simulate a data set, with
+the number of observations varying across examples. For i.i.d.\ observations,
+they use a Deep Sets encoder. It applies the same network to each
+observation and adds the resulting vectors. The sum
+has the same size for a short or a long data set, and the encoder
+also uses the number of observations.
+
+We can see why the sample size matters in the coin toss example.
+Five heads in 10 tosses and 50 heads in 100 tosses both give a
+proportion of \(0.5\). If we keep the number of tosses and the number
+of heads, the summaries are \((10,5)\) and \((100,50)\).
+Both have two entries, but the second tells us that we have more
+data. With a uniform prior, the two posteriors are
+\(\operatorname{Beta}(6,6)\) and \(\operatorname{Beta}(51,51)\).
+The second is narrower. Training across sample sizes gives the
+estimator a chance to learn this change in uncertainty.
+
 \subsection{Learning Summary Statistics Separately}
 
 So far, we have tried hand-picking summaries and end-to-end training.

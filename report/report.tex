@@ -27,6 +27,32 @@
 \placeholder{Summarize the research problem, the assigned papers, the directions
 explored, and your main judgments about the most promising opportunities. Write
 this after developing the main argument.}
+
+Simulation-based inference (SBI) lets us estimate model parameters
+when we can simulate data but the likelihood is hard to evaluate.
+Drawing on Cranmer et al.'s \emph{The Frontier of Simulation-Based
+Inference} and Deistler et al.'s \emph{Simulation-Based Inference:
+A Practical Guide}, we review approximate Bayesian computation and
+neural methods for estimating posteriors, likelihoods, and likelihood
+ratios. We compare the neural methods on a cellular epidemic model
+where we infer transmission and recovery probabilities from outbreak maps.
+
+Our experiments examine how the generative model, the summary
+statistics, and the simulator affect the estimated posterior.
+On a sum-of-cosines example, flow matching and score matching recover
+more of the reference posterior's ridges than a spline normalizing flow.
+On simulated outbreaks, posteriors based on learned summaries give
+higher average log density at the generating parameters than posteriors
+based on hand-picked counts and overlaps. When we train on outbreaks
+with immediate symptom onset and test on outbreaks with a pre-symptomatic
+stage, credible-region coverage falls as that stage gets longer.
+
+We carried out this project with guidance from Professor Ricardo
+Baptista and our PhD mentor, Yichen Ji. Because of time constraints,
+we left two of the five directions for future work. Scalable and flexible
+SBI could help us reuse a trained model across inference tasks, and
+simulator transparency could help us learn from fewer runs by using
+information from the simulator's internal steps.
 \end{abstract}
 
 \tableofcontents
@@ -288,12 +314,50 @@ contraction and BvM.}
 
 \section{Approximate Bayesian Computation}
 
-\placeholder{Rejection-ABC, role of summary statistics, asymptotic properties, behavior
-under misspecification}
+In approximate Bayesian computation (ABC), we keep parameter values
+that can produce data close to what we observed. We can do this as long
+as we can draw parameters from the prior and simulate data, even when the
+likelihood is hard to evaluate.
 
-For the large-sample behavior of ABC, see \cite{frazier2018abc}.
-For the consequences and diagnosis of simulator misspecification in ABC,
-see \cite{frazier2020abcmisspecification}.
+Let \(x_{\mathrm{obs}}\) be the observed data, \(S\) a summary statistic,
+and \(d\) a distance between summaries. We choose a tolerance
+\(\varepsilon\), which tells us how close the two summaries need to be.
+In \emph{rejection ABC}, we repeat the following three steps.
+\begin{enumerate}
+  \item Draw a candidate parameter \(\theta\) from the prior \(\pi\).
+  \item Simulate a data set \(X^{\mathrm{sim}}\) using \(\theta\).
+  \item Keep \(\theta\) if
+    \(d(S(X^{\mathrm{sim}}),S(x_{\mathrm{obs}}))\leq\varepsilon\).
+\end{enumerate}
+
+A parameter value is more likely to be kept if it produces a close
+match more often. This gives the ABC posterior
+\[
+\pi_\varepsilon(\theta\mid x_{\mathrm{obs}})
+\propto
+\pi(\theta)\,
+\P_\theta\!\left(
+ d(S(X^{\mathrm{sim}}),S(x_{\mathrm{obs}}))\leq\varepsilon
+\right).
+\]
+For example, in our SIR model we can compare the counts and overlaps from
+the simulated maps with those from the observed maps. With discrete data,
+an exact match on a sufficient summary gives the same posterior as an
+exact match on the full data. We return to this in
+Section~\ref{sec:summary-statistics}.
+
+A smaller tolerance makes us accept closer matches. For a fixed
+simulation budget, this usually leaves fewer accepted draws, so an
+estimate such as the average of the accepted parameters can vary more
+from one run to the next. The choice of summary also matters, since a
+summary can leave out information about \(\theta\).
+
+As we collect more data, the ABC posterior can concentrate around the
+true parameter when the simulator is correct, the summary distinguishes
+parameter values, and the tolerance shrinks at a suitable rate
+\cite{frazier2018abc}. If the simulator is misspecified, the posterior can
+concentrate around the parameter whose limiting summary is closest to
+the one from the data \cite{frazier2020abcmisspecification}.
 
 \section{Neural Methods}
 
@@ -949,11 +1013,35 @@ mismatch between observed and simulated data. Ruhlmann et al.\ \cite{ruhlmann202
 use flow matching to calibrate inference under model misspecification.
 
 \section{Further Directions}
-\subsection{Simulator Transparency}
-\subsection{Scalable and Flexible Methods}
 
-Vetter et al.\ \cite{vetter2025npepfn} introduce NPE-PFN, which uses a
-pretrained tabular foundation model for neural posterior estimation.
+\subsection{Scalable and Flexible SBI}
+
+We may want to ask different questions about the same simulator. For
+example, we could use the outbreak maps to estimate the per-step
+transmission and recovery probabilities, or fix those probabilities and
+ask what maps we might see. Simformer uses one trained network for both
+questions by changing which variables we condition on
+\cite{gloeckler2024simformer}.
+
+Another approach is to reuse a network that has already been trained.
+NPE-PFN gives a pretrained tabular model simulated parameter--data
+pairs as examples, then uses the observed data to query the posterior
+\cite{vetter2025npepfn}. For an expensive simulator, we could compare how
+many simulations these approaches need to reach a given level of
+posterior accuracy and how long it takes to get an answer for a new
+observation.
+
+\subsection{Simulator Transparency}
+
+When the likelihood is hard to compute, we can train a surrogate on
+simulated data. If each run is expensive, how can we improve the
+surrogate with the same number of simulations?
+
+Cranmer et al.\ \cite{cranmer2020frontier} describe six quantities that
+can guide training. Probabilistic programming can record the history
+between visits in our SIR model, and automatic differentiation can
+show how its probability changes with the parameters \cite{brehmer2020mining}. Time constraints left this test for future
+work.
 
 \section{Conclusion}
 

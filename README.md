@@ -23,6 +23,7 @@ The lecture provides interactive teaching examples alongside the research papers
 1. Yanzhi Chen, Michael U. Gutmann, and Adrian Weller (2023). [Is Learning Summary Statistics Necessary for Likelihood-free Inference?](https://proceedings.mlr.press/v202/chen23h/chen23h.pdf). ICML 2023, PMLR 202:4529-4544.
 2. Yanzhi Chen, Dinghuai Zhang, Michael U. Gutmann, Aaron Courville, and Zhanxing Zhu (2021). [Neural Approximate Sufficient Statistics for Implicit Models](https://arxiv.org/pdf/2010.10079). ICLR 2021. arXiv:2010.10079.
 3. Till Hoffmann and Jukka-Pekka Onnela (2022). [Unifying Summary Statistic Selection for Approximate Bayesian Computation](https://arxiv.org/pdf/2206.02340). arXiv:2206.02340.
+4. Tianyu Chen, Vansh Bansal, and James G. Scott (2024). [Conditional diffusions for neural posterior estimation](https://arxiv.org/html/2410.19105v1). arXiv:2410.19105v1. [Published version](https://proceedings.mlr.press/v258/chen25d.html), AISTATS 2025.
 
 Related publication list: [Google Scholar profile](https://scholar.google.com/citations?user=W5sSgIsAAAAJ&hl=en).
 
