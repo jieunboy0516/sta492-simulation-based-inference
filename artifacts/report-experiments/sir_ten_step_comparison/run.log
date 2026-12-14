@@ -1,1 +1,3 @@
 npe {'parameters': 21406, 'seconds': 9.572464227676392, 'selected_epoch': 57, 'total_variation': 0.032213579016249244, 'test_total_variation_median': 0.029811114560077095, 'test_total_variation_mean': 0.03430411692909868}
+nle {'parameters': 40116, 'seconds': 11.827769041061401, 'selected_epoch': 60, 'total_variation': 0.04699195779520745, 'test_total_variation_median': 0.11404922048484706, 'test_total_variation_mean': 0.13090253586742112}
+nre {'parameters': 17921, 'seconds': 8.685450077056885, 'selected_epoch': 56, 'total_variation': 0.057196256264805706, 'test_total_variation_median': 0.07434794544620166, 'test_total_variation_mean': 0.08737909818930584}

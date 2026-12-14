@@ -337,20 +337,7 @@ then we would have no trouble estimating the true posterior by minimizing the \t
 = \E_{(\theta, x) \sim \Pi_{\theta, X}} \left[- \log q_\phi(\theta\mid x)\right]
 \end{equation}
 which can also be viewed from a maximum likelihood lens. In training, we use a Monte Carlo
-estimate of this loss using the samples in \eqref{eqn:jointsamples} (Algorithm~\ref{alg:npe}).
-
-\begin{algorithm}[htbp]
-\caption{Training a neural posterior estimator}\label{alg:npe}
-\begin{algorithmic}[1]
-  \STATE Draw $\theta^1,\ldots,\theta^N$ independently from the prior. For each $\theta^i$,
-    run the simulator once to obtain $x^i$. The pairs $(\theta^i,x^i)$ are i.i.d. draws from $\Pi_{\theta,X}$.
-  \STATE Fit $q_\phi$ by minimizing the Monte Carlo estimate of the NPE loss,
-    \[
-      \widehat{\mathcal L}_{\mathsf{NPE}}(\phi)
-        = -\frac{1}{N}\sum_{i=1}^N \log q_\phi(\theta^i\mid x^i).
-    \]
-\end{algorithmic}
-\end{algorithm}
+estimate of this loss using the samples in \eqref{eqn:jointsamples}.
 
 \begin{example}[Mixture Density Networks]
   The simplest example of a network that we can use is
@@ -379,19 +366,6 @@ estimate of this loss using the samples in \eqref{eqn:jointsamples} (Algorithm~\
 Once a surrogate posterior is trained, evaluating it on the real world observations
 $X_* \sim \P_*$ produces our approximate posterior $q_\phi(\theta \mid X_*)$.
 
-\begin{prompt}
-\raggedright
-Compare two simulators of the form $X=\theta+S+\varepsilon$, with independent
-$\theta\sim\Normal(0,3^2)$, $\varepsilon\sim\Normal(0,0.15^2)$, and a hidden shift $S$.
-In the first simulator draw $S$ uniformly from $\{-2,2\}$, and in the second
-from $\{-2,0,2\}$. Fit an MDN with two Gaussian components by NPE on each simulator
-using the same architecture and training budget. At $x=0$, derive each exact
-posterior by conditioning on $S$ and overlay the fitted density. The first
-posterior has two peaks and the second has three. Where does the second fit
-misplace probability? Repeat it with three components to test whether the
-extra component resolves the discrepancy.
-\end{prompt}
-
 \subsection{Likelihood Estimation}
 
 Similarly to NPE, in \textit{Neural Likelihood Estimation} (NLE) we hope to estimate
@@ -409,9 +383,11 @@ manner to what we did for NPE.
 Operationally, once we have learned a surrogate likelihood, we can use Markov-Chain Monte-Carlo
 methods to obtain posterior samples.
 
-\placeholder{Reference frequentist uses of NLE}
-
-\placeholder{Show example of using NLE, prob to same task as we used for NPE}
+We can also use the surrogate likelihood for frequentist inference. For example,
+we can form a likelihood ratio from $q_\phi(x\mid\theta)$, calibrate the resulting
+test by simulation, and invert it to obtain a confidence set for $\theta$. For related
+work on hypothesis testing with simulators, see
+\cite{dalmasso2020confidence,gerber2024testing}.
 
 \subsection{Ratio Estimation}
 
@@ -438,11 +414,20 @@ and this gives us an approximate posterior $q_\phi(\theta\mid x) = r_\phi(\theta
 This approach is called \textit{neural ratio estimation} or NRE. To obtain
 posterior samples can use MCMC methods just like in likelihood estimation.
 
-\begin{prompt}
-  Insert comparison plot between NPE, NLE, NRE using MDNs for NPE and NLE using SIR model.
-\end{prompt}
+Figure~\ref{fig:sir-neural-comparison} compares the three methods on the cellular SIR model of
+Example~\ref{ex:cellular-sir}, using mixture density networks for NPE and NLE. We observe
+the outbreak at every step $t=1,\dots,10$, so that the maps determine the grids $z_1,\dots,z_{10}$ and the exact
+posterior can be computed from the transition probabilities $K_\theta$. All three methods were trained on the same
+$65{,}536$ simulations, each reduced to seven counts that are sufficient for $\theta$.
 
-
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.94\linewidth]{figures/sir-ten-step-comparison.pdf}
+  \caption{Posteriors for one outbreak simulated from the cellular SIR model with
+    $\theta_*\approx\ExpTheta$ and observed at each of the first ten steps. The outbreak is the one in
+    Figure~\ref{fig:posterior-comparison}(a), where only the maps at steps \ExpFirstVisit{} and \ExpSecondVisit{} are observed.}
+  \label{fig:sir-neural-comparison}
+\end{figure}
 
 \section{Generative Modeling}
 
@@ -524,20 +509,7 @@ the NPE or NLE losses depending on the density they are being used to estimate.
 For example, we can train a normalizing flow with the NPE loss \ref{eqn:npeloss} on the
 cellular SIR model of Example~\ref{ex:cellular-sir}.\footnote{The code and saved results are
 in \texttt{artifacts/report-experiments/}, starting from its \texttt{README.md}.}
-Figure~\ref{fig:npe-sir-posterior} compares it with the exact posterior for an outbreak that
-was not used in training. The two densities are centred close to each other, but the
-$\ExpLargeRegion$ HPD region of the flow is about $15\%$ smaller in area than the exact one.
-We return to this outbreak in Figure~\ref{fig:posterior-comparison}(a).
-
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=.94\linewidth]{figures/npe-sir-posterior.pdf}
-  \caption{Posterior for one outbreak simulated from the cellular SIR model with
-    $\theta_*\approx\ExpTheta$. Left, the exact posterior, drawn as a kernel density
-    estimate from $\ExpReferenceDraws$ Markov chain Monte Carlo draws. Right, the
-    normalizing flow trained with the NPE loss.}
-  \label{fig:npe-sir-posterior}
-\end{figure}
+Figure~\ref{fig:posterior-comparison}(a) shows this fit for a held-out outbreak.
 
 Normalizing flows, in trying to keep the inverse and the Jacobian tractable, impose a lot of
 constraints on the architecture of the neural density estimator. For instance, the map
@@ -547,10 +519,6 @@ produce a Gaussian conditional distribution for the second part given the first.
 richer distributions we have to compose many of these maps, alternating which part is left
 untouched. This limitation arises in practice where the exact posterior is very multi-modal
 or has a complicated geometry.
-
-\begin{prompt}
-insert figure from flow matching for scalable sbi paper about architecture of normalizing flows
-\end{prompt}
 
 \begin{example}[Sum of cosines]
   \label{ex:sum-of-cosines}
@@ -564,12 +532,12 @@ insert figure from flow matching for scalable sbi paper about architecture of no
   \[
   \pi_{\theta\mid X}(\theta\mid x) \propto \exp\Set{-\tfrac{1}{2}\bigl(x - f(\theta)\bigr)^2}.
   \]
-  At $x=0$, the posterior has winding ridges separated by pockets of low density
-  (Figure~\ref{fig:sum-of-cosines}). The NPE posterior finds some of these pockets but blurs
-  or distorts many of the ridges. Chen et al.\ train a normalizing flow with 32 affine
-  coupling layers, which are maps of the same kind as $L_x$, and find that it fails to
-  recover much of this structure. A diffusion model, which we discuss below, with a similar
-  number of parameters does much better, though still not perfectly.
+  At $x=0$, the posterior density attains its maximum along the curves $f(\theta)=0$.
+  Notice in Figure~\ref{fig:sum-of-cosines} how these curves form a series of ridges
+  running diagonally across the parameter space. The spline normalizing flow (NPE)
+  merges several of these ridges, particularly near the centre of the plot. The two
+  methods we discuss next, flow matching (FMPE) and score matching (NPSE), recover
+  much more of this structure.
 \end{example}
 
 \begin{figure}[tbp]
@@ -605,7 +573,6 @@ map $T_x(\eta) := T_x^1(\eta)$ is invertible. Solving the equation backwards giv
 Therefore, given such a vector field, we can produce samples from $q(\cdot\mid x)$ (Algorithm~\ref{alg:flow-sampling}) by
 numerically integrating the differential equation \eqref{eqn:flowode}. In fact, by using Theorem~\ref{thm:flow-density}
 we can also numerically evaluate the pushforward density (Algorithm~\ref{alg:flow-density}).
-Both algorithms are written with Euler steps of size $h$, but any other numerical solver can be used instead.
 
 \begin{figure}[tbp]
 \begin{minipage}[t]{.48\linewidth}
@@ -616,11 +583,9 @@ Both algorithms are written with Euler steps of size $h$, but any other numerica
   \renewcommand{\algorithmicensure}{\textbf{Output:}}
   \REQUIRE Vector field $v_x$, reference $\rho$
   \ENSURE Approximate draw from $q(\cdot\mid x)$
-  \STATE Draw $\eta\sim\rho$ and set $\theta\gets\eta$.
-  \FOR{$t=0,h,2h,\ldots,1-h$}
-    \STATE $\theta\gets\theta+h\,v_x(t,\theta)$
-  \ENDFOR
-  \RETURN $\theta$
+  \STATE Draw $\theta_0\sim\rho$.
+  \STATE Integrate \eqref{eqn:flowode} forward from $0$ to $1$.
+  \RETURN $\theta_1$.
 \end{algorithmic}
 \end{algorithm}
 \end{minipage}\hfill
@@ -632,12 +597,9 @@ Both algorithms are written with Euler steps of size $h$, but any other numerica
   \renewcommand{\algorithmicensure}{\textbf{Output:}}
   \REQUIRE Point $\theta$, vector field $v_x$, density $\rho$
   \ENSURE Approximate value of $q(\theta\mid x)$
-  \STATE Set $\eta\gets\theta$ and $\ell\gets 0$.
-  \FOR{$t=1,1-h,\ldots,h$}
-    \STATE $\ell\gets\ell+h\Div v_x(t,\eta)$
-    \STATE $\eta\gets\eta-h\,v_x(t,\eta)$
-  \ENDFOR
-  \RETURN $\rho(\eta)\exp(-\ell)$
+  \STATE Set $\theta_1=\theta$.
+  \STATE Integrate \eqref{eqn:flowode} backward from $1$ to $0$.
+  \RETURN $q(\theta\mid x)$ from \eqref{eqn:flow-density}.
 \end{algorithmic}
 \end{algorithm}
 \end{minipage}
@@ -646,9 +608,9 @@ Both algorithms are written with Euler steps of size $h$, but any other numerica
 \begin{theorem}
   \label{thm:flow-density}
   Suppose that $v_x$ is continuously differentiable in $\theta$ and that $T_x^t$ is its flow. The density of $(T_x)_\push\rho$ is
-  \[
+  \begin{equation}\label{eqn:flow-density}
   q(\theta \mid x) = \rho(\eta) \exp\Set{-\int_0^1 \Div v_x(t, T_x^t(\eta))\,dt}
-  \]
+  \end{equation}
   where $\eta = T_x^{-1}(\theta)$ and the divergence is taken with respect to $\theta$.
 \end{theorem}
 
@@ -686,6 +648,18 @@ Both algorithms are written with Euler steps of size $h$, but any other numerica
   between $t=0$ to $t=1$.
 \end{proof}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/flow-snapshots.pdf}
+  \caption{Flow from a standard Gaussian reference to the fitted SIR posterior
+    given eight observed outbreak maps. Dots track the same draws over time,
+    and arrows show the fitted velocity field. Shading gives the density
+    relative to its peak at each time, estimated from $16{,}384$ draws for
+    $t>0$. The lower row enlarges the unit square of transmission and
+    recovery probabilities.}
+  \label{fig:flow-snapshots}
+\end{figure}
+
 It remains to discuss how we can obtain a vector field $v_x$ whose flows will be the
 desired transport maps. As before, we parameterize $v_x$ by some neural network
 with weights $\phi$. Notabely, unlike normalizing flows, there are no architectural
@@ -706,49 +680,65 @@ samples of $\rho$ and $\Pi_{\theta\mid X}$. A full justification for the use of 
 loss can be found in \cite{wildberger2023flow}. We call this procedure
 \textit{flow matching posterior estimation} or FMPE.
 
-At $x=0$, the FMPE fit has total variation distance $0.098$ from the exact
-posterior on a $48\times48$ grid (Figure~\ref{fig:sum-of-cosines}). The
-low-density pockets where $|f(\theta)|>2$ contain $1.77\%$ of its draws,
-compared with an exact posterior probability of $1.25\%$.
-
 \subsection{Score Matching}
 
-\begin{prompt}
-\raggedright
-Write this subsection as a continuation of Flow Matching, using
-Section~3 of Chen et al.\ \cite{chen2025diffusions}. Start with the
-question the preceding subsection leaves us: can we construct the
-transport velocity from the score of a noisy posterior?
+As in flow matching, we seek to parametrize the transport map $T_x$ as the flow of
+a time-dependent vector field $v_x$. The two approaches differ primarily in how
+they go about constructing this vector field. In score matching, we begin by
+considering the somewhat easier problem of transporting samples from the posterior
+to the reference distribution.
 
-Fix the observation $x$. Let $\theta_0\sim\Pi_{\theta\mid X}(\cdot\mid x)$
-and introduce a forward diffusion with drift $b$ and scalar noise
-coefficient $g$. Choose its Gaussian perturbation kernel so that
-$\theta_t=\alpha_t\theta_0+\sigma_t\varepsilon$ in distribution given
-$\theta_0$, with $\varepsilon\sim\Normal(0,I)$. Explain the time convention:
-$t=0$ is the posterior end and $t=1$ is approximately Gaussian.
-Define the conditional score $s_x(t,u)=\nabla_u\log p_t(u\mid x)$.
-Show briefly how the forward density equation becomes the continuity
-equation for the velocity $b(t,u)-\tfrac12 g(t)^2s_x(t,u)$.
-Give a short sampling algorithm that integrates this ODE from noise
-back to time zero. Refer to Theorem~\ref{thm:flow-density} for density
-evaluation.
+Indeed, suppose that $\theta_0\sim\Pi_{\theta\mid X}(\cdot\mid x)$. We can gradually
+add Gaussian noise to $\theta_0$ according to a \textit{diffusion process}
+\[
+  d\theta_t=b(t,\theta_t)\,dt+g(t)\,dW_t,
+\]
+where $W_t$ is a standard Brownian motion. We can choose $b$ and $g$ so that,
+for every $t\in[0,1]$,
+\[
+  \theta_t\mid\theta_0\sim\Normal(\alpha_t\theta_0,\sigma_t^2I),
+\]
+with $\alpha_t$ decreasing from one to approximately zero and $\sigma_t$ increasing
+from zero to approximately one, so that at $t=1$ we have approximately recovered
+our reference distribution $\rho=\Normal(0,I)$.
 
-Now ask how to learn the score from joint simulator draws. Following
-Chen et al., write the time-weighted squared-error loss for predicting
-$\theta_0$ from $(\theta_t,x,t)$. Identify its population minimizer as
-the conditional mean and derive the score from that mean by differentiating
-the Gaussian kernel. Make the Monte Carlo training target as explicit
-as in \eqref{eqn:fmpeloss}. Close with the NPSE result in
-Figure~\ref{fig:sum-of-cosines}, using the pocket probabilities below.
-Leave learned summaries for the following section.
-\end{prompt}
+Song et al.\ \cite{song2021score} show that the forward SDE has the same marginal
+densities $p_t(\theta\mid x)$ as the reverse ODE
+\[
+  \frac{d\theta_t}{dt}
+  =b(t,\theta_t)-\frac12g(t)^2\nabla_\theta\log p_t(\theta_t\mid x).
+\]
+Therefore, once the \textit{score function}
+$s_x(t,\theta):=\nabla_\theta\log p_t(\theta\mid x)$ is known, we can produce
+approximate posterior samples by numerically integrating this equation backwards
+from $\theta_1=\eta\sim\rho$. Our transport map is then $T_x(\eta):=\theta_0$.
 
+The score function can be learned by parametrizing it with a neural network
+$s_{\phi,x}$ and minimizing the loss
+\[
+  \mathcal L_{\mathsf{NPSE}}(\phi)
+  =\E\left[\lambda(t)\norm{s_{\phi,x}(t,\theta_t)
+  -\nabla_{\theta_t}\log p(\theta_t\mid\theta_0)}^2\right],
+\]
+where $t\sim\operatorname{Unif}(0,1)$, $(\theta_0,x)\sim\Pi_{\theta,X}$ and
+$\varepsilon\sim\Normal(0,I)$ are independent, $\theta_t=\alpha_t\theta_0+\sigma_t\varepsilon$,
+and $\lambda$ is a positive weighting function. Since the perturbation kernel is
+Gaussian, the regression target is readily available as
+\[
+  \nabla_{\theta_t}\log p(\theta_t\mid\theta_0)
+  =-\frac{\theta_t-\alpha_t\theta_0}{\sigma_t^2}
+  =-\frac{\varepsilon}{\sigma_t}.
+\]
 
-Chen et al.\ \cite{chen2025diffusions} study conditional diffusion models for
-amortized neural posterior estimation. In Figure~\ref{fig:sum-of-cosines},
-the score estimator (NPSE) places $1.35\%$ of its draws in the same pockets.
-Arruda et al.\ \cite{arruda2026tutorial}
-review diffusion-based methods for simulation-based inference.
+In fact, Chen et al.\ \cite[Theorem~1]{chen2025diffusions} show that, for an
+appropriate choice of weighting function,
+\[
+  \E_{(\theta,x)\sim\Pi_{\theta,X}}\left[-\log q_\phi(\theta\mid x)\right]
+  \leq \mathcal L_{\mathsf{NPSE}}(\phi)+C,
+\]
+where $C$ is independent of $\phi$. Thus, we are effectively minimizing an upper
+bound on the original NPE loss. We call this procedure \textit{neural posterior
+score estimation} or NPSE.
 
 \section{The Role of Summary Statistics}
 
