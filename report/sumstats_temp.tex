@@ -439,34 +439,39 @@ three training sizes, as shown in Figure~\ref{fig:sumstats-sir-c2st}.
 
 
 
-Learning Summary Statistics Separately
+\subsection{Learning Summary Statistics Separately}
 
-So far we have tried hand-picking summaries and end-to-end training. 
-Another approach is to train them in two stages. First, we learn a summary \(S_\psi(x)\) using a loss that rewards it for keeping information about the parameters.
-Then we use the learned summary to do inference. Chen, Gutmann, and Weller (2023) use this approach in Is Learning Summary Statistics Necessary for Likelihood-free Inference? Chen et al. (2023)
+So far, we have tried hand-picking summaries and end-to-end training.
+We can also train in two stages. First, we learn a summary \(S_\psi(x)\)
+using a loss that rewards it for keeping information about the
+parameters. Then we use that summary to estimate the posterior.
+Chen, Gutmann, and Weller~\cite{chen2023summaries} use this approach in
+\emph{Is Learning Summary Statistics Necessary for Likelihood-free Inference?}
 
-Mutual Information
-
-uppose we draw \(\theta\) from the prior and simulate \(X\) using that parameter. The mutual information between \(\theta\) and a quantity \(U\) measures how much observing \(U\) changes what we know about \(\theta\), on average. We can write it as
+\paragraph{Mutual information.}
+Suppose we draw \(\theta\) from the prior and use it to simulate \(X\).
+The mutual information between \(\theta\) and \(U\) measures how much
+we learn about \(\theta\) from seeing \(U\), on average. Here, \(U\) can
+be the full data \(X\) or the summary \(S_\psi(X)\). We write it as
 \[
 I(\theta;U)
 =
-\mathbb E_{\theta,U}
+\E_{\theta,U}
 \left[
 \log \frac{\pi(\theta\mid U)}{\pi(\theta)}
 \right].
 \]
 
+If a summary always returns the same number, seeing it leaves the
+posterior equal to the prior. The ratio inside the log is then 1, so
+the mutual information is 0.
 
-U can be full observation of X or just a summary statistic \(S(X)\).
-and if a summary always return the same number, the posterior-to-prior ratio is always 1, so the mutual information is 0.
-
-
-We can also write how much information a summary loses:
+When both mutual information values are finite, the information we
+lose by using the summary is
 \[
 I(\theta;X)-I(\theta;S_\psi(X))
 =
-\mathbb E_X\!\left[
+\E_X\!\left[
 D_{\mathrm{KL}}\!\left(
 \pi(\cdot\mid X)
 \,\Vert\,
@@ -475,15 +480,97 @@ D_{\mathrm{KL}}\!\left(
 \right].
 \]
 
+For each data set, we compare the posterior from the full data with
+the posterior from the summary. The right-hand side averages that
+difference over possible data sets. It is zero when the two
+posteriors agree.
 
-The right-hand side compares the full-data posterior and the summary posterior, then averages that difference over possible data sets. 
-It is zero when the two posteriors agree.
-
-One way to learn a summary is to choose the CNN weights \(\psi\) to make \(I(\theta;S_\psi(X))\) as large as possible so that
+We can learn a summary by choosing the network weights \(\psi\) to make
+\(I(\theta;S_\psi(X))\) as large as possible. The goal is to get
 \[
 I(\theta;X) \approx I(\theta;S_\psi(X)).
 \]
 
-This is called information maximization, or InfoMax. Chen et al. (2021), Section 3.1
+This is called information maximization, or InfoMax
+\cite[Section~2]{chen2023summaries}.
 
+\paragraph{Estimating mutual information.}
+Estimating mutual information for the whole parameter vector can be
+hard. Chen et al.\ \cite{chen2023summaries} use projections and
+classifiers to break this into smaller problems. Each projection
+\(v^\top\theta\) turns the parameter vector into a single number.
 
+In our example, \(\theta=(p,q)\) is in \(\R^2\). The direction \(v=(1,0)\)
+gives \(p\), and \(v=(0,1)\) gives \(q\). A diagonal direction
+\(v=(1,1)/\sqrt{2}\) gives \((p+q)/\sqrt{2}\). These mixed projections are
+useful because they can capture how \(p\) and \(q\) vary together in the
+joint posterior.
+
+Suppose the summary \(S(X)\) gives us the same posterior distribution for
+\(v^\top\theta\) as the full data \(X\), for every unit direction \(v\).
+Then the summary also gives us the same joint posterior for \(\theta\),
+because a joint distribution is determined by all of its one-dimensional
+projections \cite[Theorem~1 and Appendix~A]{chen2023summaries}.
+
+In practice, the authors sample several directions. For each direction
+\(v\), a small network uses \(S_\psi(X)\) to produce features for that
+projection.
+Figure~\ref{fig:sumstats-sliced-learning} shows this step. In the figure,
+\(\phi_i\) is one of the directions we called \(v\) above. For each
+direction \(\phi_i\), the features \(S'_i=f_i(S)\) are paired with the
+projected parameter \(\theta'_i=\phi_i^\top\theta\). The authors use
+these pairs to train the shared summary \(S=S_\psi(X)\).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.94\linewidth,trim=0 2bp 0 0,clip]{figures/summarystats-sliced-learning.png}
+  \caption[Learning a summary using parameter projections]{%
+    \textbf{Learning a summary using parameter projections.}
+    Each row pairs features from the same summary \(S\) with one
+    projection of \(\theta\). From Figure~1 in Chen et al.~\cite{chen2023summaries}.}
+  \label{fig:sumstats-sliced-learning}
+\end{figure}
+
+One version of their method trains a classifier to tell two kinds of
+pairs apart.
+
+Fix a direction \(v\). For simulation \(i\), let
+\[
+s_i=f\!\left(S_\psi(x^{(i)}),v\right),
+\qquad z_i=v^\top\theta^{(i)}.
+\]
+Here \(s_i\) contains the features for direction \(v\), and \(z_i\) is
+the projected parameter.
+\begin{itemize}
+  \item \textbf{Matched pair.} In \((s_i,z_i)\), the projected parameter
+    and the summary come from simulation \(i\).
+  \item \textbf{Shuffled pair.} In \((s_i,z_j)\), we keep the summary
+    from simulation \(i\) and take the projected parameter from an
+    independent simulation \(j\).
+\end{itemize}
+
+The matched pairs follow the joint distribution \(p(s,z)\). The
+shuffled pairs follow the product of the marginals \(p(s)p(z)\).
+
+When the classifier can tell matched and shuffled pairs apart more
+easily, it suggests that the summary carries more information about that
+projection. We use the classifier's score as a proxy for mutual
+information. The scores from all the sampled directions help train the
+same summary network.
+Once the summary network is trained, we can use it on both simulated
+and observed data \cite[Section~3.1 and Algorithm~1]{chen2023summaries}.
+
+\paragraph{Using the learned summary.}
+To use the summary, we replace each data set \(x\) with \(S_\psi(x)\).
+For the observed data, let \(s_{\mathrm{obs}}=S_\psi(x_{\mathrm{obs}})\).
+We then apply Bayes' rule to get
+\[
+\widehat\pi(\theta\mid s_{\mathrm{obs}})
+\propto
+\pi(\theta)\,\widehat p(s_{\mathrm{obs}}\mid\theta),
+\]
+where \(\widehat p(s\mid\theta)\) is the estimated likelihood of the
+summary given the parameter. We fit it using the simulated pairs
+\((\theta^{(i)},S_\psi(x^{(i)}))\). The training loss rewards the model
+for giving high density to the summaries we simulated at each
+parameter value.
