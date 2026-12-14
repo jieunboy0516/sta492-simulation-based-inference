@@ -1,0 +1,177 @@
+diff --git a/report/report.tex b/report/report.tex
+index 0b66e2c..15f587f 100644
+--- a/report/report.tex
++++ b/report/report.tex
+@@ -395,16 +395,167 @@ methods to obtain posterior samples.
+ 
+ \section{Generative Modeling}
+ 
+-\placeholder{Discuss the pros and cons of using more flexible methods. architectural constraints.}
++In this section we focus on approximating the posterior density, as
++the same ideas are applicable to likelihood estimation.
++
++The development of powerful generative modeling techniques in
++recent years has found many applications in simulation-based
++inference. As discussed in the previous section, a core task
++in neural SBI is the estimation of conditional densities
++$\pi_{\theta\mid X}$ given samples from the joint
++distribution $\Pi_{\theta,X}$. Many generative modeling
++techniques approach this problem by learning, for each $x$, a
++\textit{transport map} $T_x$ that transforms
++samples $\eta$ from a reference distribution $\rho$ on a space
++$\mathcal{U}$, such as a standard Gaussian, into samples
++from the posterior $\Pi_{\theta\mid X}(\cdot\mid x)$. We also write
++$\rho$ for the density of the reference distribution.
++
++\begin{definition}[Transport Maps]
++  A map $T:\mathcal{U} \to \mathcal{V}$ is said to be a \textit{transport map}
++  between measures $\rho$ on $\mathcal{U}$ and $\nu$ on $\mathcal{V}$
++  if the \textit{pushforward measure} $(T_\push \rho)(A) = \rho(T^{-1}(A))$
++  of $\rho$ under $T$ is equal to $\nu$. That is to say, $T_\push \rho = \nu$.
++\end{definition}
+ 
+-\placeholder{Have examples of wonky posteriors that NPE fails to capture but FMPE and NPSE
+-do well on.}
++For the purposes of conditional density estimation we are interested in
++a family of transport maps $\Set{T_x : x \in \mathcal{X}}$, with
++$T_x:\mathcal{U}\to\Theta$, that push forward the reference distribution $\rho$
++to the posterior distribution of $\theta$ given $x$. That is, if
++$\eta\sim\rho$ then $\theta = T_x(\eta)$ has distribution
++\[
++q(\cdot\mid x) = (T_x)_\push\rho \approx \Pi_{\theta\mid X}(\cdot\mid x).
++\]
++We focus on learning such transport maps by using deep learning, so
++$T_x$ depends on network weights $\phi$. We suppress $\phi$ and write
++$T_{\phi,x}$ only where we optimize over it.
+ 
+ \subsection{Normalizing Flows}
++
++Suppose now that $\mathcal{U}=\R^d$ and $\Theta\subset\R^d$, with $\rho$ a
++density on $\R^d$ such as that of $\Normal(0,I_d)$. Then we can ask $T_x$ to
++be a diffeomorphism onto its image with inverse $T_x^{-1}$. The change-of-variables formula then gives the
++density of $\theta = T_x(\eta)$ as
++\[
++q(\theta\mid x) = \rho\bigl(T_x^{-1}(\theta)\bigr)\,\bigl|\det \nabla T_x^{-1}(\theta)\bigr|,
++\]
++where $\nabla T_x^{-1}(\theta) = \partial T_x^{-1}(\theta)/\partial \theta$ is the Jacobian of $T_x^{-1}$.
++That is to say, that the approximate density is tractable so long as the inverse and
++the Jacobian determinant of $T_x$ are as well. This is the idea behind \textit{normalizing flows},
++which are a family of neural network architectures for transport maps that achieve this by
++composing many invertible maps $L_x^j, j = 1, \dots, K$ to create a flow
++\[
++T_x = L_x^K \circ \dots \circ L_x^1
++\]
++which has inverse and Jacobian determinant
++\[
++T_x^{-1} = (L_x^1)^{-1} \circ \dots \circ (L_x^K)^{-1},
++\quad
++\det \nabla T_x^{-1}(\theta) = \prod_j \det \nabla (L_x^j)^{-1}(u_j),
++\]
++where $u_K = \theta$ and $u_{j-1} = (L_x^j)^{-1}(u_j)$.
++There are various ways of choosing the intermediate maps to keep their inverse and Jacobian determinant
++tractable and we won't go over them here in detail.
++
++\begin{example}[Non-volume preserving flow]
++  \label{ex:nvp}
++  A simple choice for the intermediate maps is to split the input $\eta$ into two parts
++  of equal size $\eta_1$ and $\eta_2$ and apply
++  \[
++  L_x(\eta) = \Matrix{\eta_1 \\ a(\eta_1) + \exp\Set{b(\eta_1)}\eta_2}
++  \]
++  where $a$ and $b$ are arbitrary neural networks that also take $x$ as an input. The reader can easily check that
++  the inverse and the Jacobian of this map can be expressed using $a$ and $b$ alone.
++\end{example}
++
++In simulation-based inference normalizing flows are typically trained by minimizing either
++the NPE or NLE losses depending on the density they are being used to estimate.
++For example, we can use a normalizing flow to estimate the posterior of the cellular SIR
++model of Example~\ref{ex:cellular-sir} on a $24\times 24$ grid, with visits at
++$t=\ExpFirstVisit$ and $t=\ExpSecondVisit$ and a uniform prior on $(0,1)^2$ for
++$(\theta_1,\theta_2)$. We train the flow on $8{,}192$ simulated pairs $(\theta^i,x^i)$ by
++minimizing the NPE loss \ref{eqn:npeloss}. Its intermediate maps are similar to those in
++Example~\ref{ex:nvp}, but transform $\eta_2$ with a spline instead of an affine function.
++Figure~\ref{fig:npe-sir-posterior} compares $q(\cdot\mid x)$ with the exact posterior for an
++outbreak $x$ that was not used in training. The two densities are centred close to each other,
++but the $\ExpLargeRegion$ HPD region of the flow is about $15\%$ smaller in area than the
++exact one. We return to this outbreak in Figure~\ref{fig:posterior-comparison}(a).
++
++\begin{figure}[tbp]
++  \centering
++  \includegraphics[width=.94\linewidth]{figures/npe-sir-posterior.pdf}
++  \caption{Posterior for one outbreak simulated from the cellular SIR model with
++    $\theta_*\approx\ExpTheta$. Left, the exact posterior, drawn as a kernel density
++    estimate from $\ExpReferenceDraws$ Markov chain Monte Carlo draws. Right, the
++    normalizing flow trained with the NPE loss.}
++  \label{fig:npe-sir-posterior}
++\end{figure}
++
++Normalizing flows, in trying to keep the inverse and the Jacobian tractable, impose a lot of
++constraints on the architecture of the neural density estimator. For instance, the map
++$L_x$ in Example~\ref{ex:nvp} leaves $\eta_1$ untouched and, once $\eta_1$ is fixed, can only
++shift and rescale $\eta_2$. If $\rho$ is a standard Gaussian, then a single such map can only
++produce a Gaussian conditional distribution for the second part given the first. To represent
++richer distributions we have to compose many of these maps, alternating which part is left
++untouched. This limitation arises in practice where the exact posterior is very multi-modal
++or has a complicated geometry.
++
++\begin{example}[Sum of cosines]
++  \label{ex:sum-of-cosines}
++  Consider the following model of Chen et al.\ \cite{chen2025diffusions}. Let
++  $\theta=(\theta_1,\theta_2)$ have a uniform prior on $(-\pi,\pi)^2$ and suppose we make a
++  single noisy observation $x = f(\theta) + \varepsilon$ with $\varepsilon\sim\Normal(0,1)$ and
++  \[
++  f(\theta) = \cos(\theta_1-\theta_2) + \cos(2\theta_1+\theta_2) + \cos(3\theta_1-4\theta_2).
++  \]
++  Since the prior is flat, the posterior on $(-\pi,\pi)^2$ is
++  \[
++  \pi_{\theta\mid X}(\theta\mid x) \propto \exp\Set{-\tfrac{1}{2}\bigl(x - f(\theta)\bigr)^2}.
++  \]
++  At $x=0$ it attains its maximum at every point where $f(\theta)=0$. These points form many
++  separate curves, with pockets of lower density between them
++  (Figure~\ref{fig:sum-of-cosines}). Chen et al.\ train a normalizing flow with 32 affine
++  coupling layers, which are maps of the same kind as $L_x$, and find that it fails to
++  recover much of this structure. A diffusion model, which we discuss below, with a similar
++  number of parameters does much better, though still not perfectly.
++\end{example}
++
++\begin{figure}[tbp]
++  \centering
++  \includegraphics[width=.48\linewidth]{figures/sum-of-cosines-posterior.pdf}
++  \caption{Exact posterior density of the sum of cosines model in
++    Example~\ref{ex:sum-of-cosines} given the observation $x=0$.}
++  \label{fig:sum-of-cosines}
++\end{figure}
++
+ \subsection{Flow Matching}
+ 
+-Wildberger et al.\ \cite{wildberger2023flow} develop a flow-matching approach
+-to scalable simulation-based inference.
++Since about 2020 the limitations of the normalizing flow approach and the enormous successes
++of newer generative modeling techniques in computer vision and image generation led to
++their application in simulation-based inference. The first such method that we review is called
++\textit{flow matching}.
++
++Whereas normalizing flows pass reference samples through a series of discrete intermediate maps
++to transform them into samples from the posterior, flow matching aims to move them continuously along
++the flow of a time-dependent vector field $v_x:[0,1]\times\R^d\to\R^d$
++\cite{wildberger2023flow}. That is to say,
++that instead of parametrizing the transport map $T_x$ using a composition of intermediate maps,
++we parametrize $T_x$ as the time-1 map of the flow of $v_x$. More precisely, we take
++$\mathcal{U}=\Theta=\R^d$, reparametrizing $\theta$ if necessary, and let $T_x^t(\eta)$ be the
++position at time $t$ of a point that starts at $\eta$ and moves with velocity $v_x$, so that
++\[
++\frac{d}{dt} T_x^t(\eta) = v_x\bigl(t, T_x^t(\eta)\bigr), \quad T_x^0(\eta) = \eta.
++\]
++We then define
++\[
++T_x(\eta) := T_x^1(\eta) = \eta + \int_0^1 v_x\bigl(t, T_x^t(\eta)\bigr)\, dt.
++\]
++If $v_x$ is continuous, and Lipschitz in its second argument uniformly in $t$, then the
++differential equation has a unique solution on all of $[0,1]$ for every $\eta$, and $T_x$ is
++invertible, with $T_x^{-1}$ obtained by solving it backwards from $t=1$ to $t=0$. Unlike
++the intermediate maps of a normalizing flow, the network for $v_x$ therefore does not need a special
++architecture to make $T_x$ invertible.
++
+ 
+ \subsection{Score Matching}
+ 

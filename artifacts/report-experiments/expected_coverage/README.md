@@ -8,8 +8,12 @@ under the assumed SIR model, given each SPIR outbreak.
 Run from `report-experiments/`:
 
 ```bash
-python expected_coverage/observations.py && python expected_coverage/reference.py && python expected_coverage/epc.py && python expected_coverage/plot.py
+python expected_coverage/visits5_10/run.py
 ```
+
+This runs the four scripts below with visits {5, 10} and the weights in
+`observation_schedules/visits5_10/`, and writes to `visits5_10/results/`. The table lists each
+script's own defaults, which are visits {9, 10} and `results/`.
 
 | Step | Reuses | Reads | Writes |
 | --- | --- | --- | --- |

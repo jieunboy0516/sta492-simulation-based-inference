@@ -6,6 +6,7 @@ under the assumed model, so each outbreak X ~ SPIR(theta*, tau) gets the SIR pos
 Run: python expected_coverage/reference.py
 Uses: misspecification/reference/run.py (the Figure 5 Gibbs sampler: gibbs_chain, its chain
       starts, warmup and draws, and check_cell_conditional), hidden_paths.py (possible_paths);
+      observation_schedules/sir_support.py (starting history and SIR feasibility);
       expected_coverage/results/observations.npz from expected_coverage/observations.py.
 Writes: expected_coverage/results/reference.npz with theta draws of shape
         (taus, datasets, chains, draws, 2), per-dataset split R-hat, and which outbreaks
@@ -19,10 +20,10 @@ import arviz as az
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from sir.model import S, I, R
 from misspecification.reference.hidden_paths import possible_paths
 from misspecification.reference.run import (gibbs_chain, check_cell_conditional, THETA_STARTS,
                                             WARMUP, DRAWS)
+from observation_schedules.sir_support import sir_support, FEASIBLE
 
 OBSERVATIONS = HERE / "results/observations.npz"
 SEED = 7104
@@ -31,45 +32,10 @@ OUTPUT = HERE / "results/reference.npz"
 
 
 def sir_initial_path(x, visits, side, cluster):
-    """An SIR history z_0..z_T compatible with x, or None if every SIR history has h_theta(x,z) = 0.
-
-    Each cell is infected at the first step it has an infectious neighbour and x allows it,
-    and stays infectious for as long as x allows. Infecting earlier and recovering later only
-    adds infectious neighbours, so if this history fails to explain x, none can.
-    """
-    T = int(visits[-1])
-    never = T + 1
-    a = (side - cluster) // 2
-    start = np.full((side, side), never)
-    end = np.full((side, side), never)
-
-    def latest_end(r, c, e):
-        for stop in range(never, e, -1):
-            if all((e <= t < stop) == x[v, r, c] for v, t in enumerate(visits)):
-                return stop
-        return None
-
-    for r in range(a, a + cluster):
-        for c in range(a, a + cluster):
-            stop = latest_end(r, c, 0)
-            if stop is None:
-                return None
-            start[r, c], end[r, c] = 0, stop
-    for t in range(1, T + 1):
-        infectious = (start <= t - 1) & (t - 1 < end)
-        exposed = np.zeros_like(infectious)
-        exposed[1:] |= infectious[:-1]
-        exposed[:-1] |= infectious[1:]
-        exposed[:, 1:] |= infectious[:, :-1]
-        exposed[:, :-1] |= infectious[:, 1:]
-        for r, c in np.argwhere(exposed & (start == never)):
-            stop = latest_end(r, c, t)
-            if stop is not None:
-                start[r, c], end[r, c] = t, stop
-    time = np.arange(T + 1)[:, None, None]
-    z = np.where(time < start, S, np.where(time < end, I, R)).astype(np.int16)
-    if not np.array_equal(z[visits] == I, x):
-        return None
+    """An SIR history z_0..z_T compatible with x, or None unless sir_support certifies one exists."""
+    status, z = sir_support(x, visits, side, cluster)
+    if status != FEASIBLE:
+        print("sir_support:", status, flush=True)
     return z
 
 

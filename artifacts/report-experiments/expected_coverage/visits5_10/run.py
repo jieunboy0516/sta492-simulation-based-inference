@@ -21,25 +21,15 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "expected_coverage"))
 from observation_schedules.visits10.run import run_main
-from observation_schedules.sir_support import sir_support, FEASIBLE
 
 VISITS = [5, 10]
 RESULTS = HERE / "results"
 WEIGHTS = str(ROOT / "observation_schedules/visits5_10/weights-{method}")
 
-
-def sir_initial_path(x, visits, side, cluster):
-    """reference.py's starting history, from sir_support; None unless x is certified SIR-feasible."""
-    status, z = sir_support(x, visits, side, cluster)
-    if status != FEASIBLE:
-        print("sir_support:", status, flush=True)
-    return z
-
-
 STEPS = {
     1: lambda: run_main("expected_coverage.observations", VISITS=VISITS, OUTPUT=RESULTS / "observations.npz"),
     2: lambda: run_main("expected_coverage.reference", OBSERVATIONS=RESULTS / "observations.npz",
-                        OUTPUT=RESULTS / "reference.npz", sir_initial_path=sir_initial_path),
+                        OUTPUT=RESULTS / "reference.npz"),
     3: lambda: run_main("expected_coverage.epc", OBSERVATIONS=RESULTS / "observations.npz",
                         REFERENCE=RESULTS / "reference.npz", WEIGHTS=WEIGHTS,
                         OUTPUT=RESULTS / "epc-{method}.npz"),

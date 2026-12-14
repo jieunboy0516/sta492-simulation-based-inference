@@ -1,10 +1,8 @@
 """Does an outbreak's visit maps x have positive likelihood under SIR, for visits {T} or {a, T}?
 
-expected_coverage/reference.py's sir_initial_path is exact for consecutive visits (9, 10), but
-not when a < T - 1. A cell that is not symptomatic at either visit may then have been
-infectious in one of two windows, [s, a) before the first visit or [s, T) after it, and that
-greedy history always takes the first. Pure SIR outbreaks observed at (5, 10) are then often
-wrongly declared impossible.
+When a < T - 1, a cell that is not symptomatic at either visit may have been infectious in one
+of two windows, [s, a) before the first visit or [s, T) after it. A greedy history that always
+takes the first would often wrongly declare pure SIR outbreaks observed at (5, 10) impossible.
 
 Every other cell has a dominant choice: start as early as an infectious neighbour allows and
 stay infectious as long as x allows. So x has positive SIR likelihood iff the hidden cells H

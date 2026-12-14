@@ -9,14 +9,14 @@ Run from `report-experiments/`:
 ```bash
 python observation_schedules/feasibility.py
 python observation_schedules/figure5.py
-python observation_schedules/visits10/run.py
+python observation_schedules/visits5_10/run.py
 ```
 
 | Step | Reuses | Writes |
 | --- | --- | --- |
-| [sir_support.py](sir_support.py) | `sir/model.py` | (module) Decides whether visit maps at {T} or {a, T} have positive SIR likelihood and returns a compatible SIR history. `expected_coverage/reference.py`'s `sir_initial_path` is exact only for consecutive visits; this one also handles a gap between visits. |
+| [sir_support.py](sir_support.py) | `sir/model.py` | (module) Decides whether visit maps at {T} or {a, T} have positive SIR likelihood and returns a compatible SIR history. Handles a gap between visits. |
 | [feasibility.py](feasibility.py) | `spir/model.py` `simulate`, Figure 5 settings, `likelihood.py` `log_h_theta` (every history found is checked) | `results/feasibility.csv` (count / 200 per schedule and τ), `results/feasibility.npz` |
-| [visits10/run.py](visits10/run.py) | The original Figure 5 scripts (training pairs, observations, Gibbs reference and KDE grid, NPE/FMPE fit and evaluation, regions, plot), run unchanged with visits {10} and paths in `visits10/` | `visits10/figure5-visits10.pdf`/`.png`, `visits10/summary.csv`, new weights in `visits10/weights-npe/`, `visits10/weights-fmpe/` |
+| [visits5_10/run.py](visits5_10/run.py) | The Figure 5 scripts (training pairs, observations, Gibbs reference and KDE grid, NPE/FMPE fit and evaluation, regions, plot), run unchanged with visits {5, 10} and paths in `visits5_10/`. The shared steps are defined in [visits10/run.py](visits10/run.py), whose own {10} outputs were removed. | `visits5_10/figure5-visits5-10.pdf`/`.png`, `visits5_10/summary.csv`, weights in `visits5_10/weights-npe/`, `visits5_10/weights-fmpe/` |
 | [figure5.py](figure5.py) | `misspecification/reference/run.py` Gibbs sampler and chain starts, `hidden_paths.py` | `results/figure5-summary.csv`, `results/figure5-draws.npz` |
 
 `figure5.py` samples, for the Figure 5 seed and four more, the exact posteriors of the SIR

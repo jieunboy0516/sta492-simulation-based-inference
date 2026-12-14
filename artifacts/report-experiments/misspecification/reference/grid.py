@@ -1,4 +1,4 @@
-"""Estimate a grid density from fresh Gibbs draws (run.py). The report's original grid uses published_grid.py."""
+"""Estimate a grid density from the Gibbs draws of run.py."""
 from pathlib import Path
 import numpy as np
 from scipy.stats import gaussian_kde

@@ -5,7 +5,7 @@ from os.path import relpath
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REFERENCE = HERE / "reference/published-reference-grids.npz"  # Or reference/densities.npz for a fresh fit.
+REFERENCE = HERE / "reference/densities.npz"
 NPE = HERE.parent / "npe/densities.npz"
 FMPE = HERE.parent / "fmpe/densities.npz"
 MASSES = (0.50, 0.90)

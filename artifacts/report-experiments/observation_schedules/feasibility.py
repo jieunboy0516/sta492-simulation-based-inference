@@ -2,8 +2,7 @@
 
 Each outbreak is simulated once to T = 10 and then observed under every schedule, so the
 schedules are compared on the same outbreaks. An outbreak has positive SIR likelihood when
-some SIR history explains its visit maps (sir_support.py; the 9, 10 check in
-expected_coverage/reference.py is exact only for consecutive visits). Every history found is
+some SIR history explains its visit maps (sir_support.py). Every history found is
 checked to have finite log h_theta under SIR (misspecification/reference/likelihood.py).
 
 Run: python observation_schedules/feasibility.py

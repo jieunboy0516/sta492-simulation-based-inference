@@ -1,0 +1,33 @@
+{
+  "x": 0,
+  "bins_per_axis": 48,
+  "sample_folders": {
+    "FMPE": "width_comparison/256",
+    "NPSE": "npse_continued"
+  },
+  "posterior_draws_per_sbi_method": 100000,
+  "outside_support_count": {
+    "FMPE": 0,
+    "NPSE": 0
+  },
+  "binned_total_variation": {
+    "NPE": 0.11808636891360358,
+    "FMPE": 0.09847240306140234,
+    "NPSE": 0.08032322643833081
+  },
+  "exact_sampling_seed": 130,
+  "exact_sample_tv": 0.05822172249032795,
+  "pocket_definition": "abs(f(theta)) > 2",
+  "pocket_mass": {
+    "Exact": 0.01253618236404649,
+    "NPE": 0.03496277332305908,
+    "FMPE": 0.01769,
+    "NPSE": 0.01348
+  },
+  "pocket_sample_count": {
+    "FMPE": 1769,
+    "NPSE": 1348
+  },
+  "prior_pocket_mass": 0.11388888888888889,
+  "uniform_tv": 0.2166529022520256
+}

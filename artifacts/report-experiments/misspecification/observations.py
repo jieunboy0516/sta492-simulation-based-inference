@@ -24,5 +24,6 @@ if __name__ == "__main__":
         x = observation(z[VISITS])
         arrays.update({model + "_observed": x, model + "_initial_path": z, model + "_tau": tau})
         print(model, "symptomatic counts at visits", VISITS, x.sum(axis=(1, 2)))
+    OUTPUT.parent.mkdir(exist_ok=True)
     np.savez_compressed(OUTPUT, visits=VISITS, truth=THETA, seed=SEED, side=SIDE,
                         cluster=CLUSTER, **arrays)
