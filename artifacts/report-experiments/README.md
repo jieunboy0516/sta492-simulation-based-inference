@@ -4,6 +4,9 @@ Start with the part of the report you want to read or change. Each script keeps 
 
 | Folder | What lives here | Run |
 | --- | --- | --- |
+| [spir-calibration/joint-sir/](spir-calibration/joint-sir/) | SIR contraction with a separate joint NPE for each sample size. | `python spir-calibration/joint-sir/plot.py` |
+| [mixture-contraction/](mixture-contraction/) | Gaussian NPE under mixture misspecification and the KL projection. | `python mixture-contraction/plot.py` |
+| [spir-calibration/ensemble20/](spir-calibration/ensemble20/) | SPIR coverage using 20 fits, the [first five fits](spir-calibration/ensemble/) and [ABC](spir-calibration/abc/). | `python spir-calibration/ensemble20/plot.py` |
 | [sir/](sir/) | The basic [SIR simulator and transition kernel](sir/model.py), Figure 1 trajectory and its plot, and the SIR training pairs used by both estimators. | `python sir/example.py` |
 | [sir_neural_comparison/](sir_neural_comparison/) | NPE, NLE and NRE on the same first SIR update, with an exact beta reference. | `python sir_neural_comparison/observation.py`, `python sir_neural_comparison/train.py` (CUDA), then `python sir_neural_comparison/plot.py` |
 | [sir_ten_step_comparison/](sir_ten_step_comparison/) | NPE, NLE and NRE on the full ten-step SIR outbreak of Figure 5(a), visited at every step so the exact posterior is closed form. | `python sir_ten_step_comparison/simulate.py`, then `train.py` and `plot.py` in that folder (CPU) |

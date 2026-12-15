@@ -30,7 +30,7 @@ simulate \(X\). The mutual information between \(\theta\) and \(X\)
 measures how much we learn about \(\theta\) from seeing \(X\), on average.
 We write it as
 \[
-  I(\theta;X)=\E_{\theta,X}\!\left[
+  I(\theta;X)=\E_{(\theta,X)\sim\Pi_{\theta,X}}\!\left[
     \log\frac{\pi(\theta\mid X)}{\pi(\theta)}\right].
 \]
 Since \(S(X)\) is a function of \(X\), the data processing inequality gives
@@ -40,7 +40,7 @@ Since \(S(X)\) is a function of \(X\), the data processing inequality gives
 When both quantities are finite, we can write the difference as
 \[
   I(\theta;X)-I(\theta;S(X))
-  =\E_X\!\left[\D_{\mathsf{KL}}\!\left(
+  =\E_{X\sim\Pi_X}\!\left[\D_{\mathsf{KL}}\!\left(
      \pi(\cdot\mid X)\,\Vert\,\pi(\cdot\mid S(X))\right)\right].
 \]
 For each data set, we compare the posterior given the full data with
@@ -51,10 +51,10 @@ two posteriors agree, so we get equality in the data processing inequality.
 \subsection{Summary Statistics in ABC}
 
 In rejection ABC, any simulation that matches the full observation
-\(x\) also matches its summary. So for discrete data,
+\(X_*\) also matches its summary. So for discrete data,
 \[
-  \P\bigl(S(X^{\mathrm{sim}})=S(x)\bigr)
-  \geq \P\bigl(X^{\mathrm{sim}}=x\bigr).
+  \P\bigl(S(X)=S(X_*)\bigr)
+  \geq \P\bigl(X=X_*\bigr).
 \]
 If \(S\) is sufficient, matching the summary exactly can give us more
 accepted draws from the same posterior.
@@ -238,7 +238,7 @@ preserves the posterior if and only if it achieves the same sliced
 mutual information as the full data, where
 \[
   \operatorname{SI}(S(X);\theta)
-  =\E_v\!\left[I(S(X);v^\top\theta)\right]
+  =\E_{v\sim\operatorname{Unif}(\mathbb{S}^{d-1})}\!\left[I(S(X);v^\top\theta)\right]
 \]
 and \(v\) is a direction chosen uniformly on the unit sphere.
 In practice, they sample several directions and train the network to

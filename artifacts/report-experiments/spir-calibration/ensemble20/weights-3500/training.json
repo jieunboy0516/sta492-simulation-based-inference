@@ -1,0 +1,19 @@
+{
+  "visits": [
+    5,
+    10
+  ],
+  "map_shape": [
+    2,
+    24,
+    24
+  ],
+  "bank": "../../../observation_schedules/visits5_10/training-bank.npz",
+  "model_seed": 3500,
+  "training_seed": 3501,
+  "validation": 250,
+  "batch": 128,
+  "learning_rate": 0.0005,
+  "patience": 25,
+  "epochs": 250
+}
