@@ -63,4 +63,7 @@ keys += [Line2D([],[],color=TRUTH,marker="o",ms=3,lw=.92,label="Posterior mean")
 fig.legend(handles=keys,loc="lower center",ncol=7,frameon=False,fontsize=7.9,
            columnspacing=.95,handlelength=1.24,handletextpad=.42,borderaxespad=.18)
 fig.savefig(HERE/"sir.pdf")
-subprocess.run(["pdftoppm","-singlefile","-png","-r","300","sir.pdf","sir"],cwd=HERE,check=True)
+try:  # optional PNG preview (needs Poppler's pdftoppm)
+    subprocess.run(["pdftoppm","-singlefile","-png","-r","300","sir.pdf","sir"],cwd=HERE,check=True)
+except FileNotFoundError:
+    print("pdftoppm not found; skipped the PNG preview")

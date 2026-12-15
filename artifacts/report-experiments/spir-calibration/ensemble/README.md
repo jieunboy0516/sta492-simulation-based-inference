@@ -1,6 +1,8 @@
 # Five NPE fits on a shared SIR simulation bank
 
-[Coverage and paired differences (PDF)](ensemble.pdf) · [PNG](ensemble.png) · [Numerical comparison](summary.csv) · [All levels and counts](curves.csv)
+Step 1 of report Figure 16. These five fits are the first five members of the 20-member ensemble in [../ensemble20/](../ensemble20/), whose `plot.py` draws the figure from this folder's `coverage.npz`.
+
+[Numerical comparison](summary.csv) · [All levels and counts](curves.csv)
 
 ## Design
 
@@ -21,10 +23,10 @@ For each delay, calibration error is the mean absolute difference between expect
 Use the repository's Python environment (Python 3.11, torch 2.5.1, sbi 0.25.0). From this folder run
 
 ```sh
-python train.py && python evaluate.py && python plot.py
+python train.py && python evaluate.py
 ```
 
-Training skips saved fits. The scripts run serially and resolve paths from their source files. To redraw from saved counts, run only `python plot.py`.
+Training skips saved fits. The scripts run serially and resolve paths from their source files.
 
 Inputs are under [report-experiments](../../). Training uses `observation_schedules/visits5_10/training-bank.npz` and the report member uses `observation_schedules/visits5_10/weights-npe/npe.pt`. Evaluation uses `expected_coverage/visits5_10/results/{observations,reference}.npz`, with `epc-npe.npz` in the same folder for comparison.
 

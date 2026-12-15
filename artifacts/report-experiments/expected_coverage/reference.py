@@ -4,7 +4,7 @@ As in the report's expected coverage (Cannon et al. 2022, eq. 9), the inner prob
 under the assumed model, so each outbreak X ~ SPIR(theta*, tau) gets the SIR posterior pi(theta | X).
 
 Run: python expected_coverage/reference.py
-Uses: misspecification/reference/run.py (the Figure 5 Gibbs sampler: gibbs_chain, its chain
+Uses: misspecification/reference/run.py (the Figure 13 Gibbs sampler: gibbs_chain, its chain
       starts, warmup and draws, and check_cell_conditional), hidden_paths.py (possible_paths);
       observation_schedules/sir_support.py (starting history and SIR feasibility);
       expected_coverage/results/observations.npz from expected_coverage/observations.py.
@@ -40,7 +40,7 @@ def sir_initial_path(x, visits, side, cluster):
 
 
 def run_chains(args):
-    """All chains for one outbreak, from the Figure 5 starts."""
+    """All chains for one outbreak, from the Figure 13 starts."""
     x, visits, z0, seed, j = args
     rows, cols, paths, lengths, _ = possible_paths(x, visits, z0, 0)
     return gibbs_chain(seed + j, np.array(THETA_STARTS[j]), z0.copy(), rows, cols, paths, lengths, 0,

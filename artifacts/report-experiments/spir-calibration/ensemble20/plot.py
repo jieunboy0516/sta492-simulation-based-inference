@@ -96,7 +96,10 @@ def plot():
     fig.legend(handles=keys,loc="lower center",ncol=5,fontsize=8.3,frameon=False,
                columnspacing=1.45,handlelength=1.55,handletextpad=.5,borderaxespad=.06)
     fig.savefig(HERE/"ensemble20.pdf")
-    subprocess.run(["pdftoppm","-singlefile","-png","-r","320","ensemble20.pdf","ensemble20"],cwd=HERE,check=True)
+    try:  # optional PNG preview (needs Poppler's pdftoppm)
+        subprocess.run(["pdftoppm","-singlefile","-png","-r","320","ensemble20.pdf","ensemble20"],cwd=HERE,check=True)
+    except FileNotFoundError:
+        print("pdftoppm not found; skipped the PNG preview")
     for name,header,rows in [
         ("curves","tau,outbreaks,model,nominal,inside,total,epc",curves),
         ("summary","tau,outbreaks,epc90_mean_single,epc90_20,epc90_5,epc90_abc,mae_mean_single,mae_20,mae_5,mae_abc,gain_vs5,low5,high5,gain_vs_single,low_single,high_single",summary)]:

@@ -1,4 +1,4 @@
-"""Report Figure 4. Simulate one SPIR trajectory and record its visit maps."""
+"""Report Figure 12. Simulate one SPIR trajectory and record its visit maps."""
 from pathlib import Path
 import sys
 import numpy as np
@@ -22,4 +22,4 @@ if __name__ == "__main__":
                         seed=SEED, tau=TAU, side=SIDE, cluster=CLUSTER)
     for t in VISITS:
         print(f"t={t}  pre-symptomatic={np.sum(z[t] >= P1)}  symptomatic={np.sum(z[t] == I)}")
-    write_tikz(HERE / "evolution.tikz", "spir", np.minimum(z, P1), VISITS)
+    write_tikz(HERE.parents[2] / "report/figures/cellular-spir-evolution.tikz", "spir", np.minimum(z, P1), VISITS)

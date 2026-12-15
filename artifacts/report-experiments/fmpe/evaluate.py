@@ -1,4 +1,4 @@
-"""Evaluate the fitted FMPE on both Figure 5 outbreaks."""
+"""Evaluate the fitted FMPE on both Figure 13 outbreaks."""
 import json
 from os.path import relpath
 from pathlib import Path

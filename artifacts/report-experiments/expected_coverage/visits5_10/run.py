@@ -1,9 +1,9 @@
-"""Expected coverage with visits at 5 and 10 instead of 9 and 10.
+"""Report Figure 14: expected coverage with visits at steps 5 and 10.
 
 Each step runs the expected_coverage script unchanged, with only its inputs and outputs
 (and the visit times) pointed at this folder:
   1. expected_coverage/observations.py  the same 15 SPIR outbreaks per tau (same seeds), observed at {5, 10}
-  2. expected_coverage/reference.py     exact SIR posteriors by the Figure 5 Gibbs sampler; the
+  2. expected_coverage/reference.py     exact SIR posteriors by the Figure 13 Gibbs sampler; the
                                         starting history and SIR feasibility come from
                                         observation_schedules/sir_support.py, which handles the gap between visits
   3. expected_coverage/epc.py           NPE and FMPE refit on {5, 10}, weights from
@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "expected_coverage"))
-from observation_schedules.visits10.run import run_main
+from observation_schedules.pipeline import run_main
 
 VISITS = [5, 10]
 RESULTS = HERE / "results"

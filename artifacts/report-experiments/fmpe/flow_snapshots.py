@@ -1,4 +1,10 @@
-"""Render four snapshots from the presentation's saved conditional SIR flow."""
+"""Report Figure 7: four snapshots of the group presentation's saved conditional SIR flow.
+
+Reads the frames stored in presentation/group-presentation/sir-talk/flow-data.html (positions of
+16,384 reference draws, the fitted velocity field and density heatmaps at each time) and redraws
+four of them. The flow itself was fitted for the presentation; this script does no training.
+Run: python fmpe/flow_snapshots.py   Writes: report/figures/flow-snapshots.pdf
+"""
 
 import base64
 from io import BytesIO
@@ -17,7 +23,7 @@ sys.path.insert(0, str(HERE.parent))
 from misspecification.plot import FONT, mpl, plt
 
 PROJECT = HERE.parents[2]
-DATA = PROJECT / "presentation/sir-talk/flow-data.html"
+DATA = PROJECT / "presentation/group-presentation/sir-talk/flow-data.html"
 OUTPUT = PROJECT / "report/figures/flow-snapshots.pdf"
 
 

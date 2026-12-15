@@ -21,4 +21,4 @@ if __name__ == "__main__":
                         seed=SEED, tau=0, side=SIDE, cluster=CLUSTER)
     for t in VISITS:
         print(f"t={t}  infectious={np.sum(z[t] == I)}")
-    write_tikz(HERE / "evolution.tikz", "sir", z, VISITS)
+    write_tikz(HERE.parents[2] / "report/figures/cellular-sir-evolution.tikz", "sir", z, VISITS)

@@ -1,4 +1,4 @@
-# Joint SIR posterior contraction
+# Joint SIR posterior contraction (report Figure 4)
 
 [Figure](sir.pdf) · [PNG](sir.png) · [Means, areas and masses](area.csv) · [Grid and region membership](regions.npz)
 
@@ -38,4 +38,4 @@ Inputs under [report-experiments](../../) are `observation_schedules/visits5_10/
 
 The CSV also compares the network log density evaluated at the exact generating parameter against the log density cutoff. At \(n=15\) these were 5.673 and 4.931, respectively. All 15 grid regions contain between 90.00% and 90.06% of normalized mass. The maximum relative area difference on the coarser grid is 1.07%. The path reflects both the addition of new outbreaks and differences between independently trained networks.
 
-[LaTeX figure and caption](figure.tex) use the copy of the vector PDF in the report's `figures/sir-contraction.pdf`. Rendering with `plot.py` requires pdfLaTeX, PGF, Latin Modern, TeX Gyre Heros and Poppler's `pdftoppm`. The script writes the PDF and 300 dpi preview here.
+[LaTeX figure and caption](figure.tex) use the copy of the vector PDF in the report's `figures/sir-contraction.pdf`. Rendering with `plot.py` requires pdfLaTeX, PGF, Latin Modern, TeX Gyre Heros. The script writes the PDF here, plus a 300 dpi PNG preview if Poppler's `pdftoppm` is installed.

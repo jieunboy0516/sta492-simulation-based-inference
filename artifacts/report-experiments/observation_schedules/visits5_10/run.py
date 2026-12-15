@@ -1,17 +1,20 @@
-"""Figure 5 with visits at 5 and 10 instead of 9 and 10.
+"""Report Figure 13: SIR and SPIR(tau=2) posteriors with visits at steps 5 and 10.
 
-Same pipeline as visits10/run.py (the original Figure 5 scripts, run unchanged with new visit
-times and paths), writing into this folder. NPE and FMPE are refit on SIR pairs observed at {5, 10}.
+Runs the six steps in observation_schedules/pipeline.py (training pairs, outbreak pair, exact
+Gibbs reference, NPE and FMPE fits, their densities, HPD regions and the plot), writing every
+input and output into this folder.
 
-Run: python observation_schedules/visits5_10/run.py   (add a step number to start from it)
-Writes everything into observation_schedules/visits5_10/; the figure is figure5-visits5-10.pdf/.png.
+Run: python observation_schedules/visits5_10/run.py      all six steps (trains both networks)
+     python observation_schedules/visits5_10/run.py 6    only recompute regions and redraw
+Writes: summary.csv (areas, coverage of theta*), figure5-visits5-10.pdf (copied to
+report/figures/cellular-posterior-comparison-visits5-10.pdf).
 """
 from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from observation_schedules.visits10.run import steps, main
+from observation_schedules.pipeline import steps, main
 
 VISITS = [5, 10]
 

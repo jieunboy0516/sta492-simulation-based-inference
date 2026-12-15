@@ -1,9 +1,11 @@
 # SPIR calibration and SIR contraction
 
+Report Figure 4 comes from [joint-sir/](joint-sir/). Report Figure 16 comes from [ensemble20/](ensemble20/), which also uses the five fits in [ensemble/](ensemble/) and the ABC results in [abc/](abc/).
+
 | Experiment | Figure | Estimates and methods |
 | --- | --- | --- |
 | Twenty NPE fits on the same bank | [Coverage curves](ensemble20/ensemble20.pdf) | [Paired results](ensemble20/summary.csv) · [Method](ensemble20/README.md) |
-| Five NPE fits on one simulation bank | [Coverage curves](ensemble/ensemble.pdf) | [Paired results](ensemble/summary.csv) · [Method](ensemble/README.md) |
+| Five NPE fits on one simulation bank | Dashed curves in the twenty-fit figure | [Paired results](ensemble/summary.csv) · [Method](ensemble/README.md) |
 | Rejection ABC | [Coverage curves](abc/coverage.pdf) | [Counts and intervals](abc/coverage.csv) · [Method](abc/README.md) |
 | Joint SIR neural posteriors | [Regions and area](joint-sir/sir.pdf) | [Area and mass](joint-sir/area.csv) · [Grid and masks](joint-sir/regions.npz) |
 

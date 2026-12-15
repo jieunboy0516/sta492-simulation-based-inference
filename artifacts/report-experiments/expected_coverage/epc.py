@@ -1,4 +1,4 @@
-"""Expected coverage of the Figure 5 NPE and FMPE posteriors against the SPIR reference, for each tau.
+"""Expected coverage of the Figure 13 NPE and FMPE posteriors against the SPIR reference, for each tau.
 
 EPC(q; gamma) = E_{X ~ SPIR(theta*)} [ Pi(theta in C_gamma^q(X) | X) ]  (report, Definition "Expected coverage").
 
@@ -7,7 +7,8 @@ empirical (1 - gamma)-quantile of q(theta^k | x) over draws theta^k ~ q(. | x) (
 Pi(theta in C_gamma^q(x) | x) is the share of reference draws inside that region.
 
 Run: python expected_coverage/epc.py
-Uses: npe/weights/npe.pt and fmpe/weights/fmpe.pt (networks in npe/model.py, fmpe/model.py),
+Uses: the NPE and FMPE weights in WEIGHTS (the report's are in observation_schedules/visits5_10/,
+      networks in npe/model.py, fmpe/model.py),
       expected_coverage/results/observations.npz and reference.npz.
 Writes: expected_coverage/results/epc-npe.npz and epc-fmpe.npz (counts inside each region and their denominators;
         -1 marks an outbreak with no SIR history, which is left out of the average)
@@ -37,7 +38,7 @@ OUTPUT = HERE / "results/epc-{method}.npz"
 
 
 def load(method, shape):
-    """Rebuild a Figure 5 network from its weights, as npe/evaluate.py and fmpe/evaluate.py do."""
+    """Rebuild a Figure 13 network from its weights, as npe/evaluate.py and fmpe/evaluate.py do."""
     build = npe() if method == "npe" else fmpe(shape)
     net = build(torch.tensor([[0.2, 0.3], [0.7, 0.8]]), torch.zeros(2, int(np.prod(shape))))
     net.load_state_dict(torch.load(Path(WEIGHTS.format(method=method)) / f"{method}.pt", weights_only=True, map_location="cpu"))

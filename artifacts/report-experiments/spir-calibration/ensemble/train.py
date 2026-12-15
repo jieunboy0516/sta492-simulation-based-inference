@@ -8,7 +8,7 @@ SCHEDULE = REPORT / "observation_schedules/visits5_10"
 DATA = REPORT / "expected_coverage/visits5_10/results"
 SEEDS = [2400, 2500, 2600, 2700, 2800]
 sys.path.insert(0, str(REPORT))
-from observation_schedules.visits10.run import run_main
+from observation_schedules.pipeline import run_main
 
 
 def weights(seed):

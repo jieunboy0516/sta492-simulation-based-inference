@@ -1,4 +1,4 @@
-"""Figure 5 NPE network for raw observation maps."""
+"""Figure 13 NPE network for raw observation maps."""
 from torch import nn
 from sbi.neural_nets import posterior_nn
 

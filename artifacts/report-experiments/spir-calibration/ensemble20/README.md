@@ -1,4 +1,4 @@
-# Fixed-budget NPE ensembles on SIR and SPIR outbreaks
+# Fixed-budget NPE ensembles on SIR and SPIR outbreaks (report Figure 16)
 
 [Figure](ensemble20.pdf) · [PNG](ensemble20.png) · [Counts and curves](curves.csv) · [Calibration differences](summary.csv) · [LaTeX figure](figure.tex)
 
@@ -30,4 +30,4 @@ python fit.py && python score.py && python plot.py
 
 The scripts use paths relative to their files and run serially. Existing checkpoints are reused. To redraw only, run `python plot.py`. Inputs include the five [earlier fits](../ensemble/) and their `coverage.npz`, [ABC counts](../abc/abc.npz), plus the [report experiments](../../) files `observation_schedules/visits5_10/training-bank.npz`, `observation_schedules/visits5_10/weights-npe/npe.pt` and `expected_coverage/visits5_10/results/{observations,reference}.npz`.
 
-In `coverage.npz`, cases follow the true entries of `feasible` in row order. The model axis follows `seeds` with the 20-member ensemble last. The arrays `log_ref`, `thresholds` and `inside` store reference log densities, region cutoffs and counts. For level index \(j\), reference membership is given by \(\texttt{log\_ref}\ge\texttt{thresholds}[:,:,j,\mathrm{None}]\). Plotting uses pdfLaTeX with PGF and Poppler’s pdftoppm.
+In `coverage.npz`, cases follow the true entries of `feasible` in row order. The model axis follows `seeds` with the 20-member ensemble last. The arrays `log_ref`, `thresholds` and `inside` store reference log densities, region cutoffs and counts. For level index \(j\), reference membership is given by \(\texttt{log\_ref}\ge\texttt{thresholds}[:,:,j,\mathrm{None}]\). Plotting uses pdfLaTeX with PGF. The PNG preview uses Poppler’s pdftoppm and is skipped if it is missing.

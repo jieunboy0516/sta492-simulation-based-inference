@@ -9,7 +9,7 @@ from sir.model import observation, simulate
 
 SEED = 40170
 N_TRAIN, N_VALIDATION = 8192, 250
-VISITS = [9, 10]
+VISITS = [5, 10]  # report setting
 SIDE, CLUSTER = 24, 2
 PRIOR_BANK_SIZE = 34024  # Size of the original prior bank before the outbreak seeds were drawn.
 OUTPUT = HERE / "training-bank.npz"

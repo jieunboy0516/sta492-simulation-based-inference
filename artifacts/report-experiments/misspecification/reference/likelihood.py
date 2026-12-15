@@ -1,4 +1,4 @@
-"""Complete-data joint likelihood used in the Figure 5 reference calculation."""
+"""Complete-data joint likelihood used in the Figure 13 reference calculation."""
 import numpy as np
 from numba import njit
 from sir.model import I, neighbour_counts, observation

@@ -1,7 +1,7 @@
 """Simulate the coverage datasets: outbreaks from SPIR(theta*) at each incubation delay tau.
 
 Run: python expected_coverage/observations.py
-Uses: spir/model.py (simulate) with the Figure 5 settings in misspecification/observations.py.
+Uses: spir/model.py (simulate) with the Figure 13 settings in misspecification/observations.py.
 Writes: expected_coverage/results/observations.npz
 """
 from pathlib import Path
@@ -25,7 +25,7 @@ if __name__ == "__main__":
     z = np.empty((len(TAUS), N_DATASETS, max(VISITS) + 1, SIDE, SIDE), dtype=np.int16)
     for i, tau in enumerate(TAUS):
         for d in range(N_DATASETS):
-            # As in Figure 5, the initial cluster is pre-symptomatic when tau > 0.
+            # As in Figure 13, the initial cluster is pre-symptomatic when tau > 0.
             z[i, d] = spir.simulate(THETA, max(VISITS), tau, seeds[i, d], SIDE, CLUSTER, symptomatic_seeds=False)
             x[i, d] = observation(z[i, d, VISITS])
         print(f"tau={tau}: mean symptomatic counts at visits {VISITS}:", x[i].sum(axis=(2, 3)).mean(axis=0))

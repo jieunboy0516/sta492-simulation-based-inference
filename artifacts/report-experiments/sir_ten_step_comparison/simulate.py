@@ -16,7 +16,7 @@ from sir.model import I, R, S, neighbour_counts, observation, simulate
 T = 10
 N_TRAIN, N_VALID, N_TEST = 65536, 8192, 200
 BANK_SEED = 20261213
-OBSERVATIONS = HERE.parent / "observation_schedules/visits5_10/observations.npz"  # the outbreak of report Figure 5(a)
+OBSERVATIONS = HERE.parent / "observation_schedules/visits5_10/observations.npz"  # the outbreak of report Figure 13(a)
 STATISTICS = ("infected, k=1", "infected, k=2", "infected, k=3", "infected, k=4",
               "failed transmission attempts", "recoveries", "infectious steps without recovery")
 

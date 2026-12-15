@@ -1143,6 +1143,8 @@ The \href{https://github.com/jieunboy0516/sta492-simulation-based-inference/tree
 contains the code for the experiments listed below. Paths are relative to
 \href{https://github.com/jieunboy0516/sta492-simulation-based-inference/tree/report/merge/artifacts/report-experiments}{\nolinkurl{artifacts/report-experiments/}}
 except for \nolinkurl{simulations/sir}, which is at the repository root.
+The \nolinkurl{README.md} in \nolinkurl{artifacts/report-experiments/} gives, for each figure,
+the command that redraws it from saved results and the commands that rerun the full experiment.
 
 \newcommand{\sourcefolder}[2]{\href{https://github.com/jieunboy0516/sta492-simulation-based-inference/tree/report/merge/#1#2}{\nolinkurl{#2}}}
 \newcommand{\experimentfolder}[1]{\sourcefolder{artifacts/report-experiments/}{#1}}
@@ -1153,14 +1155,16 @@ except for \nolinkurl{simulations/sir}, which is at the repository root.
 \toprule
 Figure & Experiment & Code folder \\
 \midrule
+\ref{fig:cellular-sir-evolution} & Cellular SIR outbreak & \experimentfolder{sir} \\
 \ref{fig:sir-contraction} & SIR posterior contraction & \experimentfolder{spir-calibration/joint-sir} \\
 \ref{fig:sir-neural-comparison} & SIR posterior estimators & \experimentfolder{sir_ten_step_comparison} \\
 \ref{fig:sum-of-cosines} & Sum of cosines & \experimentfolder{sum_of_cosines} \\
 \ref{fig:flow-snapshots} & Flow matching & \experimentfolder{fmpe} \\
 \ref{fig:sumstats-sir-hand-picked-posterior} & Hand-picked summaries & \sourcefolder{}{simulations/sir} \\
 \ref{fig:sumstats-sir-scores} & Summary comparison & \sourcefolder{}{simulations/sir} \\
-\ref{fig:posterior-comparison} & SIR and SPIR posteriors & \experimentfolder{observation_schedules/visits5_10} \\
-\ref{fig:expected-coverage} & Expected coverage & \experimentfolder{expected_coverage/visits5_10} \\
+\ref{fig:cellular-spir-evolution} & Cellular SPIR outbreak & \experimentfolder{spir} \\
+\ref{fig:posterior-comparison} & SIR and SPIR posteriors & \experimentfolder{observation_schedules} \\
+\ref{fig:expected-coverage} & Expected coverage & \experimentfolder{expected_coverage} \\
 \ref{fig:mixture-contraction} & Mixture misspecification & \experimentfolder{mixture-contraction} \\
 \ref{fig:spir-ensemble20} & SPIR ensemble coverage & \experimentfolder{spir-calibration/ensemble20} \\
 \bottomrule

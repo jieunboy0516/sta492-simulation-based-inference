@@ -1,4 +1,12 @@
-# Sum of cosines at the observation zero
+# Sum of cosines at the observation zero (report Figure 6)
+
+To redraw Figure 6 from the saved draws, run `python posterior.py`. It writes
+`report/figures/sum-of-cosines-posterior.pdf` and needs no GPU.
+
+The FMPE and NPSE fits ran on a rented NVIDIA RTX 4090 (RunPod) with the environment in
+[../requirements-gpu.txt](../requirements-gpu.txt). Their training scripts require CUDA. The NPSE
+in the figure was trained in two stages: run `npse_gpu/train.py` and then `npse_continued/train.py`,
+in that order. The spline NPE baseline (`fit.py`) runs on CPU.
 
 Chen, Bansal and Scott’s Figure 1 compares a conditional normalizing flow and a conditional diffusion with the exact posterior. The simulator here draws independent uniform angles in $(-\pi,\pi)^2$ and adds standard normal noise to the sum of three cosines. The neural estimators see $\theta/\pi$ and $x/4$, as in Appendix F.2. Stored posterior draws use radians. [Paper](https://proceedings.mlr.press/v258/chen25d.html) · [Authors’ simulator](https://github.com/TianyuCodings/cDiff/blob/main/datasets/cos.py)
 

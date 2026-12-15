@@ -1,4 +1,4 @@
-"""Generate the two visit sequences used by every method in Figure 5."""
+"""Generate the two visit sequences used by every method in Figure 13."""
 from pathlib import Path
 import sys
 import numpy as np
@@ -11,7 +11,7 @@ from spir import model as spir
 
 SEED = 3077963830
 THETA = (0.4989631228474053, 0.26451491183267895)
-VISITS = [9, 10]
+VISITS = [5, 10]  # report setting
 SPIR_DELAY = 2
 SIDE, CLUSTER = 24, 2
 OUTPUT = HERE / "results/observations.npz"

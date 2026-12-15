@@ -1,4 +1,4 @@
-# Gaussian NPE under mixture misspecification
+# Gaussian NPE under mixture misspecification (report Figure 15)
 
 [Figure](mixture.pdf) · [Preview](mixture.png) · [Numerical results](results.csv) · [LaTeX caption](figure.tex)
 
@@ -34,6 +34,6 @@ With the workspace environment active, run from this folder
 python train.py && python evaluate.py && python plot.py
 ```
 
-The scripts use paths relative to their own directory. Training reuses existing checkpoints. Run in a fresh folder with just the scripts to refit. To redraw from [regions.npz](regions.npz), run only [plot.py](plot.py). The environment uses Python 3.11, NumPy, SciPy, PyTorch 2.5.1, sbi 0.25.0 and Matplotlib with pdfLaTeX, PGF, Latin Modern, TeX Gyre Heros and pdftoppm.
+The scripts use paths relative to their own directory. Training reuses existing checkpoints. Run in a fresh folder with just the scripts to refit. To redraw from [regions.npz](regions.npz), run only [plot.py](plot.py). The environment uses Python 3.11, NumPy, SciPy, PyTorch 2.5.1, sbi 0.25.0 and Matplotlib with pdfLaTeX, PGF, Latin Modern and TeX Gyre Heros; pdftoppm (optional) makes the PNG preview.
 
 The observation sequence and component indicators are in `observations.npz`. Each `bank-*.npz` stores parameters and sufficient statistics, each `fit-*.pt` stores weights and selected epoch, and each `loss-*.csv` records training and validation losses. In `regions.npz`, `mask`, `exact_mask` and `logq` index sample size, standard deviation and mean in that order. Log densities have their peak subtracted. The CSV includes posterior means, distances, areas, cell counts and enclosed masses.

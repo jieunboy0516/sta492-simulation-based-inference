@@ -1,4 +1,4 @@
-"""Figure 5. Render the six densities and regions computed by regions.py."""
+"""Figure 13. Render the six densities and regions computed by regions.py."""
 from pathlib import Path
 import matplotlib as mpl
 mpl.use("Agg")

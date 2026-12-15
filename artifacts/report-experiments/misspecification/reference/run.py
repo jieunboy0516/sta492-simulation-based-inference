@@ -1,4 +1,4 @@
-"""Figure 5 reference posterior: uniform prior times h_theta(x,z), sampled by Gibbs.
+"""Figure 13 reference posterior: uniform prior times h_theta(x,z), sampled by Gibbs.
 
 Each Gibbs iteration has three steps.
 

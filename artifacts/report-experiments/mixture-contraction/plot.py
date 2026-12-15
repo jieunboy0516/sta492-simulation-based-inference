@@ -68,4 +68,7 @@ symbols.append(Line2D([],[],color="#87949c",ls="--",lw=.85,label=r"$1/n$ referen
 fig.legend(handles=symbols,loc="center left",bbox_to_anchor=(.66,.162),frameon=False,
            fontsize=7.8,handlelength=1.45,handletextpad=.6,labelspacing=.22)
 fig.savefig(HERE/f"{stem}.pdf",dpi=300)
-subprocess.run(["pdftoppm","-singlefile","-png","-r","300",f"{stem}.pdf",stem],cwd=HERE,check=True)
+try:  # optional PNG preview (needs Poppler's pdftoppm)
+    subprocess.run(["pdftoppm","-singlefile","-png","-r","300",f"{stem}.pdf",stem],cwd=HERE,check=True)
+except FileNotFoundError:
+    print("pdftoppm not found; skipped the PNG preview")

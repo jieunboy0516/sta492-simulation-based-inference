@@ -1,25 +1,22 @@
-"""Figure 5 with a single visit at t = 10 instead of visits at 9 and 10.
+"""Shared six-step pipeline behind report Figure 13 (SIR vs SPIR posteriors).
 
-Each step runs the original Figure 5 script unchanged, with only its input and output paths
-(and the visit times) pointed at this folder, so nothing the report uses is overwritten:
-  1. sir/training_pairs.py            SIR training pairs observed at {10} (same theta, seeds)
-  2. misspecification/observations.py the Figure 5 SIR / SPIR(tau=2) pair observed at {10}
-  3. misspecification/reference/run.py + grid.py   exact reference posteriors by Gibbs, KDE grid
-  4. npe/train.py, fmpe/train.py      both estimators refit on the {10} pairs (same seeds)
+observation_schedules/visits5_10/run.py calls steps(...) with visits {5, 10} and its own folder.
+Each step runs an existing script's `if __name__ == "__main__":` block unchanged, with only its
+visit times and input/output paths replaced, so every output lands in that one folder:
+  1. sir/training_pairs.py            SIR training pairs observed at the given visits
+  2. misspecification/observations.py the SIR / SPIR(tau=2) outbreak pair, same seed and theta
+  3. misspecification/reference/run.py + grid.py   exact posteriors by Gibbs sampling, KDE grid
+  4. npe/train.py, fmpe/train.py      both estimators fitted on the step-1 pairs
   5. npe/evaluate.py, fmpe/evaluate.py
-  6. misspecification/regions.py, plot.py
-
-Run: python observation_schedules/visits10/run.py   (add a step number to start from it)
-Writes everything into observation_schedules/visits10/; the figure is figure5-visits10.pdf/.png.
+  6. misspecification/regions.py, plot.py          HPD regions, summary.csv and the figure
+run_main is also used by expected_coverage/visits5_10/run.py and spir-calibration/ensemble/train.py.
 """
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import importlib, subprocess, sys, textwrap
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-VISITS = [10]
 
 
 def run_main(module, **overrides):
@@ -31,7 +28,7 @@ def run_main(module, **overrides):
     exec(compile(textwrap.dedent(source), mod.__file__, "exec"), mod.__dict__)
 
 
-def train(method, here=HERE):
+def train(method, here):
     run_main(f"{method}.train", BANK=here / "training-bank.npz", OUTPUT=here / f"weights-{method}")
 
 
@@ -50,9 +47,17 @@ def steps(here, visits, name):
                              NPE=here / "npe-densities.npz", FMPE=here / "fmpe-densities.npz",
                              RESULTS=here, OUTPUT=here / "regions.npz"),
                     run_main("misspecification.plot", REGIONS=here / "regions.npz", OUTPUT=figure),
-                    subprocess.run(["sips", "-s", "format", "png", "-Z", "1800", str(figure),
-                                    "--out", str(figure.with_suffix(".png"))], check=True, capture_output=True)),
+                    png_preview(figure)),
     }
+
+
+def png_preview(figure):
+    """Optional PNG copy of the figure for quick viewing (macOS sips); skipped if unavailable."""
+    try:
+        subprocess.run(["sips", "-s", "format", "png", "-Z", "1800", str(figure),
+                        "--out", str(figure.with_suffix(".png"))], check=True, capture_output=True)
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        print(f"skipped PNG preview of {figure.name}")
 
 
 def main(steps):
@@ -61,6 +66,3 @@ def main(steps):
         print(f"step {step}", flush=True)
         steps[step]()
 
-
-if __name__ == "__main__":
-    main(steps(HERE, VISITS, "visits10"))

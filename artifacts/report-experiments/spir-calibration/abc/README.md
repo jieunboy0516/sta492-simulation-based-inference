@@ -1,4 +1,4 @@
-# Rejection ABC on SPIR outbreaks
+# Rejection ABC on SPIR outbreaks (ABC curves in report Figure 16)
 
 Run `python coverage_abc.py` from this directory with its Python environment (NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.11.2). The script resolves paths relative to itself. To redraw from saved counts, run `python -c 'from coverage_abc import plot; plot()'` within this directory.
 
