@@ -1,0 +1,249 @@
+% Included by report.tex under The Role of Summary Statistics.
+\label{sec:summary-statistics}
+
+\subsection{Sufficiency and Mutual Information}
+
+A summary statistic is a function \(S\colon\mathcal X\to\mathcal S\)
+that maps the data \(X\) to a summary \(S(X)\). We often want to reduce
+the dimension of the data while keeping as much information as possible
+about \(\theta\). For example, in our SIR model, we can count how many
+cells are infectious at each visit. What information do we lose if we
+only keep these counts?
+
+A summary statistic is \emph{sufficient} for \(\theta\) if it keeps all
+the information about \(\theta\) in \(X\). In other words, once we know
+\(S(X)\), the conditional distribution of \(X\) no longer depends on
+\(\theta\).
+
+\begin{theorem}
+If \(S(X)\) is sufficient for \(\theta\), then for any prior for which
+the posteriors are defined,
+\[
+  \pi(\cdot\mid X)=\pi(\cdot\mid S(X)) \quad \text{almost surely}.
+\]
+\end{theorem}
+
+In practice, it is often hard to find a sufficient summary statistic.
+One way to measure how much information we lose is to use \emph{mutual
+information}. Suppose we draw \(\theta\) from the prior and use it to
+simulate \(X\). The mutual information between \(\theta\) and \(X\)
+measures how much we learn about \(\theta\) from seeing \(X\), on average.
+We write it as
+\[
+  I(\theta;X)=\E_{(\theta,X)\sim\Pi_{\theta,X}}\!\left[
+    \log\frac{\pi(\theta\mid X)}{\pi(\theta)}\right].
+\]
+Since \(S(X)\) is a function of \(X\), the data processing inequality gives
+\[
+  I(\theta;S(X))\leq I(\theta;X).
+\]
+When both quantities are finite, we can write the difference as
+\[
+  I(\theta;X)-I(\theta;S(X))
+  =\E_{X\sim\Pi_X}\!\left[\D_{\mathsf{KL}}\!\left(
+     \pi(\cdot\mid X)\,\Vert\,\pi(\cdot\mid S(X))\right)\right].
+\]
+For each data set, we compare the posterior given the full data with
+the posterior given the summary. The right-hand side averages this
+difference over possible data sets. When \(S(X)\) is sufficient, the
+two posteriors agree, so we get equality in the data processing inequality.
+
+\subsection{Summary Statistics in ABC}
+
+In rejection ABC, any simulation that matches the full observation
+\(X_*\) also matches its summary. So for discrete data,
+\[
+  \P\bigl(S(X)=S(X_*)\bigr)
+  \geq \P\bigl(X=X_*\bigr).
+\]
+If \(S\) is sufficient, matching the summary exactly can give us more
+accepted draws from the same posterior.
+
+Suppose we want to estimate the posterior mean of the recovery
+probability \(\theta_2\). For a fixed observation, let \(m_X\) be the
+posterior mean given the full data, \(m_S\) the mean given the exact
+summary, and \(m_{\varepsilon,S}\) the ABC posterior mean at tolerance
+\(\varepsilon\). The bias relative to \(m_X\) is
+\[
+  \underbrace{m_{\varepsilon,S}-m_X}_{\text{ABC bias}}
+  =\underbrace{m_S-m_X}_{\text{compression error}}
+  +\underbrace{m_{\varepsilon,S}-m_S}_{\text{tolerance error}}.
+\]
+The first term comes from leaving out information when we summarize
+the data. The second comes from accepting summaries that are close to
+the observed summary.
+
+Let \(\widehat m\) be the average of the \(M\) accepted values of
+\(\theta_2\). With independent simulations, its Monte Carlo variance
+given \(M=m>0\) is
+\[
+  \Var(\widehat m\mid M=m)=\frac{\sigma_{\varepsilon,S}^2}{m},
+\]
+where \(\sigma_{\varepsilon,S}^2\) is the variance of one accepted draw.
+Adding a summary can reduce the compression error, but it can also make
+it harder to get a match. With the same simulation budget, we may then
+get fewer accepted draws. If their spread stays about the same, our
+estimate will vary more from one run to the next.
+
+\subsection{Hand Picking Summary Statistics}
+
+We can hand pick summaries based on what we know about the model.
+In our SIR example, we observe maps at steps 4, 8, and 12. Our first
+summary counts the infectious cells at each visit,
+\(C_t=\sum_c x_t(c)\), where \(x_t(c)=1\) if cell \(c\) is infectious
+at step \(t\) and \(0\) otherwise.
+
+The same counts can come from different situations. Suppose we count
+33 infectious cells at step 4 and 60 at step 8.
+\begin{itemize}
+  \item Of the original 33 infectious cells, 16 recover. Another 43 cells
+    become infectious and are still infectious at step 8. This gives
+    \(33-16+43=60\).
+  \item Of the original 33 infectious cells, only 5 recover. Another 32
+    cells become infectious and are still infectious at step 8. This
+    also gives \(33-5+32=60\).
+\end{itemize}
+
+We can tell these two situations apart by counting how many of the same
+cells are infectious at both visits. We call this count the overlap,
+\[
+  O_{t,u}=\sum_c x_t(c)x_u(c),\qquad t<u.
+\]
+The overlap is 17 in the first situation and 28 in the second.
+Since \(C_4-O_{4,8}\) tells us how many of the original 33 cells
+recovered, the overlap helps us estimate the recovery probability
+\(\theta_2\).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/section6-overlaps.pdf}
+  \caption{The first three maps give the counts \((33,60,86)\).
+    In the last two maps, the purple cells are infectious at both
+    visits. Adding the overlaps gives the summary \((33,60,86,17,25)\).}
+  \label{fig:sumstats-sir-overlaps}
+\end{figure}
+
+We trained two neural posterior estimators on the same simulated
+outbreaks, one using counts alone and one using counts and overlaps.
+
+We used both estimators on the maps in Figure~\ref{fig:sumstats-sir-overlaps}.
+The transmission and recovery probabilities used to generate these maps
+were \((\theta_1,\theta_2)=(0.41,0.18)\).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/section6-posterior.pdf}
+  \caption{Each point is a draw from the estimated posterior.
+    The cross marks the parameter pair used to generate the maps.}
+  \label{fig:sumstats-sir-hand-picked-posterior}
+\end{figure}
+
+For this outbreak, the posterior mean was about \((0.87,0.49)\) with
+counts alone and \((0.42,0.18)\) when we added the overlaps
+(Figure~\ref{fig:sumstats-sir-hand-picked-posterior}). The left panel shows why
+counts alone can be misleading. A higher transmission probability
+can go along with a higher recovery probability and still give us
+similar counts.
+
+\subsection{End-to-End Learning of Summary Statistics}
+
+In end-to-end learning, we train the summary network and the surrogate
+at the same time using the same loss. For example, in neural posterior
+estimation, we give the posterior estimator the learned summary
+\(S_\psi(x)\) in place of \(x\). We then use the NPE loss
+in~\eqref{eqn:npeloss} to update both networks
+(Figure~\ref{fig:sumstats-sir-cnn-architecture}).
+
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+    >={Stealth[length=4pt]},
+    block/.style={draw=sectionlink!75,fill=sectionlink!5,minimum height=8mm,
+      minimum width=25mm,align=center,font=\small},
+    every path/.style={line width=.55pt},font=\small
+  ]
+    \node (data) at (0,0) {Data \(x\)};
+    \node[block] (summary) at (2.9,0) {Summary network};
+    \node[block] (surrogate) at (7.0,0) {Surrogate};
+    \node (estimate) at (9.8,0) {Estimate};
+    \node (loss) at (4.95,-1.12) {Shared training loss};
+    \draw[->] (data) -- (summary);
+    \draw[->] (summary) -- node[above=1pt] {\(S_\psi(x)\)} (surrogate);
+    \draw[->] (surrogate) -- (estimate);
+    \draw[->,dashed,sectionlink!75] (loss.west) -| (summary.south);
+    \draw[->,dashed,sectionlink!75] (loss.east) -| (surrogate.south);
+  \end{tikzpicture}
+  \caption{End-to-end learning. The solid arrows show how we get an
+    estimate from the data. The dashed arrows show which networks
+    we update during training.}
+  \label{fig:sumstats-sir-cnn-architecture}
+\end{figure}
+
+Our counts and overlaps leave out where the infectious cells are on
+the grid. To see whether this information helps, we use a convolutional
+neural network (CNN) to learn a summary from the maps. We stack the
+three \(24\times24\) maps into a \(3\times24\times24\) array. The CNN
+turns this array into 16 numbers, which we give to a normalizing flow
+to estimate the posterior of \((\theta_1,\theta_2)\).
+
+We compared the CNN summary with the three counts and two overlaps.
+We trained each model on \(2{,}000\), \(10{,}000\), and \(36{,}000\)
+simulated outbreaks and tested all the models on the same \(4{,}000\)
+new outbreaks.
+
+For each test outbreak, we looked at the log posterior density the
+model assigned to the parameter pair that generated it. We also used
+a classifier two-sample test (C2ST). Given the same outbreak information,
+could a classifier tell the generating pair from a draw from the
+estimated posterior? If it can only guess, its accuracy is around
+\(50\%\).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/section6-scores.pdf}
+  \caption{Average log posterior density over \(4{,}000\) test outbreaks
+    (left) and C2ST accuracy (right). We trained the classifier on
+    \(2{,}000\) of these outbreaks and tested it on the other \(2{,}000\).
+    The dashed line marks \(50\%\) accuracy. Error bars show one standard error.}
+  \label{fig:sumstats-sir-scores}
+\end{figure}
+
+At all three training sizes, the CNN summary gave a higher average log
+posterior density at the generating parameters and a C2ST accuracy
+closer to \(50\%\)
+(Figure~\ref{fig:sumstats-sir-scores}). For example, with \(36{,}000\)
+training outbreaks, the classifier was correct \(50.7\%\) of the time
+with the CNN summary and \(55.9\%\) with counts and overlaps.
+
+\paragraph{Amortized inference across sample sizes.}
+We can also use the same trained posterior estimator for data sets of
+different sizes. Chen et al.~\cite[Section~2 and Appendix~C.2]{chen2025diffusions}
+train a summary network and a diffusion model together on data sets of
+varying sizes. For i.i.d.\ observations, their Deep Sets encoder adds up
+the features from each observation and also uses the sample size.
+The summary has the same length each time. Once we train the estimator,
+we can reuse it for different sample sizes within the training range.
+
+\subsection{Learning Summary Statistics Separately}
+
+We can also train the two networks separately. First, we learn a summary
+to keep as much information about \(\theta\) as possible. One way to do
+this is to maximize \(I(\theta;S_\psi(X))\) over \(\psi\), which is called
+information maximization (InfoMax). We then fix the summary network
+and use the summaries of the simulated data to train the surrogate.
+
+Chen, Gutmann, and Weller~\cite[Theorem~1]{chen2023summaries} consider
+one-dimensional projections of \(\theta\). They show that a summary
+preserves the posterior if and only if it achieves the same sliced
+mutual information as the full data, where
+\[
+  \operatorname{SI}(S(X);\theta)
+  =\E_{v\sim\operatorname{Unif}(\mathbb{S}^{d-1})}\!\left[I(S(X);v^\top\theta)\right]
+\]
+and \(v\) is a direction chosen uniformly on the unit sphere.
+In practice, they sample several directions and train the network to
+maximize a proxy for this average. They use either Jensen--Shannon
+divergence or distance correlation~\cite[Section~3.1]{chen2023summaries}.
+The theorem applies to the exact sliced mutual information. With a finite
+number of simulations and a proxy, we have no guarantee that the
+learned summary is sufficient.

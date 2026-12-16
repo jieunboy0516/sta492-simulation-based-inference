@@ -1,0 +1,15 @@
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=.94\linewidth]{figures/mixture-contraction.pdf}
+  \caption{Gaussian posterior estimation under model misspecification.
+    We trained a separate NPE for each $n$ on Gaussian samples and evaluated it
+    on nested samples from
+    $0.8\Normal(0,1)+0.2\Normal(3,1)$.
+    (a) The path joins the posterior means. The star marks the KL projection
+    $(0.6,\sqrt{2.44})$ and the cross marks the main component $(0,1)$.
+    The background shows forward KL divergence, with values above 2 nats
+    shown in the darkest shade.
+    (b) Areas of the 90\% highest posterior density regions on logarithmic
+    axes. The dashed line gives the Gaussian $1/n$ reference rate.}
+  \label{fig:mixture-contraction}
+\end{figure}
