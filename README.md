@@ -1,8 +1,8 @@
 # STA492: Simulation-Based Inference
 
-Project repository for exploring the assigned research papers and possible future
-research directions in simulation-based inference. The research question remains
-a placeholder until it is finalized.
+Course project on simulation-based inference for STA492.
+
+**[Read the report — Simulation-based Inference: a Review (PDF)](report/sta492-sbi-review.pdf)**
 
 **Group members:** 
 - Samsam Lee
